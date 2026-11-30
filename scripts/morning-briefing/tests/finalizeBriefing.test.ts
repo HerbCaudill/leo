@@ -27,10 +27,10 @@ None.
 ### Proposed standup
 
 \`\`\`text
-✅ Yesterday
+✅ *Yesterday*
 - DevResults Next: worked
 
-🎯 Today
+🎯 *Today*
 - DevResults Next: continue
 \`\`\`
 `

@@ -68,7 +68,7 @@ function validateBriefing(
   if (weekend) {
     if (markdown.includes(`\n${STANDUP_HEADING}\n`))
       throw new Error("The final briefing must have no proposed standup on weekends")
-  } else if (!/```text\n✅ [^\n]+\n/.test(markdown) || !markdown.includes("\n🎯 Today\n"))
+  } else if (!/```text\n✅ \*[^*\n]+\*\n/.test(markdown) || !markdown.includes("\n🎯 *Today*\n"))
     throw new Error("The final briefing must contain the copy-ready standup block")
 
   return `${markdown.trimEnd()}\n`

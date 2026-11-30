@@ -28,10 +28,10 @@ None.
 ### Proposed standup
 
 \`\`\`text
-✅ Yesterday
+✅ *Yesterday*
 - DevResults Next: worked
 
-🎯 Today
+🎯 *Today*
 - DevResults Next: continue
 \`\`\`
 
@@ -71,7 +71,7 @@ describe("validateFinalBriefingMarkdown", () => {
   test("accepts a recap and standup that name a different period", () => {
     const mondayBriefing = validBriefing
       .replace("### Yesterday", "### Friday & weekend")
-      .replace("✅ Yesterday", "✅ Last week")
+      .replace("✅ *Yesterday*", "✅ *Last week*")
     expect(validateFinalBriefingMarkdown(mondayBriefing, "2026-11-23")).toBe(mondayBriefing)
     const fridayOnly = validBriefing.replace("### Yesterday", "### Friday")
     expect(validateFinalBriefingMarkdown(fridayOnly, "2026-11-23")).toBe(fridayOnly)
@@ -82,7 +82,19 @@ describe("validateFinalBriefingMarkdown", () => {
       validateFinalBriefingMarkdown(validBriefing.replace("- [x] Gmail\n", ""), friday),
     ).toThrow("coverage entry for Gmail")
     expect(() =>
-      validateFinalBriefingMarkdown(validBriefing.replace("🎯 Today", "Today"), friday),
+      validateFinalBriefingMarkdown(validBriefing.replace("🎯 *Today*", "Today"), friday),
+    ).toThrow("copy-ready standup block")
+  })
+
+  test("requires Slack-bold standup section headings", () => {
+    expect(() =>
+      validateFinalBriefingMarkdown(
+        validBriefing.replace("✅ *Yesterday*", "✅ Yesterday"),
+        friday,
+      ),
+    ).toThrow("copy-ready standup block")
+    expect(() =>
+      validateFinalBriefingMarkdown(validBriefing.replace("🎯 *Today*", "🎯 **Today**"), friday),
     ).toThrow("copy-ready standup block")
   })
 
