@@ -32,6 +32,20 @@ export const MORNING_BRIEFING_PREVIEW_STATE_DIRECTORY_PATH = join(
   ".local/state/morning-briefing-preview",
 )
 
+/** Asana personal access token, used read-only by the schedule lane. */
+export const ASANA_TOKEN_PATH = join(homedir(), ".config/morning-briefing/asana-token")
+
+/** Days before the run date that count as recent in Asana, covering a weekend. */
+export const ASANA_LOOKBACK_DAYS = 3
+
+/** Shared family Asana projects the schedule lane reads in full, by project ID. */
+export const ASANA_WATCHED_PROJECTS = [
+  // Lynne tracks the residence card and citizenship work here
+  { gid: "1218452422067733", name: "Spanish Citizenship" },
+  // One section per meeting date
+  { gid: "10749584153216", name: "Family Meeting Agenda" },
+] as const
+
 /** T3 Code desktop app that hosts the pinned briefing thread. */
 export const T3_APP_NAME = "T3 Code (Nightly)"
 
@@ -71,6 +85,7 @@ export const MORNING_BRIEFING_LANES = [
       "DevResults calendar",
       "Family and Tamariu calendars",
       "Tasks",
+      "Asana",
     ],
   },
   {

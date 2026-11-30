@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url"
 import { getManagedInvocation } from "../getManagedInvocation.ts"
 
 import { createTasksClient } from "../tasks-client/createTasksClient.ts"
+import { addDays } from "./date.ts"
 import { analyzeBarcelonaStint, type BarcelonaStintInput } from "./analyzeBarcelonaStint.ts"
 
 const exec = promisify(execFile)
@@ -68,11 +69,6 @@ async function readTasks(): Promise<BarcelonaStintInput["tasks"]> {
   } catch {
     return null
   }
-}
-
-/** Advance a UTC date string while keeping calendar-day arithmetic across DST. */
-function addDays(date: string, days: number): string {
-  return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

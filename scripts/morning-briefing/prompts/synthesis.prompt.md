@@ -42,6 +42,7 @@ Include every source below in this exact order. Use `- [x] Source` for `covered`
 - DevResults calendar
 - Family and Tamariu calendars
 - Tasks
+- Asana
 - Gmail
 - Slack
 - WhatsApp
@@ -65,6 +66,7 @@ Then add these groups, each only when it has something to show:
 - `**Lynne**`, with her timed events as `- 18:00 Event` and no links. Summarize therapy as one line per stretch, such as `- Therapy 9:00–13:00`. Leave out events Herb also attends, such as a family meeting.
 - `**DevResults**`, with explicit absences, such as `- Jordan out all day`.
 - `**Family and Tamariu House**`, with relevant dated plans.
+- `**Family meeting agenda**`, when the schedule lane lists open agenda items for a family meeting today or tomorrow: one linked bullet per item, in the agenda's order.
 
 End with the schedule lane's `Barcelona stint check` as one plain line and no reasoning. For `planned`, state the dates, such as `Barcelona December 3–6.`, and when the start is within seven days, list each returned open Barcelona-tagged Task as a lead-time errand with its link. For `missing`, say no Barcelona time is scheduled, naming the month, such as `No Barcelona time has been scheduled for December.` For `unknown`, say the stint calendar couldn't be checked. Don't give suggested windows unless Lynne's Barcelona days are confirmed. Do not create a task to plan a stint or change any calendar or task as part of this check.
 
@@ -78,6 +80,7 @@ Include:
 
 - unanswered asks of Herb, decisions he owes, and his deadlines that are near or past;
 - new activity in DevResults GitHub discussions, even when it only informs him, in one line;
+- Asana tasks newly assigned to Herb or due within seven days, and Spanish Citizenship changes the schedule lane says he should know, with links;
 - scanned documents the documents lane marks as needing attention, with their deadline or amount and a link to the filed document;
 - for a long-running effort with a measurable end, such as the e2e project, one line of headline progress as rounded percentages plus any blocker or decision he owes, in plain words.
 
@@ -104,7 +107,7 @@ Leave out tasks Herb marked complete himself; he doesn't need reminders of those
 
 ## New tasks
 
-In `newTasks`, return only actions that need Herb and are not already captured or completed in the complete Tasks data. Compare tasks across the board by status, completion time, title, descriptions, links, project membership and provenance. Do not add a task merely because a previous task is absent from an incomplete list; check recently completed tasks to determine whether it was resolved. Include unanswered asks, review requests, discussion asks, GitHub items the work lane lists under Needs Herb, and scanned documents that require action (payments, fines, deadlines, appointments) only when no adequate task exists. Don't add a task for something a lane already handled, such as an RSVP it accepted. Use a short action-oriented `title`. Put source context, deadline and primary-source URLs in `notes`; use an empty string only when no context is useful. Do not update or replace stale or ambiguous existing tasks. Return an empty array when everything actionable is already captured. Never add tasks for work that open Claude Code, Codex or T3 Code sessions are already handling, such as reruns, verification, follow-up fixes or checkout cleanup in a repository with recent agent activity; Herb tracks that work in T3 Code.
+In `newTasks`, return only actions that need Herb and are not already captured or completed in the complete Tasks data. Compare tasks across the board by status, completion time, title, descriptions, links, project membership and provenance. Do not add a task merely because a previous task is absent from an incomplete list; check recently completed tasks to determine whether it was resolved. Include unanswered asks, review requests, discussion asks, Asana tasks assigned to Herb (Herb doesn't work from Asana, so they belong on his board, with the Asana link in `notes`), GitHub items the work lane lists under Needs Herb, and scanned documents that require action (payments, fines, deadlines, appointments) only when no adequate task exists. Don't add a task for something a lane already handled, such as an RSVP it accepted. Use a short action-oriented `title`. Put source context, deadline and primary-source URLs in `notes`; use an empty string only when no context is useful. Do not update or replace stale or ambiguous existing tasks. Return an empty array when everything actionable is already captured. Never add tasks for work that open Claude Code, Codex or T3 Code sessions are already handling, such as reruns, verification, follow-up fixes or checkout cleanup in a repository with recent agent activity; Herb tracks that work in T3 Code.
 
 ## Proposed standup
 

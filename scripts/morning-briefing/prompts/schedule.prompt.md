@@ -9,6 +9,7 @@ Assigned sources, in this exact spelling and order:
 3. `DevResults calendar`
 4. `Family and Tamariu calendars`
 5. `Tasks`
+6. `Asana`
 
 Use the connected Google Calendar tools for calendars. Inspect the accessible calendar list and match non-primary calendar names case-insensitively. The household calendars are named exactly `Family` and `Tamariu House`; query both separately. Do not substitute a similarly named calendar.
 
@@ -16,7 +17,7 @@ Run `pnpm --silent briefing:location` to read the latest Backtrack location. It 
 
 On Windows without a configured `BACKTRACK_CSV_PATH`, the command returns `unknown`. Omit location filtering in that case; do not treat the mini's physical location as Herb's location.
 
-On the Windows mini, invoke the two repo-owned helpers with Node's native TypeScript support: `node --experimental-strip-types scripts/morning-briefing/location.ts` and `node --experimental-strip-types scripts/morning-briefing/checkBarcelonaStint.ts YYYY-MM-DD`. These are the same helpers as the pnpm commands, but avoid the tsx loader that stalled in the Windows scheduled environment. Use their outputs under the same rules below.
+On the Windows mini, invoke the three repo-owned helpers with Node's native TypeScript support: `node --experimental-strip-types scripts/morning-briefing/location.ts`, `node --experimental-strip-types scripts/morning-briefing/checkBarcelonaStint.ts YYYY-MM-DD` and `node --experimental-strip-types scripts/morning-briefing/readAsanaBriefing.ts YYYY-MM-DD`. These are the same helpers as the pnpm commands, but avoid the tsx loader that stalled in the Windows scheduled environment. Use their outputs under the same rules below.
 
 For the primary calendar, read today's events. Record start time in the local time zone stated in the run context, duration, title, event URL, response status, useful event context, declines, and pending invitations. Don't report free time.
 
@@ -35,3 +36,11 @@ This lane has one assigned write action on Herb's primary calendar, from his sta
 Read the Tasks skill. Use the managed `tasks` CLI with `--freshness converged --timezone Europe/Madrid`, checking the serving space against `TASKS_SPACE_ID` (or the skill’s enrolled space for manual runs). Enumerate every continuation page of `tasks list` for both `kind: "task"` and `kind: "project"`. Retain all unfinished tasks and projects and tasks completed during the last seven local dates, including today. Include IDs, canonical URLs, titles, descriptions, status, completion time, project context, snooze dates and provenance. Completed tasks have `status: "done"`; do not mistake retained completed rows for unfinished work.
 
 Mark Tasks incomplete if the service is unavailable, pagination conflicts, the space mismatches or convergence cannot be established. Never substitute stale data or Google Tasks. Missing or deleted tasks are not evidence of completion.
+
+For Asana, run `pnpm --silent briefing:asana YYYY-MM-DD` with the run's local date. This read-only command prints JSON. Herb doesn't track his own work in Asana, but colleagues sometimes assign him things there, and Lynne uses it for two shared family projects. Never change anything in Asana.
+
+- `assignedToHerb` lists his open tasks that are new, changed since `since`, or due within seven days; older untouched ones are already left out. Report each with its creator, due date, project and link, and say whether it's new. Treat a task a colleague assigned him as an ask of Herb.
+- `Spanish Citizenship` is Lynne's project for the family's residence cards and citizenship. Report only what Herb should know: tasks assigned to him, tasks due within seven days whoever owns them, and in one line, steps completed since `since` or a burst of new tasks Lynne added. Don't list Lynne's other open tasks.
+- `Family Meeting Agenda` has one section per meeting date. When the Family calendar or Herb's primary calendar has a family meeting today or tomorrow, list every open agenda item with who added it and its link, so Herb can prepare. Otherwise report nothing from this project.
+
+Mark Asana incomplete if the command fails, naming the failing request. A 401 means the personal access token in `~/.config/morning-briefing/asana-token` was revoked or expired and Herb needs to create a new one.

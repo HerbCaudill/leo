@@ -34,3 +34,15 @@ export function formatRunId(
 ): string {
   return date.toISOString().replaceAll(":", "-").replace(".", "-")
 }
+
+/** Shift a `YYYY-MM-DD` date by whole days. */
+export function addDays(
+  /** Calendar date as `YYYY-MM-DD`. */
+  date: string,
+  /** Days to add; negative moves earlier. */
+  days: number,
+): string {
+  const result = new Date(`${date}T00:00:00Z`)
+  result.setUTCDate(result.getUTCDate() + days)
+  return result.toISOString().slice(0, 10)
+}

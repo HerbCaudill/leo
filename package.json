@@ -9,6 +9,7 @@
     "briefing:news": "tsx scripts/news-briefing/run.ts",
     "briefing:morning": "tsx scripts/morning-briefing/run.ts",
     "briefing:location": "tsx scripts/morning-briefing/location.ts",
+    "briefing:asana": "tsx scripts/morning-briefing/readAsanaBriefing.ts",
     "briefing:barcelona": "tsx scripts/morning-briefing/checkBarcelonaStint.ts",
     "messages:local": "tsx scripts/morning-briefing/localMessages.ts",
     "browser:health": "tsx scripts/morning-briefing/checkAgentChrome.ts",

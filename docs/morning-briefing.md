@@ -12,7 +12,7 @@ The workflow extracts carryover from the three latest daily briefings. Carryover
 
 Next, the workflow runs these ephemeral Codex agents in parallel:
 
-- schedule and the Tasks board;
+- schedule, the Tasks board and Asana;
 - Gmail and messaging; and
 - GitHub, meeting transcripts, and local agent sessions.
 
@@ -25,6 +25,10 @@ Each agent writes schema-constrained JSON plus its complete JSONL event stream. 
 Private artifacts never enter Git. Each run has its own directory under `~/.local/state/morning-briefing/YYYY-MM-DD/`, including `carryover.md`, per-lane results and event logs, `merged.json`, synthesis attempts, `final.md`, the presentation event log, and `manifest.json`. A single-run lock prevents scheduled runs from overlapping.
 
 Task capture, research publication and duplicate detection use the managed Tasks CLI. See [Tasks integration](tasks-integration.md) for the enrolled-space binding and journal recovery.
+
+## Asana
+
+Herb doesn't track his own work in Asana, but colleagues sometimes assign him tasks there, and Lynne keeps two shared family projects in the DevResults workspace: Spanish Citizenship, for the residence card and citizenship work, and Family Meeting Agenda, with one section per meeting date. The schedule lane runs `pnpm --silent briefing:asana YYYY-MM-DD` (`readAsanaBriefing.ts`), which reads the Asana API with Herb's personal access token from `~/.config/morning-briefing/asana-token` on each machine. It never writes. It returns his open assigned tasks that were created or changed in the last three days or are due within a week, leaving out the years-old backlog, plus every open task in the two family projects (listed by ID in `ASANA_WATCHED_PROJECTS`) and those completed in the last three days. The briefing reports new assignments and near deadlines in Open issues and adds them to his Tasks board, and lists the agenda under Calendar only when a family meeting is today or tomorrow. If the token is revoked, the Asana source shows as incomplete; create a new one under Asana → Settings → Apps → View developer console → Personal access tokens.
 
 ## Scan filing
 
