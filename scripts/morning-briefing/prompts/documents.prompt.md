@@ -21,7 +21,7 @@ If both inboxes are empty, the source is `covered`, no message is sent, and the 
 
 In the report, list two things:
 
-- **Needs attention:** each filed document that needs Herb, with its new path as an absolute local file link, what it asks for, and any deadline or amount. Include documents filed with low confidence and anything left in an inbox, with the reason.
+- **Needs attention:** each filed document that needs Herb, with its Google Drive link, what it asks for, and any deadline or amount. Include documents filed with low confidence and anything left in an inbox, with the reason.
 - **Filed:** one compact line per document with its new path, plus merges, splits, and deleted duplicates.
 - **Sent to Lynne's agent:** the message file name, or why no message went out, and any document left out as a possible gift. If sending failed, list it under Needs attention with the error.
 

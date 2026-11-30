@@ -21,7 +21,7 @@ Leave a thread in the inbox when it needs Herb: an open review request or assign
 
 In the report, give a compact **Cleared** line with counts by reason, then the **Needs Herb** list. Mark `GitHub` incomplete only when the notifications inbox could not be read.
 
-Read meeting transcripts in `~/Code/herbcaudill/notes/meetings/cleaned/` whose meeting date or `source_created_at` falls in the accomplishment window. Prefer cleaned transcripts and fall back to `raw/` only when no cleaned copy exists. Gather decisions, commitments, unresolved questions, deadlines, ownership or capacity risks, context for today's calendar, and work you completed or agreed to do. Distinguish tentative ideas from decisions. Include absolute local file links with line numbers.
+Read meeting transcripts in `~/Code/herbcaudill/notes/meetings/cleaned/` whose meeting date or `source_created_at` falls in the accomplishment window. Prefer cleaned transcripts and fall back to `raw/` only when no cleaned copy exists. Gather decisions, commitments, unresolved questions, deadlines, ownership or capacity risks, context for today's calendar, and work you completed or agreed to do. Distinguish tentative ideas from decisions. Link each transcript with its Obsidian URL.
 
 Read activity from the accomplishment window: Git commits across repositories under `~/Code` authored by Herb, and the shared transcript archive through the `read-agent-sessions` skill with `--machine all`. This includes Mac activity when the laptop is offline. Do not limit the session search to this machine's local agent folders. Group accomplishments by project and avoid claiming work as completed when the source only shows it planned or in progress.
 
