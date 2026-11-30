@@ -28,7 +28,7 @@ Task capture, research publication and duplicate detection use the managed Tasks
 
 ## Scan filing
 
-The `documents` lane files new family scans in Google Drive with the `file-scans` skill from dotfiles, which owns the naming rules and filing script, then reports scans that need Herb's attention. See `plans/005-scan-filing.md`.
+The `documents` lane files new family scans in Google Drive with the `file-scans` skill from dotfiles, which owns the naming rules and filing script, then reports scans that need Herb's attention. Right after filing, it sends Lynne's agent one `Scans filed` message through the [agent mailbox](agent-mailbox.md), listing every document it filed and marking the ones that are hers to handle, minus anything that could give away a gift. See `plans/005-scan-filing.md`.
 
 ## GitHub notifications
 

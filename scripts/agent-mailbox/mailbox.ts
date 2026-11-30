@@ -1,4 +1,4 @@
-/** Drive folder `Family/Residence & citizenship/Agent mailbox`, shared with Lynne. */
+/** Drive folder `Family/Agent mailbox`, shared with Lynne. */
 export const MAILBOX_FOLDER_ID = "1-p9HfwdtGLXmamXqiSw5aKO207lMT2Lf"
 
 const README_NAME = "README.md"
