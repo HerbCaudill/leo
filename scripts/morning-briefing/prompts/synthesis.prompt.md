@@ -89,6 +89,7 @@ Leave out:
 - Routine filing, and items that are still open but unchanged and wait only on someone else.
 - Reminders of something Herb said he would handle himself, in the session summaries or a source.
 - A task that is merely overdue, once a previous briefing has said so. It is on his task list.
+- Asks and updates that live in a T3 thread open in Herb's sidebar. He sees those there; the lanes report only asks whose thread is settled or snoozed, or has no thread.
 - How agents are doing the work, such as which agent is waiting, a bug an agent may not have filed, or a machine resource. Give only the decision Herb owes.
 
 When several decisions wait on Herb in one area, give each its own short bullet rather than packing them into one.
