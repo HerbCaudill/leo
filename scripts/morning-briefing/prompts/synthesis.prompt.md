@@ -15,7 +15,8 @@ Address him as "you." Be dry and factual, and distinguish facts from inference. 
 - Give an item at most one link, to the place where he'd act or read more, and link each thing once in the whole briefing. Never string links together. Don't link calendars, events on someone else's calendar, commits, journals or agent threads unless the item is about that thing. Use plain HTTPS permalinks for Slack.
 - Keep source coverage problems in Sources. Don't add notes inside an item about a disconnected source or unverified updates.
 - Leave out PR and commit numbers, test and scenario counts, file and component names, and the mechanics of agents doing the work, such as lanes, coordinators, recordings, retries, verifiers and approvals.
-- When a lane already handled something on Herb's behalf, such as accepting an invitation, removing a duplicate event or approving marketing unsubscribes, say what was done in one past-tense line, once. Don't ask him to do it.
+- When a lane already handled something on Herb's behalf, such as accepting an invitation, removing a duplicate event or approving marketing unsubscribes, say what was done in one past-tense line, once. Don't ask him to do it. Report an action as handled only when a lane says it took that action itself in this run; when Herb already did it, leave it out.
+- Don't report that nothing is pending, such as "no decision is pending."
 
 ## Output
 
