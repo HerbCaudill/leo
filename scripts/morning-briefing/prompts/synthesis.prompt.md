@@ -12,7 +12,7 @@ Address him as "you." Be dry and factual, and distinguish facts from inference. 
 
 - One item is one bullet of one or two short sentences, about 25 words. Don't restate background he already knows, including what he did himself unless that is the news.
 - Start each Open issues and recap bullet with a bold keyword naming the item or project, then a spaced en dash, such as `- **Carrefour order** – …` or `- **Games** – …`.
-- Give an item at most one link, to the place where he'd act or read more, and link each thing once in the whole briefing. Never string links together. Don't link calendars, events on someone else's calendar, commits, journals or agent threads unless the item is about that thing. Use plain HTTPS permalinks for Slack.
+- Link each thing Herb might want to open, to see more detail or to act: the T3 thread where an agent asked him something, the email, draft, discussion, task, report or document. When words in the item name the thing, link them inline, such as `Approved unsubscribing from [CaixaBank Informa](…) and [Brock McCurdy](…).` Otherwise end the item with a one- or two-word link in parentheses, such as `([Thread](…))`, `([Draft](…))` or `([Report](…))`. Link each thing once in the whole briefing. Don't link calendars, events on someone else's calendar, commits or journals unless the item is about that thing. Use plain HTTPS permalinks for Slack.
 - Keep source coverage problems in Sources. Don't add notes inside an item about a disconnected source or unverified updates.
 - Leave out PR and commit numbers, test and scenario counts, file and component names, and the mechanics of agents doing the work, such as lanes, coordinators, recordings, retries, verifiers and approvals.
 - When a lane already handled something on Herb's behalf, such as accepting an invitation, removing a duplicate event or approving marketing unsubscribes, say what was done in one past-tense line, once. Don't ask him to do it. Report an action as handled only when a lane says it took that action itself in this run; when Herb already did it, leave it out.
@@ -135,7 +135,7 @@ Include Blockers only when Herb's own work waits on a teammate, a client or a de
 
 ## Example
 
-This invented Monday briefing shows the length and tone to aim for. Links are shown as `(link)`; use real ones.
+This invented Monday briefing shows the length and tone to aim for. Link targets are shown as `link`; use real ones.
 
 ````markdown
 ## Daily briefing
@@ -162,22 +162,22 @@ No Barcelona time has been scheduled for January.
 
 Leo:
 
-- **DevResults Next** – 72% passing against the legacy app, 51% against the new app, 88% of routes visually reviewed. Waiting on your answer about how strict the log checks should be. (link)
+- **DevResults Next** – 72% passing against the legacy app, 51% against the new app, 88% of routes visually reviewed. Waiting on your answer about how strict the log checks should be. ([Thread](link))
 - **Dinner on Saturday** – Accepted Lynne's invitation and removed the duplicate entry.
-- **Email** – Approved unsubscribing from two marketing senders.
+- **Email** – Approved unsubscribing from [Acme Deals](link) and [Shoe Club](link).
 
 DevResults Next decisions and asks:
 
-- **Group Members** – Decide whether it needs bulk actions. (link)
+- **Group Members** – Decide whether it needs bulk actions. ([Thread](link))
 
-- **Hosting discussion** – A teammate backed the sandbox proposal; no reply requested. (link)
-- **Dentist** – Results are ready; book the follow-up by Friday. (link)
+- **Hosting discussion** – A teammate backed the sandbox proposal; no reply requested. ([Discussion](link))
+- **Dentist** – Results are ready; book the follow-up by Friday. ([Email](link))
 
 ### Friday & weekend
 
 - **DevResults Next**
   - Finished the remaining translation fixes
-  - Front-end review for consistency – waiting for your direction (link)
+  - Front-end review for consistency – waiting for your direction ([Report](link))
   - Visual review of Results Frameworks and Geography
 - **Games** – Clearer empty cells in Pips
 - **DevResults discussions** – Replied on hosting and answered a support question about report links
