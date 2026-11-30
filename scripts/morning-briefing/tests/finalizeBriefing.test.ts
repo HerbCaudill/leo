@@ -16,10 +16,6 @@ ${sources}
 
 Clear.
 
-### Other calendars
-
-Clear.
-
 ### Open issues
 
 None.

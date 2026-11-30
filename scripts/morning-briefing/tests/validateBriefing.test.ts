@@ -17,10 +17,6 @@ ${sourceChecklist}
 
 Clear.
 
-### Other calendars
-
-Clear.
-
 ### Open issues
 
 None.
@@ -72,9 +68,13 @@ describe("validateFinalBriefingMarkdown", () => {
     ).toThrow("missing ### Sources")
   })
 
-  test("accepts a standup whose first section names a different period", () => {
-    const mondayBriefing = validBriefing.replace("✅ Yesterday", "✅ Friday & weekend")
+  test("accepts a recap and standup that name a different period", () => {
+    const mondayBriefing = validBriefing
+      .replace("### Yesterday", "### Friday & weekend")
+      .replace("✅ Yesterday", "✅ Last week")
     expect(validateFinalBriefingMarkdown(mondayBriefing, "2026-11-23")).toBe(mondayBriefing)
+    const fridayOnly = validBriefing.replace("### Yesterday", "### Friday")
+    expect(validateFinalBriefingMarkdown(fridayOnly, "2026-11-23")).toBe(fridayOnly)
   })
 
   test("rejects missing source coverage and an incomplete standup block", () => {

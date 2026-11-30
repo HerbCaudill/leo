@@ -103,13 +103,18 @@ export const MORNING_BRIEFING_LANES = [
 /** Heading of the copy-ready standup section, which weekend briefings leave out. */
 export const STANDUP_HEADING = "### Proposed standup"
 
-/** Required section headings in the final briefing, in display order. */
+/** Accepted headings for the recap of recent work, which names the period it covers. */
+export const RECAP_HEADINGS = ["### Yesterday", "### Friday", "### Friday & weekend"] as const
+
+/**
+ * Required section headings in the final briefing, in display order. A list means any one of
+ * its headings fills that slot.
+ */
 export const REQUIRED_BRIEFING_HEADINGS = [
   "### Sources",
   "### Calendar",
-  "### Other calendars",
   "### Open issues",
-  "### Yesterday",
+  RECAP_HEADINGS,
   STANDUP_HEADING,
   "### New tasks",
 ] as const

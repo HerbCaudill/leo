@@ -20,10 +20,6 @@ ${MORNING_BRIEFING_LANES.flatMap(lane => lane.sources)
 
 Clear.
 
-### Other calendars
-
-Clear.
-
 ### Open issues
 
 None.

@@ -31,18 +31,24 @@ export function validateSynthesizedBriefingMarkdown(
 }
 
 /** Validate shared briefing structure and source coverage. */
-function validateBriefing(markdown: string, headings: readonly string[], date: string): string {
+function validateBriefing(
+  markdown: string,
+  headings: readonly (string | readonly string[])[],
+  date: string,
+): string {
   if (!markdown.startsWith("## Daily briefing\n"))
     throw new Error("The final briefing must begin with `## Daily briefing`")
 
   const weekend = isWeekendDate(date)
   let previousIndex = -1
-  for (const heading of headings) {
-    if (weekend && heading === STANDUP_HEADING) continue
-    const headingIndex = markdown.indexOf(`\n${heading}\n`)
-    if (headingIndex < 0) throw new Error(`The final briefing is missing ${heading}`)
+  for (const slot of headings) {
+    if (weekend && slot === STANDUP_HEADING) continue
+    const options = typeof slot === "string" ? [slot] : slot
+    const label = options.join(" or ")
+    const headingIndex = Math.max(...options.map(heading => markdown.indexOf(`\n${heading}\n`)))
+    if (headingIndex < 0) throw new Error(`The final briefing is missing ${label}`)
     if (headingIndex <= previousIndex)
-      throw new Error(`The final briefing has ${heading} out of order`)
+      throw new Error(`The final briefing has ${label} out of order`)
     previousIndex = headingIndex
   }
 
