@@ -83,3 +83,19 @@ Tasks failed, so these were not created: Tasks reply lost; inspect request r1
 `)
   })
 })
+
+test("lists drafted tasks as not created when the run doesn't publish", () => {
+  expect(
+    finalizeMorningBriefing(synthesizedBriefing, "2026-11-20", {
+      created: [],
+      deferred: [],
+      previewed: [{ notes: "Source context", title: "Reply to Ann" }],
+    }),
+  ).toBe(`${synthesizedBriefing}
+### New tasks
+
+This run didn't publish, so these were not created:
+
+- Reply to Ann
+`)
+})

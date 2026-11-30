@@ -52,6 +52,8 @@ export type MorningBriefingTaskOutcome = {
   readonly deferred: readonly MorningBriefingTaskDraft[]
   /** Why task creation stopped, when it did. */
   readonly error?: string
+  /** Drafts listed but not created, because the run didn't publish. */
+  readonly previewed?: readonly MorningBriefingTaskDraft[]
 }
 
 /** A task successfully created in Tasks. */

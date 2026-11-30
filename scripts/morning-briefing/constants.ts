@@ -26,6 +26,12 @@ export const MORNING_BRIEFING_STATE_DIRECTORY_PATH = join(
   ".local/state/morning-briefing",
 )
 
+/** Separate state directory for `--no-publish` previews, so they never mix with scheduled runs. */
+export const MORNING_BRIEFING_PREVIEW_STATE_DIRECTORY_PATH = join(
+  homedir(),
+  ".local/state/morning-briefing-preview",
+)
+
 /** T3 Code desktop app that hosts the pinned briefing thread. */
 export const T3_APP_NAME = "T3 Code (Nightly)"
 

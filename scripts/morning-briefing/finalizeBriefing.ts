@@ -10,6 +10,11 @@ export function finalizeMorningBriefing(
   /** Task creation outcome. */
   tasks: MorningBriefingTaskOutcome,
 ): string {
+  if (tasks.previewed?.length)
+    return validateFinalBriefingMarkdown(
+      `${markdown.trimEnd()}\n\n### New tasks\n\nThis run didn't publish, so these were not created:\n\n${tasks.previewed.map(task => `- ${escapeLinkLabel(task.title)}`).join("\n")}\n`,
+      date,
+    )
   const parts = tasks.created.length
     ? [tasks.created.map(task => `- [${escapeLinkLabel(task.title)}](${task.url})`).join("\n")]
     : tasks.deferred.length

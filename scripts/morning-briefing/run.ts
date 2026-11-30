@@ -7,6 +7,7 @@ import { promisify } from "node:util"
 
 import {
   BRIEFINGS_REPOSITORY_PATH,
+  MORNING_BRIEFING_PREVIEW_STATE_DIRECTORY_PATH,
   MORNING_BRIEFING_STATE_DIRECTORY_PATH,
   NEWS_T3_WEBHOOK_URL_PATH,
 } from "./constants.ts"
@@ -20,6 +21,7 @@ import { presentBriefingInT3 } from "./t3Presentation.ts"
 async function main(): Promise<void> {
   const arguments_ = process.argv.slice(2)
   const dryRun = arguments_.includes("--dry-run")
+  const noPublish = arguments_.includes("--no-publish")
   const dateArgument = arguments_.find(argument => !argument.startsWith("--"))
   const timeZone = getLocalTimeZone()
   const date = dateArgument ?? formatLocalDate(new Date(), timeZone)
@@ -40,6 +42,18 @@ async function main(): Promise<void> {
   )
 
   try {
+    // A preview runs gather and synthesis only, writing artifacts under a separate state directory.
+    if (noPublish) {
+      const briefing = await runLiveMorningBriefing({
+        date,
+        publish: false,
+        stateDirectoryPath: MORNING_BRIEFING_PREVIEW_STATE_DIRECTORY_PATH,
+        timeZone,
+      })
+      process.stdout.write(briefing)
+      return
+    }
+
     const briefing = await runScheduledBriefings({
       runMorning: () => runLiveMorningBriefing({ date, timeZone }),
       runNews: async () => {

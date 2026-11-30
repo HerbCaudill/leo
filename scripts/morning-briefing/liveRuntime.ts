@@ -62,6 +62,7 @@ export async function runLiveMorningBriefing(
 
   try {
     const markdown = await runMorningBriefingPipeline({
+      publish: args.publish ?? true,
       processInbox: () =>
         runStage("inbox-intake", [], async () => {
           try {
@@ -275,6 +276,8 @@ export type RunLiveMorningBriefingArgs = {
   dailyNotesDirectoryPath?: string
   /** Target local date. */
   date: string
+  /** False to write only run artifacts, for previewing prompt changes. Defaults to true. */
+  publish?: boolean
   /** Optional run instant. */
   now?: Date
   /** Optional private state directory. */

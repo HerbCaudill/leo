@@ -33,6 +33,7 @@ describe("runMorningBriefingPipeline", () => {
         deferred: [],
       }),
       finalize: vi.fn().mockResolvedValue(finalMarkdown),
+      publish: true,
       processInbox: vi.fn().mockResolvedValue(undefined),
       prepare: vi.fn().mockResolvedValue(undefined),
       presentInT3,
@@ -65,6 +66,7 @@ describe("runMorningBriefingPipeline", () => {
         lanes: MORNING_BRIEFING_LANES,
         createTasks: vi.fn(),
         finalize: vi.fn(),
+        publish: true,
         processInbox: vi.fn().mockResolvedValue(undefined),
         prepare: vi.fn().mockResolvedValue(undefined),
         presentInT3,
@@ -94,6 +96,7 @@ describe("runMorningBriefingPipeline", () => {
       lanes: MORNING_BRIEFING_LANES,
       createTasks: vi.fn(),
       finalize: vi.fn(),
+      publish: true,
       processInbox: vi.fn().mockResolvedValue(undefined),
       prepare: vi.fn().mockResolvedValue(undefined),
       presentInT3: vi.fn(),
@@ -119,6 +122,7 @@ function createGatherResult(lane: string): MorningBriefingGatherResult {
 test("finishes capture intake before gathering tasks for the briefing", async () => {
   const stages: string[] = []
   await runMorningBriefingPipeline({
+    publish: true,
     processInbox: async () => {
       stages.push("inbox")
     },
@@ -137,4 +141,37 @@ test("finishes capture intake before gathering tasks for the briefing", async ()
     presentInT3: async () => {},
   })
   expect(stages).toEqual(["inbox", "prepare", "gather"])
+})
+
+test("gathers and synthesizes without touching Inbox, Tasks, the daily note or T3 when not publishing", async () => {
+  const processInbox = vi.fn()
+  const createTasks = vi.fn()
+  const publishDailyNote = vi.fn()
+  const presentInT3 = vi.fn()
+  const newTasks = [{ notes: "From the morning briefing", title: "Reply to Ann" }]
+  const finalize = vi.fn(async (text: string) => `${text}\nfinal`)
+
+  const markdown = await runMorningBriefingPipeline({
+    publish: false,
+    processInbox,
+    prepare: async () => {},
+    lanes: [MORNING_BRIEFING_LANES[0]],
+    gatherLane: async lane => createGatherResult(lane.key),
+    synthesize: async () => ({ markdown: "Briefing", newTasks }),
+    createTasks,
+    finalize,
+    publishDailyNote,
+    presentInT3,
+  })
+
+  expect(markdown).toBe("Briefing\nfinal")
+  expect(finalize).toHaveBeenCalledWith("Briefing", {
+    created: [],
+    deferred: [],
+    previewed: newTasks,
+  })
+  expect(processInbox).not.toHaveBeenCalled()
+  expect(createTasks).not.toHaveBeenCalled()
+  expect(publishDailyNote).not.toHaveBeenCalled()
+  expect(presentInT3).not.toHaveBeenCalled()
 })

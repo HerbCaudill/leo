@@ -6,12 +6,12 @@ import type {
   MorningBriefingTaskOutcome,
 } from "./types.ts"
 
-/** Gather independent source lanes, synthesize once, then publish the same briefing twice. */
+/** Gather independent source lanes, synthesize once, then publish the same briefing twice unless previewing. */
 export async function runMorningBriefingPipeline(
   /** Injected stages for one morning briefing run. */
   args: RunMorningBriefingPipelineArgs,
 ): Promise<string> {
-  await args.processInbox()
+  if (args.publish) await args.processInbox()
   await args.prepare()
   const settledGatherResults = await Promise.allSettled(
     args.lanes.map(lane => args.gatherLane(lane)),
@@ -21,10 +21,14 @@ export async function runMorningBriefingPipeline(
     return result.value
   })
   const synthesis = await args.synthesize(gatherResults)
-  const createdTasks = await args.createTasks(synthesis.newTasks)
-  const markdown = await args.finalize(synthesis.markdown, createdTasks)
-  await args.publishDailyNote(markdown)
-  await args.presentInT3(markdown)
+  const tasks = args.publish
+    ? await args.createTasks(synthesis.newTasks)
+    : { created: [], deferred: [], previewed: synthesis.newTasks }
+  const markdown = await args.finalize(synthesis.markdown, tasks)
+  if (args.publish) {
+    await args.publishDailyNote(markdown)
+    await args.presentInT3(markdown)
+  }
   return markdown
 }
 
@@ -41,6 +45,8 @@ export type RunMorningBriefingPipelineArgs = {
   lanes: readonly MorningBriefingLane[]
   /** Prepare the carryover and run directory before gathering. */
   prepare: () => Promise<void>
+  /** False for a preview that only writes run artifacts: no inbox intake, Tasks, daily note or T3 thread. */
+  publish: boolean
   /** Ask T3 Code to present the saved briefing in a fresh pinned thread. */
   presentInT3: (markdown: string) => Promise<void>
   /** Save and verify the Daily briefing section in Obsidian. */
