@@ -45,6 +45,7 @@ The repo holds the headless jobs behind Leo. There is no web app.
 - [News briefing](docs/news-briefing.md): `scripts/news-briefing/`, writing to `briefings/`.
 - [Inbox processing](docs/inbox.md): `scripts/inbox/`, with [X bookmark](docs/x-bookmarks.md) and [Bluesky bookmark](docs/bluesky-bookmarks.md) intake.
 - [Heartbeat](docs/heartbeat.md): `scripts/heartbeat/`.
+- [Agent mailbox](docs/agent-mailbox.md): `scripts/agent-mailbox/`, shared with Lynne's agent through Google Drive.
 - [CI watcher](docs/ci-watch.md): `scripts/ci-watch/`, on the Mac.
 - [Tasks integration](docs/tasks-integration.md): `scripts/tasks-client/`.
 - [Windows setup](docs/windows-briefing.md): the mini owns the scheduled jobs.

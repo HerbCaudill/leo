@@ -3,6 +3,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { homedir } from "node:os"
 import { join } from "node:path"
 
+import { listMailbox, readMessage } from "../agent-mailbox/drive.ts"
+import { findMessagesForLeo, type MailboxFile } from "../agent-mailbox/mailbox.ts"
 import { runCodexAgent } from "../morning-briefing/codexAgent.ts"
 import { CODEX_COMMAND_PATH } from "../morning-briefing/constants.ts"
 import { acquireMorningBriefingRunLock } from "../morning-briefing/runLock.ts"
@@ -51,6 +53,7 @@ function readState(): HeartbeatState {
   return {
     notifiedBlockerKeys: [],
     reviewedSessionKeys: [],
+    handledMailboxIds: [],
     ...(existsSync(STATE_PATH) ? JSON.parse(readFileSync(STATE_PATH, "utf8")) : {}),
   }
 }
@@ -139,6 +142,17 @@ async function readE2eSignals(
   }
 }
 
+/** Read new messages for Leo from the family agent mailbox. An unreachable mailbox waits for the next run. */
+async function readMailbox(handledIds: string[]): Promise<MailboxMessage[]> {
+  try {
+    const files = findMessagesForLeo({ files: await listMailbox(), handledIds })
+    return await Promise.all(files.map(async file => ({ ...file, text: await readMessage(file) })))
+  } catch (error) {
+    console.log(`${new Date().toISOString()} skipped agent mailbox: ${error}`)
+    return []
+  }
+}
+
 /** Put the question in Herb's sidebar: the owning thread asks it, or a new thread does. */
 async function askHerb(result: HeartbeatResult): Promise<void> {
   const ask = planHerbAsk(result)
@@ -171,10 +185,11 @@ async function main(): Promise<void> {
   const release = acquireMorningBriefingRunLock(join(STATE_DIRECTORY_PATH, "heartbeat.lock"))
   try {
     const watching = readFileSync(WATCHING_PATH, "utf8")
-    if (!hasWatchedWork(watching)) return
+    const state = readState()
+    const messages = await readMailbox(state.handledMailboxIds)
+    if (!hasWatchedWork(watching) && !messages.length) return
 
     const date = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Madrid" })
-    const state = readState()
     const time = new Date().toLocaleTimeString("en-GB", {
       timeZone: "Europe/Madrid",
       hour12: false,
@@ -191,7 +206,12 @@ async function main(): Promise<void> {
       status,
       updatedAt,
     }))
-    const context = `Current local time, the same zone as the journal: ${time.slice(0, 5)}. Today's journal: ${join(LOG_DIRECTORY_PATH, `${date}.md`)}\n\nQuiet T3 sessions to review: ${JSON.stringify(sessionList)}`
+    const mailboxContext = messages.length
+      ? `\n\nNew messages in the agent mailbox, oldest first:\n\n${messages.map(message => `<message file="${message.name}">\n${message.text}\n</message>`).join("\n\n")}`
+      : ""
+    const context = `Current local time, the same zone as the journal: ${time.slice(0, 5)}. Today's journal: ${join(LOG_DIRECTORY_PATH, `${date}.md`)}\n\nQuiet T3 sessions to review: ${JSON.stringify(sessionList)}${mailboxContext}`
+    // A message counts as handled once an investigation finishes with it in view.
+    const handledMailboxIds = [...state.handledMailboxIds, ...messages.map(message => message.id)]
     // A running session stays out, so that it's reviewed again if its run ends or it stays hung.
     const reviewedSessionKeys = [
       ...state.reviewedSessionKeys,
@@ -210,9 +230,13 @@ async function main(): Promise<void> {
     const lastE2eInvestigatedAt = signals.length
       ? new Date().toISOString()
       : state.lastE2eInvestigatedAt
-    // A stalled result skips the quick check, so the cheap model can't explain it away.
-    const triage: TriageResult = signals.length
-      ? { escalate: true, reason: signals.join(" ") }
+    // A stalled result or a new message skips the quick check, so the cheap model can't dismiss it.
+    const reasons = [
+      ...signals,
+      ...(messages.length ? [`${messages.length} new message(s) in the agent mailbox.`] : []),
+    ]
+    const triage: TriageResult = reasons.length
+      ? { escalate: true, reason: reasons.join(" ") }
       : await runAgent<TriageResult>({
           context,
           role: TRIAGE_ROLE,
@@ -242,13 +266,20 @@ async function main(): Promise<void> {
       writeState({
         notifiedBlockerKeys: [],
         reviewedSessionKeys,
+        handledMailboxIds,
         lastE2eInvestigatedAt,
         e2eObservation,
       })
       return
     }
 
-    writeState({ ...state, reviewedSessionKeys, lastE2eInvestigatedAt, e2eObservation })
+    writeState({
+      ...state,
+      reviewedSessionKeys,
+      handledMailboxIds,
+      lastE2eInvestigatedAt,
+      e2eObservation,
+    })
     const blockerKey = result.blockerKey ?? result.summary
     // A failed delivery throws before the blocker is recorded, so a later run asks again.
     if (shouldNotifyHerb({ blockerKey, notifiedBlockerKeys: state.notifiedBlockerKeys })) {
@@ -256,6 +287,7 @@ async function main(): Promise<void> {
       writeState({
         notifiedBlockerKeys: [...state.notifiedBlockerKeys, blockerKey],
         reviewedSessionKeys,
+        handledMailboxIds,
         lastE2eInvestigatedAt,
         e2eObservation,
       })
@@ -286,9 +318,16 @@ type TriageResult = {
 type HeartbeatState = {
   notifiedBlockerKeys: string[]
   reviewedSessionKeys: string[]
+  /** Drive IDs of agent-mailbox messages already handled. */
+  handledMailboxIds: string[]
   lastE2eInvestigatedAt?: string
   /** When the heartbeat first saw the current e2e count. */
   e2eObservation?: E2eObservation
+}
+
+type MailboxMessage = MailboxFile & {
+  /** The message's Markdown text. */
+  text: string
 }
 
 type LocatedSession = SessionThread & {
