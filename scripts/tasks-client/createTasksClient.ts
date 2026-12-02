@@ -1,5 +1,11 @@
 import { runTasks } from "./runTasks.ts"
-import type { BoardRecord, TasksClient, TasksRunner, TasksResponse } from "./types.ts"
+import type {
+  BoardRecord,
+  TasksClient,
+  TasksResolveResult,
+  TasksResponse,
+  TasksRunner,
+} from "./types.ts"
 
 /** Bind all reads and writes to one enrolled space; never fall back to another provider. */
 export function createTasksClient(
@@ -64,6 +70,19 @@ export function createTasksClient(
       return items
     },
     get: (kind, id) => identity("get", { kind, id }),
+    async resolve(sourceId): Promise<TasksResolveResult> {
+      const result = check(await run("resolve", { sourceId }))
+      if (result.resolution === "unknown") return { resolution: "unknown", record: null }
+      if (result.resolution === "deleted" && result.items?.length === 1)
+        return { resolution: "deleted", record: result.items[0]! }
+      if (result.resolution === "available" && result.items?.length === 1) {
+        const item = result.items[0]!
+        if (item.deleted || item.availability !== "available")
+          throw new Error(`Tasks source ${sourceId} unavailable`)
+        return { resolution: "available", record: item }
+      }
+      throw new Error(`Tasks source ${sourceId} ${result.resolution ?? "invalid"}`)
+    },
     async write(command, input, requestId) {
       const status = await run("status", {})
       if (status.status !== "ok" || status.metadata?.spaceId !== spaceId)

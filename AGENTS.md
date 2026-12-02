@@ -48,6 +48,7 @@ The repo holds the headless jobs behind Leo. There is no web app.
 - [Agent mailbox](docs/agent-mailbox.md): `scripts/agent-mailbox/`, shared with Lynne's agent through Google Drive.
 - [CI watcher](docs/ci-watch.md): `scripts/ci-watch/`, on the Mac.
 - [Tasks integration](docs/tasks-integration.md): `scripts/tasks-client/`.
+- [Asana mirror](docs/asana-mirror.md): `scripts/asana-mirror/`.
 - [Windows setup](docs/windows-briefing.md): the mini owns the scheduled jobs.
 
 ## Boundary with dotfiles

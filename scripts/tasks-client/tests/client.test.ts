@@ -109,3 +109,42 @@ test("returns canonical public links instead of deployment hostnames", async () 
     (await client.write("capture", { title: "Call", eventKey: "e" }, "r")).records?.[0]?.url,
   ).toBe("https://tasks.herbcaudill.com/?task=three")
 })
+
+test("resolves provenance to available, deleted, or unknown and rejects ambiguous lookups", async () => {
+  const run = vi
+    .fn()
+    .mockResolvedValueOnce(
+      response({
+        resolution: "available",
+        items: [
+          {
+            kind: "task",
+            id: "task-1",
+            title: "Task",
+            availability: "available",
+            url: "https://tasks-sigma-seven.vercel.app/?task=task-1",
+          },
+        ],
+      }),
+    )
+    .mockResolvedValueOnce(
+      response({
+        resolution: "deleted",
+        items: [{ kind: "task", id: "task-2", title: "Gone", deleted: true, url: "u" }],
+      }),
+    )
+    .mockResolvedValueOnce(response({ resolution: "unknown", items: [] }))
+    .mockResolvedValueOnce(response({ resolution: "ambiguous", items: [] }))
+  const client = createTasksClient({ spaceId: "space", run })
+
+  const found = await client.resolve("capture:asana:1")
+  expect(found.resolution).toBe("available")
+  expect(found.record?.url).toBe("https://tasks.herbcaudill.com/?task=task-1")
+
+  const deleted = await client.resolve("capture:asana:2")
+  expect(deleted.resolution).toBe("deleted")
+  expect(deleted.record?.id).toBe("task-2")
+
+  expect(await client.resolve("capture:asana:3")).toEqual({ resolution: "unknown", record: null })
+  await expect(client.resolve("capture:asana:4")).rejects.toThrow("ambiguous")
+})
