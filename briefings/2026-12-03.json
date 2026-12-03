@@ -1,0 +1,226 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Ukrainian officials reported at least 25 people killed and more than 90 injured in Russian strikes on Wednesday. At least 10 people died in Kyiv, including a longtime double bassist with Ukraine’s National Opera. The attack damaged the opera house during rehearsals, and the company suspended performances. Germany said its embassy’s facade was damaged and no one there was injured. A separate strike on Kharkiv’s main bus terminal killed six people and injured 34, local officials said.",
+          "headline": "Russian strikes kill at least 25 across Ukraine and damage Germany’s embassy in Kyiv",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cx7v2m90p87qo"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261202-russia-unleashes-deadly-drone-attack-on-central-kyiv"
+            }
+          ]
+        },
+        {
+          "body": "Local authorities said a winter storm flooded at least 20,000 tents across Gaza, forcing some families displaced by the war to move again. Gaza’s Health Ministry said floodwater forced Nasser Hospital in Khan Younis to suspend emergency and radiology services. A spokesman for Al-Aqsa Martyrs Hospital warned of a possible meningitis outbreak, saying monthly cases rose eightfold after the previous storm.",
+          "headline": "Winter storm floods at least 20,000 tents sheltering displaced people in Gaza",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/2/winter-storm-exposes-gazas-fragile-shelters-risks-meningitis-outbreak"
+            }
+          ]
+        },
+        {
+          "body": "Former Israeli Prime Minister Naftali Bennett said his party would refuse to join a government that depends on the Joint List, Israel’s main alliance of Arab-led parties. Gadi Eisenkot’s bloc holds 48 of parliament’s 120 seats, including 12 from Bennett’s party. One path to winning a confidence vote depended on the Joint List and other parties at least abstaining. Eisenkot said talks would continue ahead of his Sunday deadline to form a government that could replace Benjamin Netanyahu’s.",
+          "headline": "Bennett’s refusal to rely on Arab-led parties puts Eisenkot’s coalition bid at risk",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261202-eisenkot-ally-threatens-bid-to-oust-netanyahu-over-arab-party-support"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/3/israels-bennett-rejects-an-eisenkot-government-backed-by-arab-led-parties"
+            }
+          ]
+        },
+        {
+          "body": "The United Arab Emirates withdrew from the diplomatic group it formed with Egypt, Saudi Arabia and the US to pursue a ceasefire in Sudan. Abu Dhabi cited disagreements with Egypt and Saudi Arabia over a transition to civilian rule and said its future involvement would be humanitarian. Sudan’s army had refused to engage with the group’s initiatives because it accused the UAE of backing the rival Rapid Support Forces. The UAE denies backing the group.",
+          "headline": "United Arab Emirates leaves four-country group pursuing a ceasefire in Sudan",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/02/uae-exits-sudan-quad-alliance-uk-veto-lana-nusseibeh-un-secretary-general"
+            }
+          ]
+        },
+        {
+          "body": "A presidential determination published Wednesday makes Syria eligible for US military assistance, equipment and services, nearly two years after Bashar al-Assad’s government fell. Washington has yet to announce an aid package, and Congress would still need to approve funding for military purchases. Syria welcomed the decision, which follows the reopening of the US embassy in Damascus and the easing of restrictions on arms sales.",
+          "headline": "Trump makes Syria eligible for US military aid",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Senate unanimously approved a bill that would let Jeffrey Epstein’s survivors, state attorneys general and members of Congress challenge the Justice Department in federal court over records they believe were unlawfully withheld or redacted. The House passed it 419–4. The measure follows a 2025 law that required the department to publish unclassified records subject to specified exceptions. The White House has given no firm indication of whether President Donald Trump will sign the new bill.",
+          "headline": "Congress sends Trump a bill allowing Epstein survivors to challenge withheld records",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261202-us-senate-unanimously-passes-bill-to-release-more-epstein-files-sends-to-trump"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/2/us-congress-passes-a-new-epstein-files-bill-what-would-it-do"
+            }
+          ]
+        },
+        {
+          "body": "The Supreme Court heard arguments over whether the Second Amendment allows Connecticut and Cook County, Illinois, to ban assault-style rifles. The challengers and the Trump administration argued that the Constitution protects firearms widely owned for lawful purposes. Lawyers defending the bans cited a historical tradition of regulating particularly dangerous weapons. Several justices questioned how that argument fits with the court’s precedent protecting semiautomatic handguns.",
+          "headline": "Supreme Court hears challenges to bans on assault-style rifles",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/politics/2026/12/02/supreme-court-appears-skeptical-that-bans-ar-15-rifles-are-constitutional/"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c3174x15x75wo"
+            }
+          ]
+        },
+        {
+          "body": "House lawmakers said Nvidia general counsel Tim Teter gave more detailed answers about the company’s customers and contradicted CEO Jensen Huang in parts of their closed-door interviews. One lawmaker said the two gave different accounts of who was responsible for export-control compliance. The questions came as Congress examines whether restricted Nvidia chips reached China through intermediaries. Huang was due to testify publicly before the Senate Banking Committee on Thursday.",
+          "headline": "Lawmakers say Nvidia lawyer’s testimony diverged from CEO Jensen Huang’s",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cw1l0r63np6qo"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/economy/2026/12/3/nvidias-top-lawyer-contradicted-ceo-huang-in-testimony-us-lawmakers-say"
+            }
+          ]
+        },
+        {
+          "body": "Warren Buffett, who built Berkshire Hathaway into one of the world’s largest companies, died at 96. Forbes estimated that he had given away more than $72 billion during his lifetime, including about $47 billion to the Gates Foundation. In 2010, Buffett and Bill Gates launched the Giving Pledge, asking other billionaires to donate at least half their wealth. Buffett pledged more than 99% of his own fortune to philanthropy and expected proceeds from his Berkshire shares to go to charitable causes within a decade of his estate being settled.",
+          "headline": "Warren Buffett dies at 96 after pledging nearly all his fortune to charity",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/obituaries/2026/12/01/warren-buffett-homespun-investor-who-built-vast-fortune-dies-96/"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c6vg2r1k37k4o"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Guardia Civil asked Judge Santiago Pedraz to examine whether caretaker Prime Minister Pedro Sánchez had ties to a group suspected of trying to undermine corruption inquiries involving the Socialist Party. Investigators cited messages recovered from the phones of former party member Leire Díez and businessman Javier Pérez Dolset. Sánchez denied the allegations and said he had never met the people named in the report. Anti-corruption prosecutors are preparing an opinion, and any case against Sánchez would have to go to the Supreme Court while he retains his special jurisdiction.",
+          "headline": "Spanish police ask judge to investigate Sánchez over alleged plot to obstruct corruption inquiries",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-02/la-uco-pide-al-juez-investigar-la-relacion-de-pedro-sanchez-con-la-trama-del-caso-leire-diez.html"
+            },
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-03/anticorrupcion-resolvera-en-los-proximos-dias-su-informe-sobre-la-imputacion-de-pedro-sanchez.html"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/02/pedro-sanchez-denies-role-in-alleged-plot-targeting-corruption-investigations"
+            }
+          ]
+        },
+        {
+          "body": "Francina Armengol, president of Spain’s Congress of Deputies and a former president of the Balearic Islands, accepted a request from regional Socialist leaders to chair the party’s interim committee. The party is expected to formally establish the committee on Saturday after Pedro Sánchez resigned as secretary general following the election defeat. The committee will set the timetable for choosing his successor, a decision that has divided regional leaders.",
+          "headline": "Francina Armengol to lead Spain’s Socialists until the party chooses Sánchez’s successor",
+          "sources": [
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261202/francina-armengol-presidira-gestora-del-psoe/17342021.shtml"
+            },
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/politica/20261202/francina-armengol-acepta-presidir-gestora-psoe-137120196"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Catalunya’s civil protection agency has scheduled a chemical emergency alert test for 10 a.m. on Thursday, December 3. Phones in affected areas will receive an ES-Alert identifying the drill before sirens sound. In Barcelona, the sirens are expected to be audible around the cargo port and Zona Franca. The test also covers parts of L’Hospitalet and the Baix Llobregat, with 119 sirens scheduled to sound across Catalunya.",
+          "headline": "Chemical emergency siren test at 10 a.m. includes Barcelona’s cargo port and Zona Franca",
+          "sources": [
+            {
+              "name": "El Periódico Barcelona",
+              "url": "https://www.elperiodico.com/es/tarragona/20261202/proteccio-civil-activara-sirenas-riesgo-quimico-catalunya-barcelona-tarragona-diciembre-136917334"
+            },
+            {
+              "name": "Tot Barcelona",
+              "url": "https://www.totbarcelona.cat/actualitat/el-proxim-3-de-desembre-sonaran-les-sirenes-de-risc-quimic-al-baix-llobregat-i-el-barcelones-saps-que-has-de-fer-757426/"
+            }
+          ]
+        },
+        {
+          "body": "Four delivery workers aged 20 to 26 died in a fire in the Camps Blancs neighborhood of Sant Boi de Llobregat. Twelve people were sleeping in the three-bedroom apartment, and local police and neighbors forced open a metal grille so eight could escape. Police are investigating the cause. The fire renewed attention to overcrowded housing in the Barcelona area, where city records show that 2,328 Barcelona homes had more than 10 registered residents in 2025, up from 1,279 in 2021.",
+          "headline": "Sant Boi apartment fire kills four delivery workers and draws attention to overcrowding",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/almenys-4-morts-i-11-ferits-en-lincendi-dun-habitatge-de-sant-boi-de-llobregat/noticia/3443223/"
+            },
+            {
+              "name": "El Periódico Barcelona",
+              "url": "https://www.elperiodico.com/es/barcelona/20261202/incendio-mortal-sant-boi-reabre-herida-vivienda-sobreocupadas-area-barcelona-137086025"
+            }
+          ]
+        },
+        {
+          "body": "Catalunya’s democratic memory law gives authorities two years to remove Franco-era symbols from public spaces and one year to take down the Battle of the Ebro monument in Tortosa. It authorizes fines of up to €150,000 for offenses including glorifying the dictatorship or damaging memorial sites. Five parties backed the law, while the PP and Vox voted against it and Aliança Catalana abstained. A group that wants to keep and reinterpret the Tortosa monument is exploring ways to challenge its removal.",
+          "headline": "Catalan parliament votes to remove Franco-era symbols and fine glorification of the dictatorship",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/aprovada-la-llei-de-memoria-democratica-al-parlament-preveu-sancions-i-retirar-simbols-franquistes/noticia/3443325/"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261202/11698935/catalunya-aprueba-amplia-mayoria-ley-multa-enaltecimiento-franquismo.html"
+            }
+          ]
+        },
+        {
+          "body": "A Barcelona court acquitted four National Police officers in the only case over police actions during the 2017 Catalan independence referendum to reach trial. Roger Español lost an eye after a rubber projectile struck him outside the Ramon Llull school. The judges found that the projectile had ricocheted and that the officers had acted without intent to injure him. The court said potential negligence fell within the scope of Spain’s 2024 amnesty law. Español’s lawyers said they would challenge the ruling.",
+          "headline": "Barcelona court acquits four police officers after protester lost an eye during the 2017 referendum",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/la-sentencia-del-cas-roger-espanol-unic-episodi-de-violencia-policial-de-l1-o-jutjat-es-comunica-avui/noticia/3443208/"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261202/11699057/justicia-absuelve-cuatro-policias-acusados-dejar-tuerto-roger-espanol.html"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
