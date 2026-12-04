@@ -1,0 +1,264 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "A Russian strike hit the Oasis shopping mall in Kyiv’s Obolon district on Thursday morning, killing four people and injuring 26, city police said. The Guardian reported five deaths across the capital that day, the third in a row of daytime Russian attacks. Kyiv Mayor Vitali Klitschko declared Friday a day of mourning for those killed in this week’s strikes. US-led talks to end the war have yet to produce a breakthrough.",
+          "headline": "Russian strike kills four at Kyiv shopping mall on third day of attacks",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/video/20261203-4-killed-as-kyiv-mall-takes-direct-russian-hit-in-third-straight-day-of-strikes"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/03/russia-strikes-shopping-centre-attacks-kyiv-ukraine"
+            }
+          ]
+        },
+        {
+          "body": "Edmundo González Urrutia returned to Venezuela from Spain on Thursday, more than two years after fleeing an arrest warrant issued following the disputed 2024 presidential election. Opposition tally sheets indicated that he had won by a wide margin, while the election authority declared Nicolás Maduro the winner without publishing its usual breakdown. Supporters calling for elections and opposition leader María Corina Machado greeted González at the airport. An interim government led by Maduro’s former vice president, Delcy Rodríguez, has been running the country since US forces removed Maduro in January.",
+          "headline": "Venezuelan opposition leader Edmundo González returns after two years in exile",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261204-venezuela-opposition-figure-gonz%C3%A1lez-returns-home-after-two-years-in-exile"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/3/venezuelan-opposition-figure-edmundo-gonzalez-returns-from-exile"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c3702117kdj5o"
+            }
+          ]
+        },
+        {
+          "body": "Saudi Arabia said Houthi rebels targeted Riyadh with a missile on Thursday and that falling debris hit an office tower in the city center, injuring four people. France 24 described it as the first reported strike to reach central Riyadh in the years-long conflict between the Iran-backed Houthis and the Saudi-led coalition.",
+          "headline": "Debris from Houthi missile attack injures four in central Riyadh",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261203-houthi-rebels-strike-central-riyadh-for-first-time-in-years-long-war"
+            }
+          ]
+        },
+        {
+          "body": "Haitian and Salvadoran forces retook a power facility and the Admiral Killick Coast Guard Base in Carrefour, a suburb of Port-au-Prince held by gangs for more than two years, Salvadoran President Nayib Bukele said. El Salvador sent 2,500 troops to Haiti in October after four Salvadoran personnel went missing in a gang attack. Many residents have welcomed the intervention, but lasting territorial gains remain uncertain. Gang violence has displaced nearly 1.5 million people across Haiti.",
+          "headline": "Salvadoran troops help Haitian forces retake power facility and coast guard base",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/4/salvadoran-troops-in-haiti-seize-critical-infrastructure-from-gangs"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261203-salvadoran-soldiers-in-haiti-a-pr-stunt-for-bukele-or-actual-progress-on-the-ground"
+            }
+          ]
+        },
+        {
+          "body": "EU interior ministers agreed on a 2027 plan to share responsibility for asylum, setting figures of 30,000 relocations and €600 million in financial contributions. Spain, Italy, Greece and Cyprus qualify for support because the EU considers them under migration pressure. Member states can contribute by receiving asylum seekers, providing money or offering operational support. The agreement falls below the European Commission’s proposal of 35,000 relocations and €700 million.",
+          "headline": "EU agrees to 30,000 asylum relocations and €600 million in support for 2027",
+          "sources": [
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261203/ue-acuerda-30000-reubicaciones-migrantes-600-millones-ayudas-para-2027/17343482.shtml"
+            }
+          ]
+        },
+        {
+          "body": "Prime Minister Mark Carney said Canada is on track to cut emissions by about 25% from 2005 levels by 2030, short of its pledge to cut them by 40% to 45%. The House of Commons narrowly passed Bill C-39 the same day. The bill would set a one-year federal review timeline for eligible projects such as mines and pipelines in designated regions and is now headed to the Senate. The government says shorter reviews will attract investment. Environmental, labor and Indigenous groups warn that the bill could weaken safeguards.",
+          "headline": "Canada says it will miss its 2030 climate target as fast-track bill advances",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cmdx1jkl51wlo"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/4/canadas-controversial-bill-to-fast-track-projects-clears-house-of-commons"
+            }
+          ]
+        },
+        {
+          "body": "French authorities detained former Syrian general Bassam al-Hassan after Lebanon extradited him and placed him under formal investigation over alleged complicity in war crimes and crimes against humanity. Al-Hassan advised Bashar al-Assad and served as a liaison between the Syrian presidency and the research center responsible for the country’s chemical weapons program. The case concerns attacks near Damascus in August 2013 that killed more than 1,400 people, according to US intelligence and rights groups.",
+          "headline": "France detains former Assad adviser in investigation of 2013 chemical attacks",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/france/20261203-france-holds-former-assad-adviser-for-war-crimes-over-2013-syria-chemical-attacks"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/02/syria-general-arrested-france-chemical-attacks-2013-bassam-al-hassan"
+            }
+          ]
+        },
+        {
+          "body": "The US National Security Agency urged operators of national security systems to accelerate their transition to post-quantum cryptography after AI developers reported findings that could affect the security of some systems used to protect sensitive information. Eight companies, including Apple, Google, Microsoft, Anthropic and OpenAI, backed a faster rollout. Officials said they saw no immediate, widespread threat to current encryption. Post-quantum standards are designed to resist attacks from future quantum computers.",
+          "headline": "US agencies and major tech companies urge faster adoption of post-quantum cryptography",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/els-eua-i-les-tecnologiques-urgeixen-a-actualitzar-lencriptacio-a-internet-aixo-ja-no-es-un-simulacre/noticia/3443494/"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/vida/20261203/11699629/grandes-tecnologicas-urgen-inusual-comunicado-conjunto-migrar-cifrado-poscuantico-posible.html"
+            }
+          ]
+        },
+        {
+          "body": "An EU ban on AI tools that let users create sexual deepfakes without consent took effect Wednesday. Regulators asked Apple, Google and Meta to explain how they keep such apps off their platforms. The ban follows an international backlash over explicit fake images generated by Elon Musk’s Grok chatbot.",
+          "headline": "EU ban on AI tools for nonconsensual sexual deepfakes takes effect",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261203-eu-ban-on-sexual-deepfakes-comes-into-effect-after-grok-scandal-over-ai-nudes"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Associated Press called Minnesota’s 1st Congressional District for Democrat Jake Johnson after a recount confirmed his narrow victory over three-term Republican Rep. Brad Finstad. It was the last House race to be called from the November midterms and gives Democrats 260 seats, the largest House majority for either party since the 1990 election. Donald Trump carried the southern Minnesota district by 12 points in 2024. Democrats are set to take control of both chambers in January.",
+          "headline": "Minnesota recount confirms Jake Johnson’s win, giving Democrats 260 House seats",
+          "sources": [
+            {
+              "name": "Politico",
+              "url": "https://www.politico.com/news/2026/12/03/minnesotas-jake-johnson-becomes-the-260th-house-democrat-after-recount-confirms-his-victory-01192813"
+            }
+          ]
+        },
+        {
+          "body": "Nvidia CEO Jensen Huang told the Senate Banking Committee he believes computers containing Nvidia’s advanced chips were smuggled into China. Senators from both parties questioned him about compliance with US export controls and his relationship with Alice Huang, an executive linked to Singapore-based customer Megaspeed. US authorities are investigating whether Megaspeed diverted restricted chips. Huang said Nvidia’s review found no evidence that the firm had done so, and he denied sharing confidential information with Alice Huang.",
+          "headline": "Nvidia chief tells US Senate its AI chips were likely smuggled into China",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cmrrgn7k29wdo"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/video/20261203-explosive-session-nvidia-ceo-jensen-huang-grilled-on-national-security-issues"
+            }
+          ]
+        },
+        {
+          "body": "President Donald Trump signed the Bipartisan American Affordability and Jobs Act on Thursday, setting a two-year target for major federal environmental reviews. Supporters say the law will help clear a backlog of infrastructure projects, including transmission lines and power plants. Some Democrats backed it for its potential to speed up renewable energy projects. Environmental groups and other critics warned that it could weaken protections for public lands, wildlife and tribal communities.",
+          "headline": "Trump signs law to speed up federal permitting for major projects",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/3/trump-signs-permitting-bill-for-development-despite-environment-concerns"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "People’s Party leader Alberto Núñez Feijóo and Vox leader Santiago Abascal met in Madrid on Wednesday, three days after Spain’s general election, to begin negotiating a coalition. They agreed to keep the talks and the identities of their negotiators private until a deal is reached. The parties want to hold a parliamentary vote to install Feijóo as prime minister by mid-January. Tax cuts, housing and immigration are among the issues on the table.",
+          "headline": "PP and Vox begin private coalition talks with a January vote in sight",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/elecciones-generales/2026-12-04/a-puerta-cerrada-y-a-toda-velocidad-el-plan-de-pp-y-vox-para-sellar-la-coalicion-antes-de-que-surjan-las-grietas.html"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261203/11699781/feijoo-abascal-mantienen-reunion-presencial-iniciar-negociaciones.html"
+            }
+          ]
+        },
+        {
+          "body": "Spain’s anti-corruption prosecutors asked a judge to hear testimony from former PSOE officials Leire Díez and Santos Cerdán and businessman Javier Pérez-Dolset before deciding whether to seek a Supreme Court investigation of acting Prime Minister Pedro Sánchez. The three are under investigation over an alleged effort to disrupt court cases involving the PSOE or people close to Sánchez. A Civil Guard report suggested Sánchez played a role, which he denied. Prosecutors said a referral to the Supreme Court would require a sufficient and objective basis.",
+          "headline": "Spanish prosecutors seek testimony before deciding whether to pursue a Sánchez investigation",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-03/la-fiscalia-pide-al-juez-pedraz-que-declaren-leire-diez-cerdan-y-dolset-antes-de-decidir-sobre-pedro-sanchez.html"
+            },
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261203/anticorrupcion-sanchez-uco-supremo-leire-cerdan/17342861.shtml"
+            }
+          ]
+        },
+        {
+          "body": "National Court judge María Tardón summoned Spain’s secretary of state for security, Aina Calvo, to testify as a suspect on December 9 in an investigation into the government’s response to large-scale border crossings from Morocco into Ceuta on July 30 and 31. The judge cited evidence that Calvo received updates and requests for action and took part in coordination meetings. Investigators are examining what she knew, which measures she considered and who made the decisions.",
+          "headline": "Spanish judge puts security secretary Aina Calvo under investigation over Ceuta response",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-03/la-jueza-cita-a-la-numero-dos-de-marlaska-por-la-gestion-de-la-entrada-masiva-en-ceuta.html"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261203/11700069/juez-imputa-numero-dos-marlaska-entrada-masiva-ceuta.html"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "About 600 security screening workers at Barcelona-El Prat Airport have been called to strike from December 4 through January 7, covering the December long weekend and Christmas travel period. The government set minimum service at 90%. The CSIF union says understaffing at contractor I-SEC has left some guards working as many as 260 hours in a month and is calling for more predictable shifts and vacation scheduling. The company said talks were continuing.",
+          "headline": "Barcelona airport security staff call strike from December 4 through January 7",
+          "sources": [
+            {
+              "name": "betevé",
+              "url": "https://beteve.cat/economia/convocada-vaga-filtres-seguretat-aeroport-prat-purissima-nadal/"
+            },
+            {
+              "name": "El Periódico Barcelona",
+              "url": "https://www.elperiodico.com/es/economia/20261203/convocada-huelga-controles-seguridad-aeropuerto-barcelona-el-prat-puente-navidad-137147010"
+            }
+          ]
+        },
+        {
+          "body": "Former Catalan president Carles Puigdemont plans to fly from Brussels to Barcelona on December 12 after Spain’s Supreme Court closed his case under the amnesty law and his arrest warrants were lifted. The Catalan Parliament is preparing a formal welcome, and Girona, where he was mayor, plans a reception on December 14. Puigdemont is due to take his seat at a parliamentary session on December 16 for the first time since leaving Catalunya in 2017.",
+          "headline": "Puigdemont plans December 12 return to Catalunya after arrest warrants are lifted",
+          "sources": [
+            {
+              "name": "betevé",
+              "url": "https://beteve.cat/politica/agenda-carles-puigdemont-retorn-catalunya/"
+            },
+            {
+              "name": "Diari de Girona",
+              "url": "https://www.diaridegirona.cat/girona/2026/12/03/girona-prepara-acte-benvinguda-puigdemont-137138162.html"
+            }
+          ]
+        },
+        {
+          "body": "The EU Court of Justice dismissed a referral from Catalunya’s high court, clearing the way for amnesty for ERC politicians Josep Maria Jové and Lluís Salvadó. The two former Catalan government officials were accused of misusing public funds in connection with the 2017 independence referendum. The Catalan court had asked whether granting amnesty could affect the EU’s financial interests. The EU court found the question inadmissible and left the Catalan court to apply the amnesty.",
+          "headline": "EU court clears the way for amnesty for Catalan officials Jové and Salvadó",
+          "sources": [
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261203/11700324/tribunal-justicia-ue-abre-puerta-amnistia-jove-salvado.html"
+            },
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/politica/20261203/tribunal-superior-justicia-union-europea-via-libre-a-la-amnistia-de-jove-y-salvado-137163591"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
