@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { homedir } from "node:os"
 import { join, relative } from "node:path"
@@ -7,7 +8,7 @@ import { selectFixAssignments, type FixLane, type RouteFailures } from "./select
 
 /**
  * Keep a parity fix agent running on each fix lane. When a lane's agent has finished, start a fresh
- * one on the route with the most failing new-app claims that no agent has had in the last day. No
+ * one on the next route that no agent has had in the last day, as selectFixAssignments ranks them. No
  * model decides anything here; the agents do the fixing, and the sweep credits their commits.
  */
 
@@ -17,7 +18,10 @@ const STATE_PATH = join(homedir(), ".local/state/parity-sweep/fix-agents.json")
 const FIX_LANES: FixLane[] = [
   { lane: "mini-route-check", port: 9445 },
   { lane: "mini-review", port: 9446 },
+  { lane: "mini", port: 9447 },
 ]
+/** The ledger just before the continuous sweep first published: what passed under the old process. */
+const BASELINE_REVISION = "55db430863^"
 /** The `author` role in Herb's model table. */
 const MODEL = { provider: "codex", model: "gpt-6.2-sol", option: "reasoningEffort=high" }
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
@@ -29,6 +33,33 @@ type Assignment = { threadId: string; lane: string; route: string; startedAt: st
 const readAssignments = (): Assignment[] =>
   existsSync(STATE_PATH) ? JSON.parse(readFileSync(STATE_PATH, "utf8")).assignments : []
 
+/** Flatten a run's scenarios into "scenario, claim, hash" keys, so a changed test never matches. */
+const claimHashes = (scenarios: Record<string, Record<string, string>> | undefined) =>
+  new Set(
+    Object.entries(scenarios ?? {}).flatMap(([scenario, claims]) =>
+      Object.entries(claims).map(([claim, hash]) => `${scenario}|${claim}|${hash}`),
+    ),
+  )
+
+/** Read a route's review record as it stood at the baseline, if it existed then. */
+const readBaselineRecord = (reviewFile: string) => {
+  try {
+    return JSON.parse(
+      execFileSync(
+        "git",
+        ["show", `${BASELINE_REVISION}:tests/e2e/coverage/reviews/${reviewFile}`],
+        {
+          cwd: REVIEWS_DIRECTORY,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "ignore"],
+        },
+      ),
+    )
+  } catch {
+    return undefined
+  }
+}
+
 /** Read every route's failing new-app claims from the sweep checkout's review records. */
 const readRouteFailures = (): RouteFailures[] => {
   const routes: RouteFailures[] = []
@@ -38,14 +69,14 @@ const readRouteFailures = (): RouteFailures[] => {
       if (entry.isDirectory()) visit(path)
       else if (entry.name.endsWith(".json")) {
         const record = JSON.parse(readFileSync(path, "utf8"))
-        const failing = Object.values<Record<string, string>>(record.newApp?.failing ?? {}).reduce(
-          (count, claims) => count + Object.keys(claims).length,
-          0,
-        )
+        const reviewFile = relative(REVIEWS_DIRECTORY, path).replaceAll("\\", "/")
+        const failing = claimHashes(record.newApp?.failing)
+        const passedBefore = claimHashes(readBaselineRecord(reviewFile)?.newApp?.passing)
         routes.push({
           route: record.route,
-          reviewFile: relative(REVIEWS_DIRECTORY, path).replaceAll("\\", "/"),
-          failing,
+          reviewFile,
+          failing: failing.size,
+          regressed: [...failing].filter(claim => passedBefore.has(claim)).length,
         })
       }
     }
@@ -55,8 +86,8 @@ const readRouteFailures = (): RouteFailures[] => {
 }
 
 /** The whole brief a fix agent gets. */
-const brief = ({ lane, port, route, reviewFile, failing }: FixLane & RouteFailures) =>
-  `I'm Leo, Herb's chief of staff. Make more e2e claims pass on the new app for the route \`${route}\` (review record \`tests/e2e/coverage/reviews/${reviewFile}\`; find its spec from there). The ledger shows ${failing} failing claims.
+const brief = ({ lane, port, route, reviewFile, failing, regressed }: FixLane & RouteFailures) =>
+  `I'm Leo, Herb's chief of staff. Make more e2e claims pass on the new app for the route \`${route}\` (review record \`tests/e2e/coverage/reviews/${reviewFile}\`; find its spec from there). The ledger shows ${failing} failing claims${regressed ? `, and ${regressed} of them passed before with the same test code, so look first for a recent app or helper change that broke them together` : ""}.
 
 - Read \`apps/web/docs/e2e-parity.md\` first, especially "When a claim fails" and "When you change a claim". The default fix is in the app.
 - Your lane is \`${lane}\`, app port ${port}. Prepare it from \`tests/e2e\` with \`pnpm run lane ${lane} validate-quick\`. If that refuses without admin rights, run it through \`Start-Process pwsh -Verb RunAs -Wait\`; the mini elevates without a prompt. Then iterate from \`apps/web\` with \`pnpm dev:parity --lane ${lane} --port ${port} --path <spec> --grep "<scenario>"\`. Restore the lane again before repeating mutating scenarios.

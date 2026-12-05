@@ -14,9 +14,14 @@ export type RouteFailures = {
   reviewFile: string
   /** Failing new-app claims. */
   failing: number
+  /** Failing claims that passed before, with the same test code: usually one shared cause. */
+  regressed: number
 }
 
-/** Pair each free lane with the unassigned route that has the most failing claims. */
+/**
+ * Pair each free lane with an unassigned route: routes with the most regressed claims first, since
+ * one fix often restores many of them, then routes with the most failing claims.
+ */
 export function selectFixAssignments(input: {
   /** Lanes with no running fix agent. */
   freeLanes: FixLane[]
@@ -27,7 +32,7 @@ export function selectFixAssignments(input: {
 }): (FixLane & RouteFailures)[] {
   const candidates = input.routes
     .filter(route => route.failing > 0 && !input.assignedRoutes.has(route.route))
-    .toSorted((a, b) => b.failing - a.failing)
+    .toSorted((a, b) => b.regressed - a.regressed || b.failing - a.failing)
   return input.freeLanes.flatMap((lane, index) =>
     candidates[index] ? [{ ...lane, ...candidates[index] }] : [],
   )
