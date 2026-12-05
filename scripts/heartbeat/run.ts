@@ -24,6 +24,7 @@ import {
   type HeartbeatResult,
   type SessionThread,
 } from "./heartbeat.ts"
+import { dispatchFixAgents } from "../parity-sweep/dispatch.ts"
 import { runT3 } from "./runT3.ts"
 
 const LEO_PROJECT_ID = "mcp:4efda691-8e1e-47a1-80e5-dea589320403"
@@ -183,6 +184,13 @@ async function main(): Promise<void> {
   mkdirSync(STATE_DIRECTORY_PATH, { recursive: true })
   const release = acquireMorningBriefingRunLock(join(STATE_DIRECTORY_PATH, "heartbeat.lock"))
   try {
+    // Parity fix agents are dispatched by script, before and regardless of any model run.
+    try {
+      const started = await dispatchFixAgents()
+      if (started.length) console.log(`Started parity fix agents: ${JSON.stringify(started)}`)
+    } catch (error) {
+      console.error(`Parity fix dispatch failed: ${error instanceof Error ? error.message : error}`)
+    }
     const watching = readFileSync(WATCHING_PATH, "utf8")
     const state = readState()
     const messages = await readMailbox(state.handledMailboxIds)
