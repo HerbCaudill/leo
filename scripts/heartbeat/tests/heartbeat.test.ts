@@ -10,7 +10,6 @@ import {
   planHerbAsk,
   readE2eTarget,
   sessionKey,
-  settleE2eResult,
   shouldNotifyHerb,
   type SessionThread,
 } from "../heartbeat.ts"
@@ -232,36 +231,5 @@ describe("isE2eInvestigationDue", () => {
 
   it("isn't due again within two hours", () => {
     expect(isE2eInvestigationDue({ lastInvestigatedAt: "2026-11-02T10:30:00Z", now })).toBe(false)
-  })
-})
-
-describe("settleE2eResult", () => {
-  const noAsk = {
-    blockerKey: null,
-    question: null,
-    title: null,
-    ownerThreadId: null,
-    ownerMachine: null,
-  }
-
-  it("turns a quiet result into a blocker for Herb while results are stalled", () => {
-    expect(
-      settleE2eResult({
-        result: { ...noAsk, outcome: "quiet", summary: "Memory is holding checks." },
-        signals: ["routeCheckPassing hasn't moved in 4 hours (still 150)."],
-      }),
-    ).toEqual({
-      ...noAsk,
-      outcome: "needs_herb",
-      summary: "routeCheckPassing hasn't moved in 4 hours (still 150). Memory is holding checks.",
-      blockerKey: "e2e-no-progress",
-    })
-  })
-
-  it("leaves other results alone", () => {
-    const acted = { ...noAsk, outcome: "acted" as const, summary: "Refilled." }
-    expect(settleE2eResult({ result: acted, signals: ["stalled"] })).toEqual(acted)
-    const quiet = { ...noAsk, outcome: "quiet" as const, summary: "Fine." }
-    expect(settleE2eResult({ result: quiet, signals: [] })).toEqual(quiet)
   })
 })

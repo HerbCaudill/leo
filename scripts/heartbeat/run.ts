@@ -18,7 +18,6 @@ import {
   planHerbAsk,
   readE2eTarget,
   sessionKey,
-  settleE2eResult,
   shouldNotifyHerb,
   type E2eObservation,
   type E2eTarget,
@@ -249,14 +248,11 @@ async function main(): Promise<void> {
       return
     }
 
-    const result = settleE2eResult({
-      result: await runAgent<HeartbeatResult>({
-        context: `${context}\n\nWhy the quick check flagged this: ${triage.reason}`,
-        role: INVESTIGATION_ROLE,
-        name: "investigation",
-        promptName: "heartbeat",
-      }),
-      signals,
+    const result = await runAgent<HeartbeatResult>({
+      context: `${context}\n\nWhy the quick check flagged this: ${triage.reason}`,
+      role: INVESTIGATION_ROLE,
+      name: "investigation",
+      promptName: "heartbeat",
     })
     console.log(`${new Date().toISOString()} ${result.outcome}: ${result.summary}`)
 

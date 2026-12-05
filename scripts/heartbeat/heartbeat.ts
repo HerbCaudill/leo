@@ -144,20 +144,6 @@ export function isE2eInvestigationDue(
   return args.now.getTime() - new Date(args.lastInvestigatedAt).getTime() >= 2 * HOUR_MS
 }
 
-/** Don't let an investigation go quiet about a stalled result: if it took no action, Herb hears about it. */
-export function settleE2eResult(
-  /** The investigation's result and the signals that triggered it. */
-  args: SettleE2eResultArgs,
-): HeartbeatResult {
-  if (args.result.outcome !== "quiet" || !args.signals.length) return args.result
-  return {
-    ...args.result,
-    outcome: "needs_herb",
-    summary: `${args.signals.join(" ")} ${args.result.summary}`,
-    blockerKey: "e2e-no-progress",
-  }
-}
-
 /** List the hours that recorded a count for the metric, oldest first. */
 function readSamples(history: CoverageHistoryEntry[], metric: string) {
   return history.flatMap(({ hour, claims }) => {
@@ -300,11 +286,4 @@ export type HeartbeatResult = {
   ownerThreadId: string | null
   /** Machine the owning thread runs on. */
   ownerMachine: "mini" | "mac" | null
-}
-
-export type SettleE2eResultArgs = {
-  /** The investigation's result. */
-  result: HeartbeatResult
-  /** Signals that triggered the investigation. */
-  signals: string[]
 }
