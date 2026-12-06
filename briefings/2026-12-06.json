@@ -1,0 +1,142 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Iran’s Revolutionary Guard navy said explosions and fires struck five oil tankers in the eastern Strait of Hormuz on Saturday as they tried to transfer crude oil. The UK Maritime Trade Operations agency separately reported four tanker incidents off the United Arab Emirates on Friday and Saturday, with crew members injured in at least two. At the Doha Forum, UN Secretary-General António Guterres proposed that Iran reopen the strait in exchange for US acceptance of limited, internationally monitored uranium enrichment in Iran. Washington has been pressing Tehran to end enrichment and send its stockpile abroad.",
+          "headline": "Iran reports five tanker fires as UN chief proposes a deal to reopen the Strait of Hormuz",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/05/iran-reopen-strait-of-hormuz-us-accepts-nuclear-rights-says-un-secretary-general"
+            }
+          ]
+        },
+        {
+          "body": "Israeli prime ministerial hopeful Gadi Eisenkot is seeking support from the ultra-Orthodox United Torah Judaism party and the Arab-led Ra’am party to replace caretaker Prime Minister Benjamin Netanyahu. Ultra-Orthodox leaders met Saturday to consider a proposal on military service exemptions, a concession from Eisenkot’s campaign pledge of universal service. His bloc holds 47 of the Knesset’s 120 seats, short of the 61 required for a majority. Eisenkot has until 11:59 p.m. local time on Sunday to tell President Isaac Herzog whether he has formed a government, which would then face a confidence vote.",
+          "headline": "Israel’s Eisenkot seeks ultra-Orthodox support before Sunday’s deadline to form a government",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/6/israeli-ultra-orthodox-leaders-discuss-eisenkots-coalition-proposal"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/04/israel-eisenkot-races-to-form-government-before-sunday-deadline"
+            }
+          ]
+        },
+        {
+          "body": "Pakistan said five Pakistanis, two South Africans and one Australian were killed after militants stormed a camp at the Reko Diq copper and gold project in Balochistan and took hostages. The separatist Balochistan Liberation Front claimed responsibility. Pakistani authorities said security forces evacuated more than 1,000 employees and killed all seven attackers during the rescue operation. Mine co-owner Barrick suspended operations. Pakistan accused India of backing the attackers, and India denied involvement.",
+          "headline": "Eight killed in attack on Pakistan’s Reko Diq mine",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cm782xw1dw56o"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/06/one-australian-hostage-killed-by-militants-in-pakistan-barrick-reko-diq-mine-attack"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news-analysis/2026/12/5/reko-diq-attack-can-pakistan-protect-its-biggest-mining-bet"
+            }
+          ]
+        },
+        {
+          "body": "Hezbollah leader Naim Qassem announced a campaign of demonstrations and sit-ins as Lebanon’s government presses the group to disarm. The protests began after the government referred an explosives trafficking case involving 13 defendants to the Judicial Council. Demonstrators continued blocking roads around Beirut on Saturday, and Prime Minister Nawaf Salam said at least 80 soldiers and security personnel had been injured since Tuesday. Qassem said Hezbollah did not intend to confront the Lebanese army.",
+          "headline": "Hezbollah announces political campaign as Beirut protests continue",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cklyezl0e366o"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/5/hezbollah-chief-vows-political-campaign-to-defend-groups"
+            }
+          ]
+        },
+        {
+          "body": "Niger has expelled more than 1,000 people from its Arab communities to neighboring Chad, France 24 reported from the Chadian side of the border. The expulsions follow months of harassment by Nigerien authorities targeting people identified as Arab, including people born in Niger as well as in Chad.",
+          "headline": "Niger expels more than 1,000 people from Arab communities to Chad",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/why-are-niger-s-arab-communities-being-forced-out-of-the-country"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "The US Army executed former military psychiatrist Nidal Hasan by firing squad on Saturday for the 2009 Fort Hood shooting in Texas, which killed 13 people and injured more than 30. It was the first US military execution since 1961. Hasan’s lawyers unsuccessfully sought a delay after years of litigation. The Army said 55 victims and family members witnessed the execution.",
+          "headline": "US Army executes Fort Hood gunman in first military execution since 1961",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cv8e0507432jo"
+            },
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/national-security/2026/12/05/fort-hood-shooter-nidal-hasan-set-be-executed-by-firing-squad/"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "Vox plans to have all 52 of its lawmakers vote to make Popular Party leader Alberto Núñez Feijóo prime minister even if the two parties fail to agree on a coalition, El Mundo reported. The parties hold 186 seats between them and have named teams to negotiate a governing program. El País reported that Feijóo wants a commitment to pass several budgets and has set limits on concessions involving protections for victims of gender-based violence, eligibility for public aid, legal immigration routes, LGBT rights and regional autonomy.",
+          "headline": "Vox will back Feijóo for prime minister even without a coalition deal",
+          "sources": [
+            {
+              "name": "El Mundo",
+              "url": "https://www.elmundo.es/espana/2026/12/05/6b142982fdddff1b3a8b4584.html"
+            },
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/elecciones-generales/2026-12-06/los-limites-del-pp-ante-vox-violencia-machista-ayudas-por-arraigo-y-estabilidad-del-gobierno.html"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "A study led by the University of Mannheim estimates that this summer’s extreme weather reduced Catalunya’s economic output by €3.3 billion, with drought the main driver. Barcelona province accounted for about €2.45 billion, nearly three-quarters of the regional total. The estimate measures lost economic activity, including supply disruptions and lower worker productivity. Damage to buildings and infrastructure, wildfire losses and heat-related deaths fall outside that estimate.",
+          "headline": "Summer heat and drought cost Catalunya an estimated €3.3 billion in lost output",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/les-onades-de-calor-i-la-sequera-daquest-estiu-han-costat-a-catalunya-3300-milions-deuros/noticia/3443594/"
+            }
+          ]
+        },
+        {
+          "body": "Rail works at Montcada i Reixac have suspended R2 Nord trains between Mollet Sant Fost and Barcelona Sant Andreu and R11 trains between Granollers Centre and Sant Andreu through Monday, December 14. Renfe is running replacement buses on both stretches, with R2 Nord buses every 15 minutes on weekdays and every 30 minutes on holidays. R11 replacement buses are timed to meet trains at Granollers Centre, and an additional direct bus runs hourly in both directions between Girona and Sant Andreu. Trains continue between Sant Andreu and Barcelona Sants.",
+          "headline": "Replacement buses cover parts of the R2 Nord and R11 through December 14",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/talls-a-lr2-nord-i-lr11-a-partir-daquest-dissabte-renfe-posara-servei-dautobusos/noticia/3443458/"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
