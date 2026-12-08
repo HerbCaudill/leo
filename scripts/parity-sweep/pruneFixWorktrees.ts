@@ -37,10 +37,12 @@ export async function pruneFixWorktrees(
 
   const normalizedRoot = `${resolve(input.worktreesRoot)}${sep}`.toLowerCase()
   const remove = input.removeWorktree ?? defaultRemoveWorktree
+  const maxRemovals = input.maxRemovals ?? DEFAULT_MAX_REMOVALS
   const cleanedIds = new Set<string>()
   const removedPaths: string[] = []
 
   for (const threadId of candidates) {
+    if (removedPaths.length >= maxRemovals) break
     let worktreePath: string | null
     try {
       worktreePath = await input.inspectWorktreePath(threadId)
@@ -100,6 +102,7 @@ const defaultRemoveWorktree = (worktreePath: string, repositoryRoot: string): bo
 
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
 const TERMINAL_UNSETTLED_STATUSES = new Set(["failed", "cancelled"])
+const DEFAULT_MAX_REMOVALS = 3
 
 /** Persisted fix-agent assignment record. */
 export type FixAssignment = {
@@ -151,4 +154,6 @@ export type PruneFixWorktreesInput = SelectPrunableWorktreeAssignmentsInput & {
     /** Main git repository path. */
     repositoryRoot: string,
   ) => boolean
+  /** Cap directory deletions per call so a backlog never stalls the heartbeat; defaults to 3. */
+  maxRemovals?: number
 }

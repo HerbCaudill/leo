@@ -99,4 +99,41 @@ describe("pruneFixWorktrees", () => {
       ["t-missing", true],
     ])
   })
+
+  test("caps physical removals per run with maxRemovals so a backlog cannot stall the heartbeat", async () => {
+    const root = makeTempRoot()
+    const worktreesRoot = join(root, "worktrees")
+    const wt1 = join(worktreesRoot, "wt-1")
+    const wt2 = join(worktreesRoot, "wt-2")
+    mkdirSync(wt1, { recursive: true })
+    mkdirSync(wt2, { recursive: true })
+
+    const worktreeByThread: Record<string, string> = { "t-1": wt1, "t-2": wt2 }
+    const removed: string[] = []
+
+    const result = await pruneFixWorktrees({
+      assignments: [
+        { threadId: "t-1", lane: "mini", route: "/a", startedAt: "2026-12-08T01:00:00Z" },
+        { threadId: "t-2", lane: "mini", route: "/b", startedAt: "2026-12-08T02:00:00Z" },
+      ],
+      threads: [
+        { threadId: "t-1", status: "completed", settled: true },
+        { threadId: "t-2", status: "completed", settled: true },
+      ],
+      worktreesRoot,
+      repositoryRoot: join(root, "repo"),
+      inspectWorktreePath: async threadId => worktreeByThread[threadId] ?? null,
+      removeWorktree: path => {
+        removed.push(path)
+        return true
+      },
+      maxRemovals: 1,
+    })
+
+    expect(removed).toEqual([wt1])
+    expect(result.assignments.map(a => [a.threadId, a.worktreeCleaned ?? false])).toEqual([
+      ["t-1", true],
+      ["t-2", false],
+    ])
+  })
 })
