@@ -5,6 +5,8 @@ import os from "node:os"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 
+import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
+
 /**
  * Run DevResults parity sweep passes back to back, each on the latest main, in the sweep's own
  * checkout. The pass itself lives in devresults-next (`pnpm parity:sweep`); this loop only keeps the
@@ -53,6 +55,9 @@ for (;;) {
     log(`Starting a pass at ${git("rev-parse", "--short=10", "HEAD")}.`)
     const exitCode = pnpm(["parity:sweep"], path.join(checkout, "apps/web"))
     log(`Pass finished with exit code ${exitCode}.`)
+    const pruned = pruneParityTempDirs()
+    if (pruned.length)
+      log(`Pruned ${pruned.length} old parity temp director${pruned.length === 1 ? "y" : "ies"}.`)
     await sleep(exitCode === 0 ? 30_000 : 300_000)
   } catch (error) {
     log(`Pass could not start: ${error instanceof Error ? error.message : String(error)}`)

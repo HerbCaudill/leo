@@ -1,9 +1,22 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statfsSync,
+  writeFileSync,
+} from "node:fs"
 import { homedir } from "node:os"
 import { join, relative } from "node:path"
 
 import { runT3 } from "../heartbeat/runT3.ts"
+import {
+  pruneFixWorktrees,
+  type FixAssignment,
+  type FixThreadSummary,
+} from "./pruneFixWorktrees.ts"
+import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
 import { selectFixAssignments, type FixLane, type RouteFailures } from "./selectFixAssignments.ts"
 
 /**
@@ -13,6 +26,8 @@ import { selectFixAssignments, type FixLane, type RouteFailures } from "./select
  */
 
 const PROJECT_ID = "mcp:802a52f5-16d8-45b2-8b93-ddf7a327e5e0"
+const REPOSITORY_ROOT = "C:/Code/DevResults/devresults-next"
+const WORKTREES_ROOT = join(homedir(), ".t3/worktrees/devresults-next")
 const REVIEWS_DIRECTORY = "C:/Code/DevResults/parity-sweep/tests/e2e/coverage/reviews"
 const STATE_PATH = join(homedir(), ".local/state/parity-sweep/fix-agents.json")
 const FIX_LANES: FixLane[] = [
@@ -27,11 +42,28 @@ const MODEL = { provider: "codex", model: "gpt-6.2-sol", option: "reasoningEffor
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
 const REASSIGN_AFTER_MS = 24 * 60 * 60 * 1000
 const UNKNOWN_AGENT_HOLD_MS = 4 * 60 * 60 * 1000
+const MIN_FREE_DISK_BYTES = 5 * 1024 * 1024 * 1024
 
-type Assignment = { threadId: string; lane: string; route: string; startedAt: string }
-
-const readAssignments = (): Assignment[] =>
+const readAssignments = (): FixAssignment[] =>
   existsSync(STATE_PATH) ? JSON.parse(readFileSync(STATE_PATH, "utf8")).assignments : []
+
+const writeAssignments = (assignments: FixAssignment[]) => {
+  mkdirSync(join(homedir(), ".local/state/parity-sweep"), { recursive: true })
+  writeFileSync(STATE_PATH, `${JSON.stringify({ assignments }, null, 2)}\n`)
+}
+
+/** Read a thread's worktree path from T3, returning null if it has none. */
+const readThreadWorktreePath = async (threadId: string): Promise<string | null> => {
+  const output = await runT3(["thread", "show", threadId, "--json", "--log-level", "error"])
+  const parsed = JSON.parse(output) as { thread?: { worktreePath?: string | null } }
+  return parsed.thread?.worktreePath ?? null
+}
+
+/** Check available bytes on the drive holding T3 worktrees. */
+const readFreeDiskBytes = (): number => {
+  const stats = statfsSync(existsSync(WORKTREES_ROOT) ? WORKTREES_ROOT : homedir())
+  return stats.bavail * stats.bsize
+}
 
 /** Flatten a run's scenarios into "scenario, claim, hash" keys, so a changed test never matches. */
 const claimHashes = (scenarios: Record<string, Record<string, string>> | undefined) =>
@@ -98,14 +130,41 @@ const brief = ({ lane, port, route, reviewFile, failing, regressed }: FixLane & 
 Stop when the remaining failures need someone else, or after about three hours. Reply with your commits, what's left and why, then settle this thread.`
 
 /** Start fix agents on free lanes and return the new assignments. */
-export async function dispatchFixAgents(now = new Date()): Promise<Assignment[]> {
-  const threads: { threadId: string; status: string }[] = JSON.parse(
+export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment[]> {
+  const threads: FixThreadSummary[] = JSON.parse(
     await runT3(["thread", "list", "--project", PROJECT_ID, "--json", "--log-level", "error"]),
   )
+  const prunedTempDirs = pruneParityTempDirs({ now })
+  if (prunedTempDirs.length)
+    console.log(
+      `Pruned ${prunedTempDirs.length} old parity temp director${prunedTempDirs.length === 1 ? "y" : "ies"}.`,
+    )
+
+  const rawAssignments = readAssignments()
+  const { assignments, removedPaths } = await pruneFixWorktrees({
+    assignments: rawAssignments,
+    threads,
+    worktreesRoot: WORKTREES_ROOT,
+    repositoryRoot: REPOSITORY_ROOT,
+    inspectWorktreePath: readThreadWorktreePath,
+  })
+  if (assignments !== rawAssignments) writeAssignments(assignments)
+  if (removedPaths.length)
+    console.log(
+      `Pruned ${removedPaths.length} finished parity fix worktree${removedPaths.length === 1 ? "" : "s"}.`,
+    )
+
+  const freeBytes = readFreeDiskBytes()
+  if (freeBytes < MIN_FREE_DISK_BYTES) {
+    console.error(
+      `Skipping parity fix dispatch: only ${(freeBytes / 1024 ** 3).toFixed(2)} GiB free on worktree drive.`,
+    )
+    return []
+  }
+
   const active = new Set(
     threads.filter(thread => ACTIVE_STATUSES.has(thread.status)).map(thread => thread.threadId),
   )
-  const assignments = readAssignments()
   // An agent whose id couldn't be read holds its lane for a while, so a lane never gets two agents.
   const busyLanes = new Set(
     assignments
@@ -131,7 +190,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<Assignment[]>
     assignedRoutes,
   })
 
-  const started: Assignment[] = []
+  const started: FixAssignment[] = []
   for (const assignment of selected) {
     const output = await runT3(
       [
@@ -162,11 +221,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<Assignment[]>
       startedAt: now.toISOString(),
     })
     // Save after each start, so a later failure can't hide an agent that is already running.
-    mkdirSync(join(homedir(), ".local/state/parity-sweep"), { recursive: true })
-    writeFileSync(
-      STATE_PATH,
-      `${JSON.stringify({ assignments: [...assignments, ...started] }, null, 2)}\n`,
-    )
+    writeAssignments([...assignments, ...started])
   }
   return started
 }
