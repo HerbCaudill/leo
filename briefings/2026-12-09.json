@@ -1,0 +1,176 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Saxony-Anhalt’s parliament elected Alternative for Germany candidate Ulrich Siegmund as state premier, making him the first far-right leader of a German state since World War II. The AfD won 39 of 83 seats in September, and Siegmund secured an absolute majority in the second round with five votes from outside his party. The secret ballot left those lawmakers’ identities unknown. Chancellor Friedrich Merz called the result a turning point for Germany, where mainstream parties have long refused to cooperate with the AfD.",
+          "headline": "AfD wins control of Saxony-Anhalt in a postwar first for Germany’s far right",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/afd-forms-germany-s-first-far-right-state-govt-since-world-war-ii"
+            }
+          ]
+        },
+        {
+          "body": "Saudi authorities said at least 13 people were injured when a projectile struck Riyadh’s Kingdom Tower. The Saudi-led coalition said it intercepted two Houthi missiles, and authorities were still determining what hit the building. A Houthi drone had damaged another Riyadh landmark, the Al Faisaliah Tower, on Sunday. Cross-border strikes have intensified since the breakdown of a truce that had largely halted fighting between the Houthis and the Saudi-led coalition backing Yemen’s internationally recognized government.",
+          "headline": "Houthi attack damages Riyadh’s Kingdom Tower and injures at least 13",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cr782q4gv2glo"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/09/houthi-strike-kingdom-tower-latest-attack-riyadh-saudi-arabia"
+            }
+          ]
+        },
+        {
+          "body": "Afghanistan said it struck Pakistani military and intelligence sites in Balochistan on Wednesday in retaliation for a Pakistani attack. The reported strikes escalate a cross-border conflict that Islamabad has described as an open war, even as regional powers continue efforts to broker peace.",
+          "headline": "Afghanistan says it carried out retaliatory airstrikes in Pakistan",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261209-afghanistan-launches-retaliatory-strikes-on-pakistan-as-conflict-intensifies"
+            }
+          ]
+        },
+        {
+          "body": "US prosecutors unsealed an indictment accusing Shuwei “Sam” Shao of working on behalf of Singapore-based Megaspeed to send servers containing advanced Nvidia chips to China in violation of US export controls. Two other defendants had already been charged in connection with an alleged effort to divert $2.5 billion in technology. One has pleaded not guilty and is awaiting trial, while prosecutors say Shao and the third defendant remain fugitives. Nvidia said it was cooperating with US authorities.",
+          "headline": "US indicts executive in alleged scheme to divert Nvidia chips to China",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cm3wg2131z7yo"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china"
+            }
+          ]
+        },
+        {
+          "body": "A Hezbollah media official circulated a call for a nationwide strike and protests on Wednesday, then attributed it to supporters and said it remained in effect. Lebanese President Joseph Aoun said he would stand by the referral of an explosives case to the country’s Judicial Council. Authorities have charged 13 people after security forces seized a van carrying explosives in October. Hezbollah acknowledged ownership and said the explosives were intended for use against Israeli forces occupying parts of southern Lebanon.",
+          "headline": "Hezbollah supporters call for a nationwide strike over Lebanon explosives case",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261208-hezbollah-calls-for-nationwide-strike-as-president-aoun-vows-to-pursue-explosives-case"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-urges-nationwide-strike-in-lebanon-over-explosives-case"
+            }
+          ]
+        },
+        {
+          "body": "Anthropic expanded cybersecurity safeguards for Fable 5.2, Opus 5.5 and Mythos 5.2 and updated its usage policy. The move follows a joint warning from Anthropic and OpenAI that AI could be used to target newly discovered vulnerabilities across the internet. The companies said their findings prompted a warning from the US National Security Agency and that they were working with the government on what to disclose. The agency said there was no immediate, widespread threat.",
+          "headline": "Anthropic tightens cybersecurity safeguards on three Claude models",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cmg46px4gee7o"
+            }
+          ]
+        },
+        {
+          "body": "New Zealand’s High Court ruled that the government’s 2026–2030 emissions reduction plan gave too little assurance that the country would meet its legally binding emissions budget. Justice David Boldt directed Climate Change Minister Simon Watts to reconsider the plan, finding that promises of future measures were too vague to address the risk of missing the required cuts. The ruling came a day after official projections showed New Zealand on course to miss its 2050 net-zero target.",
+          "headline": "New Zealand’s High Court rules the government’s emissions plan unlawful",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/09/new-zealand-net-zero-emissions-plan-unlawful-high-court-rules-climate-action-nz"
+            }
+          ]
+        },
+        {
+          "body": "Woolworths, Australia’s largest supermarket chain, kept online shopping offline for a second day after what it called a criminal cyberattack. Stores in Australia and New Zealand remained open, and the company began refunding online orders. The shutdown came days after Woolworths disclosed that hackers had accessed personal information on up to 14 million customers. The company is investigating, and any link between the two incidents remains unclear.",
+          "headline": "Woolworths suspends online shopping after a second cyberattack",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c8lydp7pgr76o"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/business/2026/dec/09/woolworths-customers-refunded-for-online-orders-amid-second-cyber-attack-this-month"
+            }
+          ]
+        },
+        {
+          "body": "President Claudia Sheinbaum announced that Mexico’s national minimum wage will rise to 10,588.65 pesos a month in 2027, about $535 at the exchange rate reported by France 24. The 10.5% increase would put Mexico’s minimum wage fifth in Latin America, behind Costa Rica, Panama, Uruguay and Chile.",
+          "headline": "Mexico will raise its national minimum wage by 10.5% in 2027",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/video/20261208-mexico-president-announces-minimum-wage-hike-of-10-5"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "Rep. Alexandria Ocasio-Cortez became the first Democrat to enter the 2028 race for New York’s open Senate seat, two days after longtime Democratic Senate leader Chuck Schumer announced he would retire at the end of his term. Ocasio-Cortez said she would formally launch her campaign in the new year. Her decision takes a prominent progressive out of the expected 2028 presidential field, and it remains unclear who will challenge her in the Senate primary.",
+          "headline": "Alexandria Ocasio-Cortez announces 2028 Senate bid for Chuck Schumer’s seat",
+          "sources": [
+            {
+              "name": "Politico",
+              "url": "https://www.politico.com/news/2026/12/08/aoc-2028-senate-new-york-01197823"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c6jd7pxmzzxno"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "A judge in Cambados ordered José Ramón Prado Bugallo, known as Sito Miñanco, and 12 others held without bail after police seized more than five metric tons of cocaine as it was about to be unloaded at a shipyard in A Guarda, Pontevedra. The judge cited the risk that the suspects could flee, reoffend or tamper with evidence. Miñanco is also appealing a separate 17-year sentence for drug trafficking and money laundering.",
+          "headline": "Galician judge orders 13 held without bail after seizure of more than five metric tons of cocaine",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-08/la-jueza-decreta-ingreso-en-prision-provisional-comunicada-y-sin-fianza-para-sito-minanco.html"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/preso-provisional-sense-fianca-per-al-conegut-narcotraficant-gallec-sito-minanco/noticia/3444210/"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Barcelona courts had 23 evictions scheduled for the last week of November, down from 111 in the week the Maricarmen decree began to apply, according to city figures obtained by betevé. The decree allows courts to suspend evictions of vulnerable households, with exceptions including some cases involving landlords who own two or fewer homes or are themselves vulnerable. The city says landlords have also reached more agreements to halt evictions. The Popular Party, which won Spain’s November general election, campaigned on repealing the decree.",
+          "headline": "Scheduled evictions in Barcelona fall nearly 80% after new protections take effect",
+          "sources": [
+            {
+              "name": "betevé",
+              "url": "https://beteve.cat/politica/desnonaments-cauen-barcelona-decret-maricarmen-habitatge/"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
