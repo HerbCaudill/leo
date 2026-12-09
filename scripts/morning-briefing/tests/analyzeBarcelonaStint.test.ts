@@ -14,16 +14,17 @@ test("finds an upcoming all-day Family stint and open Barcelona tasks within sev
     analyzeBarcelonaStint({
       date: "2026-10-19",
       familyEvents: [stint],
+      herbEvents: [],
       lynneEvents: [],
       tasks: [
-        { id: "a", title: "Book haircut", status: "open", tagId: "01M3Q1JXBVCR1NZE3MQQXHGQ0Z" },
-        { id: "b", title: "Old errand", status: "done", tagId: "01M3Q1JXBVCR1NZE3MQQXHGQ0Z" },
+        { id: "a", title: "Book haircut", status: "open", tagId: "barcelona" },
+        { id: "b", title: "Old errand", status: "done", tagId: "barcelona" },
         { id: "c", title: "Other errand", status: "open", tagId: "other" },
         {
           id: "d",
           title: "Visit bank",
           status: "open",
-          effectiveTag: { id: "01M3Q1JXBVCR1NZE3MQQXHGQ0Z" },
+          effectiveTag: { id: "barcelona" },
         },
       ],
     }),
@@ -45,6 +46,7 @@ test("an ongoing stint counts and a timed or cancelled lookalike does not", () =
       { ...stint, start: { dateTime: "2026-10-22T12:00:00+02:00" } },
       stint,
     ],
+    herbEvents: [],
     lynneEvents: [],
     tasks: [],
   })
@@ -56,6 +58,7 @@ test("does not infer Lynne's location from therapy, video calls, or a city trip 
   const result = analyzeBarcelonaStint({
     date: "2026-10-26",
     familyEvents: [],
+    herbEvents: [],
     lynneEvents: [
       { summary: "Therapy", start: { dateTime: "2026-10-28T18:00:00+01:00" } },
       { summary: "Video call", location: "Zoom", start: { dateTime: "2026-10-29T18:00:00+01:00" } },
@@ -74,6 +77,7 @@ test("proposes three or four day windows only around explicit Barcelona evidence
   const result = analyzeBarcelonaStint({
     date: "2026-10-26",
     familyEvents: [],
+    herbEvents: [],
     lynneEvents: [
       {
         summary: "Barcelona",
@@ -99,7 +103,13 @@ test("proposes three or four day windows only around explicit Barcelona evidence
 
 test("an inaccessible Family calendar cannot establish that no stint is planned", () => {
   expect(
-    analyzeBarcelonaStint({ date: "2026-10-19", familyEvents: null, lynneEvents: [], tasks: [] }),
+    analyzeBarcelonaStint({
+      date: "2026-10-19",
+      familyEvents: null,
+      herbEvents: [],
+      lynneEvents: [],
+      tasks: [],
+    }),
   ).toMatchObject({ status: "unknown", suggestions: [] })
 })
 
@@ -108,8 +118,26 @@ test("a stint starting after three weeks does not suppress the planning nudge", 
     analyzeBarcelonaStint({
       date: "2026-10-19",
       familyEvents: [{ ...stint, start: { date: "2026-11-10" }, end: { date: "2026-11-14" } }],
+      herbEvents: [],
       lynneEvents: [],
       tasks: [],
     }).status,
   ).toBe("missing")
+})
+
+test("finds a stint from an all-day Barcelona event on Herb's own calendar", () => {
+  const result = analyzeBarcelonaStint({
+    date: "2026-12-09",
+    familyEvents: [],
+    herbEvents: [
+      { summary: "Barcelona", start: { date: "2026-12-13" }, end: { date: "2026-12-16" } },
+    ],
+    lynneEvents: [],
+    tasks: [{ id: "a", title: "Install drawer slides", status: "open", tagId: "barcelona" }],
+  })
+  expect(result).toMatchObject({
+    status: "planned",
+    stint: { start: "2026-12-13", endInclusive: "2026-12-15" },
+    tasks: [{ title: "Install drawer slides", url: "https://tasks.herbcaudill.com/?task=a" }],
+  })
 })

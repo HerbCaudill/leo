@@ -10,18 +10,20 @@ import { analyzeBarcelonaStint, type BarcelonaStintInput } from "./analyzeBarcel
 const exec = promisify(execFile)
 const FAMILY_CALENDAR = "lynnemcintyre.com_0qcicm85ksm7ht2e5cfpjua158@group.calendar.google.com"
 const LYNNE_CALENDAR = "lynne@lynnemcintyre.com"
+const HERB_CALENDAR = "primary"
 
 /** Read the exact calendars and Tasks without changing either source. */
 export async function checkBarcelonaStint(
   /** Briefing's Europe/Madrid local date. */
   date: string,
 ) {
-  const [familyEvents, lynneEvents, tasks] = await Promise.all([
+  const [familyEvents, herbEvents, lynneEvents, tasks] = await Promise.all([
     readEvents(FAMILY_CALENDAR, date),
+    readEvents(HERB_CALENDAR, date),
     readEvents(LYNNE_CALENDAR, date),
     readTasks(),
   ])
-  return analyzeBarcelonaStint({ date, familyEvents, lynneEvents, tasks })
+  return analyzeBarcelonaStint({ date, familyEvents, herbEvents, lynneEvents, tasks })
 }
 
 /** Read all expanded events that could overlap the three-week horizon. */

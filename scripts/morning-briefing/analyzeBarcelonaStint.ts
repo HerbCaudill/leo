@@ -1,4 +1,4 @@
-const BARCELONA_TAG_ID = "01M3Q1JXBVCR1NZE3MQQXHGQ0Z"
+const BARCELONA_TAG_ID = "barcelona"
 const DAY_MS = 86_400_000
 
 /** Check planned stints, explicitly located Lynne days, and tagged open tasks. */
@@ -6,12 +6,18 @@ export function analyzeBarcelonaStint(
   /** Local date and complete read-only source results; null means unavailable. */
   input: BarcelonaStintInput,
 ): BarcelonaStintResult {
-  if (input.familyEvents === null)
+  if (input.familyEvents === null || input.herbEvents === null)
     return { status: "unknown", suggestions: [], tasks: [], locationEvidence: "unknown" }
 
   const horizon = addDays(input.date, 21)
-  const stint = input.familyEvents
-    .filter(event => event.status !== "cancelled" && event.summary?.trim() === "Herb in Barcelona")
+  const stintEvents = [
+    ...input.familyEvents.filter(event => event.summary?.trim() === "Herb in Barcelona"),
+    ...input.herbEvents.filter(event =>
+      ["barcelona", "herb in barcelona"].includes(event.summary?.trim().toLocaleLowerCase() ?? ""),
+    ),
+  ]
+  const stint = stintEvents
+    .filter(event => event.status !== "cancelled")
     .filter(event => event.start?.date && event.end?.date)
     .map(event => ({ start: event.start!.date!, endInclusive: addDays(event.end!.date!, -1) }))
     .filter(event => event.start <= horizon && event.endInclusive >= input.date)
@@ -103,6 +109,8 @@ export type BarcelonaStintInput = {
   date: string
   /** All Family events overlapping today through the next 21 days. */
   familyEvents: readonly CalendarEvent[] | null
+  /** Herb's own events over the same horizon, where he marks a stay as an all-day "Barcelona". */
+  herbEvents: readonly CalendarEvent[] | null
   /** Lynne's events over the same horizon. */
   lynneEvents: readonly CalendarEvent[] | null
   /** Complete Tasks list, or null when its query was incomplete. */
