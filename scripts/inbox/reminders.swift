@@ -1,5 +1,6 @@
-// Read and complete Apple Reminders through EventKit, which is much faster than AppleScript.
+// Read, complete and add Apple Reminders through EventKit, which is much faster than AppleScript.
 // Usage: swift reminders.swift list <list name> | swift reminders.swift complete <id>
+//      | swift reminders.swift add <list name> <title>...
 
 import EventKit
 import Foundation
@@ -62,6 +63,18 @@ case ("complete", let id) where !id.isEmpty:
   }
   reminder.isCompleted = true
   do { try store.save(reminder, commit: true) } catch { fail("Could not complete reminder: \(error)") }
+case ("add", let name) where !name.isEmpty && arguments.count > 3:
+  guard let calendar = store.calendars(for: .reminder).first(where: { $0.title == name }) else {
+    fail("No Reminders list named \(name)")
+  }
+  for title in arguments[3...] {
+    let reminder = EKReminder(eventStore: store)
+    reminder.title = title
+    reminder.calendar = calendar
+    do { try store.save(reminder, commit: false) } catch { fail("Could not add \(title): \(error)") }
+    print(reminder.calendarItemIdentifier)
+  }
+  do { try store.commit() } catch { fail("Could not save reminders: \(error)") }
 default:
-  fail("Usage: reminders.swift list <list name> | reminders.swift complete <id>")
+  fail("Usage: reminders.swift list <list name> | complete <id> | add <list name> <title>...")
 }
