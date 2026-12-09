@@ -16,7 +16,7 @@ import { readMorningBriefingPrompt } from "./readPromptFile.ts"
 
 /**
  * Open T3 Code, then start a fresh thread on the thread role's model that presents the saved
- * briefing and begins the Inbox review. Starting the thread directly, rather than through a T3
+ * briefing and begins the task review. Starting the thread directly, rather than through a T3
  * webhook task, lets the role's model own the whole conversation: a task runs on the model of the
  * thread that created it, and Antigravity can't create one.
  */
