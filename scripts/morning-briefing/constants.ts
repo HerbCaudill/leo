@@ -26,6 +26,12 @@ export const MORNING_BRIEFING_STATE_DIRECTORY_PATH = join(
   ".local/state/morning-briefing",
 )
 
+/** Messaging stores only the Mac can read, and the file each one's export uses in `mac-sources/`. */
+export const MAC_EXPORT_FILES = {
+  "Apple Messages": "apple-messages.json",
+  WhatsApp: "whatsapp-messages.json",
+} as const
+
 /** Separate state directory for `--no-publish` previews, so they never mix with scheduled runs. */
 export const MORNING_BRIEFING_PREVIEW_STATE_DIRECTORY_PATH = join(
   homedir(),

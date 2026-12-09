@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs"
-import type { LocalMessagesSource } from "./types.ts"
+import type { LocalMessagesSource, LocalMessagesSourceName } from "./types.ts"
 
 /** Read the last Mac export while retaining useful conversations when the laptop is offline. */
 export function readMacMessagesArtifact(
+  /** Source the artifact must hold. */
+  sourceName: LocalMessagesSourceName,
   /** Private JSON artifact exported by the Mac job. */
   path: string,
   /** Clock used to describe source freshness. */
@@ -18,7 +20,7 @@ export function readMacMessagesArtifact(
       throw new Error("Invalid export metadata")
     const source = value.source
     if (
-      source?.source !== "Apple Messages" ||
+      source?.source !== sourceName ||
       !["complete", "unavailable"].includes(source.status) ||
       !Array.isArray(source.conversations) ||
       !source.conversations.every(
@@ -34,7 +36,7 @@ export function readMacMessagesArtifact(
       throw new Error("Invalid exported source")
     const stale = now.getTime() - Date.parse(value.exportedAt) > 2 * 60 * 60 * 1_000
     return {
-      source: "Apple Messages",
+      source: sourceName,
       status: source.status === "complete" && stale ? "stale" : source.status,
       exportedAt: value.exportedAt,
       conversations: source.conversations,
@@ -43,7 +45,7 @@ export function readMacMessagesArtifact(
             reason:
               typeof source.reason === "string"
                 ? source.reason
-                : "Mac could not read Apple Messages",
+                : `Mac could not read ${sourceName}`,
           }
         : stale
           ? {
@@ -53,9 +55,9 @@ export function readMacMessagesArtifact(
     }
   } catch {
     return {
-      source: "Apple Messages",
+      source: sourceName,
       status: "unavailable",
-      reason: "No valid Mac Messages export is available yet",
+      reason: `No valid Mac ${sourceName} export is available yet`,
       conversations: [],
     }
   }

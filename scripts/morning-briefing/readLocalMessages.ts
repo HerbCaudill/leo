@@ -1,13 +1,18 @@
-import { readAppleMessages } from "./readAppleMessages.ts"
-import { readSignalMessages } from "./readSignalMessages.ts"
-import { readMacMessagesArtifact } from "./readMacMessagesArtifact.ts"
-import { MORNING_BRIEFING_STATE_DIRECTORY_PATH } from "./constants.ts"
 import { join } from "node:path"
+
+import { MAC_EXPORT_FILES, MORNING_BRIEFING_STATE_DIRECTORY_PATH } from "./constants.ts"
+import { readAppleMessages } from "./readAppleMessages.ts"
+import { readMacMessagesArtifact } from "./readMacMessagesArtifact.ts"
+import { readSignalMessages } from "./readSignalMessages.ts"
+import { readWhatsAppMessages } from "./readWhatsAppMessages.ts"
 import type { LocalMessagesSource } from "./types.ts"
 
-/** Read recent Signal and Apple Messages conversations from their local databases. */
+/**
+ * Read recent Signal, Apple Messages and WhatsApp conversations from their local databases. On
+ * the mini, the Mac-only stores come from the Mac's last export.
+ */
 export async function readLocalMessages(
-  /** Time window for both sources. */
+  /** Time window for every source. */
   args: {
     /** Earliest message to include. */
     since: Date
@@ -15,12 +20,13 @@ export async function readLocalMessages(
     timeZone: string
   },
 ): Promise<LocalMessagesSource[]> {
+  const signal = await readSignalMessages(args)
+  if (process.platform !== "win32")
+    return [signal, readAppleMessages(args), readWhatsAppMessages(args)]
+  const exports = join(MORNING_BRIEFING_STATE_DIRECTORY_PATH, "mac-sources")
   return [
-    await readSignalMessages(args),
-    process.platform === "win32"
-      ? readMacMessagesArtifact(
-          join(MORNING_BRIEFING_STATE_DIRECTORY_PATH, "mac-sources/apple-messages.json"),
-        )
-      : readAppleMessages(args),
+    signal,
+    readMacMessagesArtifact("Apple Messages", join(exports, MAC_EXPORT_FILES["Apple Messages"])),
+    readMacMessagesArtifact("WhatsApp", join(exports, MAC_EXPORT_FILES.WhatsApp)),
   ]
 }

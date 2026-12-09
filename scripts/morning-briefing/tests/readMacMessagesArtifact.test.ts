@@ -20,18 +20,25 @@ test("keeps old Mac conversations and identifies their export as stale", () => {
         },
       }),
     )
-    expect(readMacMessagesArtifact(path, new Date("2026-10-22T07:00:00Z"))).toMatchObject({
+    expect(
+      readMacMessagesArtifact("Apple Messages", path, new Date("2026-10-22T07:00:00Z")),
+    ).toMatchObject({
       source: "Apple Messages",
       status: "stale",
       exportedAt: "2026-10-21T07:00:00Z",
       conversations: [{ name: "Test", transcript: "A retained message" }],
     })
-    expect(readMacMessagesArtifact(path, new Date("2026-10-21T07:30:00Z"))).toMatchObject({
+    expect(
+      readMacMessagesArtifact("Apple Messages", path, new Date("2026-10-21T07:30:00Z")),
+    ).toMatchObject({
       status: "complete",
     })
+    expect(readMacMessagesArtifact("WhatsApp", path).status).toBe("unavailable")
     writeFileSync(path, '{"version":1,"exportedAt":"bad","source":{"conversations":"bad"}}')
-    expect(readMacMessagesArtifact(path).status).toBe("unavailable")
-    expect(readMacMessagesArtifact(join(root, "missing.json")).status).toBe("unavailable")
+    expect(readMacMessagesArtifact("Apple Messages", path).status).toBe("unavailable")
+    expect(readMacMessagesArtifact("Apple Messages", join(root, "missing.json")).status).toBe(
+      "unavailable",
+    )
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

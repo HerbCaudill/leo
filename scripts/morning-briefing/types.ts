@@ -62,10 +62,13 @@ export type CreatedMorningBriefingTask = MorningBriefingTaskDraft & {
   readonly url: string
 }
 
+/** A messaging service the briefing reads from local databases. */
+export type LocalMessagesSourceName = "Signal" | "Apple Messages" | "WhatsApp"
+
 /** Recent messages read headlessly from one local messaging app. */
 export type LocalMessagesSource = {
   /** Source name matching the briefing checklist. */
-  readonly source: "Signal" | "Apple Messages"
+  readonly source: LocalMessagesSourceName
   /** Whether the local data could be read. */
   readonly status: "complete" | "stale" | "unavailable"
   /** Last Mac export time, when this source comes from the retained Mac artifact. */
@@ -80,6 +83,8 @@ export type LocalMessagesSource = {
 export type LocalConversation = {
   /** Contact or group name, or the raw identifier when no name is known. */
   readonly name: string
+  /** Whether Herb archived the chat; WhatsApp uses archiving for permanently muted groups. */
+  readonly archived?: boolean
   /** One `YYYY-MM-DD HH:MM Sender: text` line per message. */
   readonly transcript: string
 }
