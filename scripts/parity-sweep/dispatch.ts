@@ -18,6 +18,7 @@ import {
 } from "./pruneFixWorktrees.ts"
 import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
 import { selectFixAssignments, type FixLane, type RouteFailures } from "./selectFixAssignments.ts"
+import { emptyTrashInBackground } from "./trash.ts"
 
 /**
  * Keep a parity fix agent running on each fix lane. When a lane's agent has finished, start a fresh
@@ -153,6 +154,8 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
     console.log(
       `Pruned ${removedPaths.length} finished parity fix worktree${removedPaths.length === 1 ? "" : "s"}.`,
     )
+  // Deleting what was just trashed takes minutes, so it happens outside the heartbeat.
+  emptyTrashInBackground()
 
   const freeBytes = readFreeDiskBytes()
   if (freeBytes < MIN_FREE_DISK_BYTES) {

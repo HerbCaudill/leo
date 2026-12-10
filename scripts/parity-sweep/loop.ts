@@ -6,6 +6,7 @@ import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 
 import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
+import { emptyTrashInBackground } from "./trash.ts"
 import { serveManifest } from "./serveManifest.ts"
 
 /**
@@ -73,6 +74,7 @@ for (;;) {
     const pruned = pruneParityTempDirs()
     if (pruned.length)
       log(`Pruned ${pruned.length} old parity temp director${pruned.length === 1 ? "y" : "ies"}.`)
+    emptyTrashInBackground()
     await sleep(exitCode === 0 ? 30_000 : 300_000)
   } catch (error) {
     log(`Pass could not start: ${error instanceof Error ? error.message : String(error)}`)

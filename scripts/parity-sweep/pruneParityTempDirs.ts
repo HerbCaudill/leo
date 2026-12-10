@@ -1,10 +1,12 @@
-import { readdirSync, rmSync, statSync } from "node:fs"
+import { readdirSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
+import { moveToTrash } from "./trash.ts"
+
 /**
- * Remove completed `parity-XXXXXX` temp directories older than `maxAgeMs`, skipping anything still
- * active or locked. Checks immediate children's mtimes too, since long sweeps write into subfolders
+ * Move completed `parity-XXXXXX` temp directories older than `maxAgeMs` to the trash, skipping
+ * anything still active or locked. Call `emptyTrashInBackground` afterward to delete them. Checks immediate children's mtimes too, since long sweeps write into subfolders
  * while the parent directory's mtime stays at creation time.
  */
 export function pruneParityTempDirs(
@@ -28,12 +30,8 @@ export function pruneParityTempDirs(
     const directoryPath = join(tempDir, entry.name)
     const latestActivityMs = readLatestActivityMs(directoryPath)
     if (latestActivityMs === null || nowMs - latestActivityMs < maxAgeMs) continue
-    try {
-      rmSync(directoryPath, { recursive: true, force: true })
-      removed.push(directoryPath)
-    } catch {
-      // Skip directories with open handles so active runs are never disrupted.
-    }
+    // A directory with open handles won't move, so active runs are never disrupted.
+    if (moveToTrash(directoryPath, options.trashDirectory)) removed.push(directoryPath)
   }
   return removed
 }
@@ -67,4 +65,6 @@ export type PruneParityTempDirsOptions = {
   now?: Date
   /** Minimum inactivity age before deletion; defaults to 24 hours. */
   maxAgeMs?: number
+  /** Where to move old directories; defaults to `TRASH_DIRECTORY`. */
+  trashDirectory?: string
 }

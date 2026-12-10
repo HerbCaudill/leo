@@ -1,4 +1,12 @@
-import { mkdtempSync, mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs"
+import {
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterEach, describe, expect, test } from "vitest"
@@ -48,9 +56,11 @@ describe("pruneParityTempDirs", () => {
     writeFileSync(parityFile, "not a dir")
     setMtime(parityFile, oldMs)
 
-    const removed = pruneParityTempDirs({ tempDir: root, now })
+    const removed = pruneParityTempDirs({ tempDir: root, now, trashDirectory: join(root, "trash") })
 
     expect(removed).toEqual([oldParity])
+    expect(existsSync(oldParity)).toBe(false)
+    expect(readdirSync(join(root, "trash"))).toHaveLength(1)
   })
 
   test("keeps a parity directory whose child was modified recently even if the parent folder is old", () => {
@@ -65,7 +75,7 @@ describe("pruneParityTempDirs", () => {
     setMtime(resultsDir, recentMs)
     setMtime(activeSweep, oldMs)
 
-    const removed = pruneParityTempDirs({ tempDir: root, now })
+    const removed = pruneParityTempDirs({ tempDir: root, now, trashDirectory: join(root, "trash") })
 
     expect(removed).toEqual([])
   })

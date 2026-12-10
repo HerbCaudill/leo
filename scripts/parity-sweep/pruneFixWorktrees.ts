@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process"
-import { existsSync, rmSync } from "node:fs"
+import { existsSync } from "node:fs"
 import { resolve, sep } from "node:path"
+
+import { moveToTrash } from "./trash.ts"
 
 /**
  * Select recorded fix-agent assignments whose worktrees can be safely deleted: not active, not
@@ -20,8 +22,9 @@ export function selectPrunableWorktreeAssignments(
 }
 
 /**
- * Remove worktrees belonging to finished parity fix agents and return updated assignments with
- * `worktreeCleaned: true` on each cleaned entry. Only paths inside `worktreesRoot` are ever removed.
+ * Move worktrees belonging to finished parity fix agents to the trash, drop their git metadata, and
+ * return updated assignments with `worktreeCleaned: true` on each cleaned entry. Only paths inside
+ * `worktreesRoot` are ever touched. Call `emptyTrashInBackground` afterward to delete them.
  */
 export async function pruneFixWorktrees(
   /** Assignments, thread list, paths, and injected lookup/removal hooks. */
@@ -37,12 +40,10 @@ export async function pruneFixWorktrees(
 
   const normalizedRoot = `${resolve(input.worktreesRoot)}${sep}`.toLowerCase()
   const remove = input.removeWorktree ?? defaultRemoveWorktree
-  const maxRemovals = input.maxRemovals ?? DEFAULT_MAX_REMOVALS
   const cleanedIds = new Set<string>()
   const removedPaths: string[] = []
 
   for (const threadId of candidates) {
-    if (removedPaths.length >= maxRemovals) break
     let worktreePath: string | null
     try {
       worktreePath = await input.inspectWorktreePath(threadId)
@@ -68,7 +69,7 @@ export async function pruneFixWorktrees(
         stdio: "ignore",
       })
     } catch {
-      // Best-effort metadata prune after directory removal.
+      // Best-effort; git prunes metadata for missing worktrees on its own later.
     }
   }
 
@@ -80,29 +81,15 @@ export async function pruneFixWorktrees(
   }
 }
 
-/** Remove one registered or orphaned worktree directory under Windows/POSIX. */
-const defaultRemoveWorktree = (worktreePath: string, repositoryRoot: string): boolean => {
-  try {
-    execFileSync("git", ["worktree", "remove", "--force", worktreePath], {
-      cwd: repositoryRoot,
-      stdio: "ignore",
-    })
-  } catch {
-    // Fall back to direct removal when git no longer tracks the directory.
-  }
-  if (existsSync(worktreePath)) {
-    try {
-      rmSync(worktreePath, { recursive: true, force: true })
-    } catch {
-      return false
-    }
-  }
-  return !existsSync(worktreePath)
-}
+/**
+ * Move a worktree to the trash. `git worktree remove` deletes every file itself, which takes many
+ * minutes for a pnpm worktree on Windows and stalled the heartbeat. A worktree that still has open
+ * files won't move, and is retried on the next run.
+ */
+const defaultRemoveWorktree = (worktreePath: string): boolean => moveToTrash(worktreePath) !== null
 
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
 const TERMINAL_UNSETTLED_STATUSES = new Set(["failed", "cancelled"])
-const DEFAULT_MAX_REMOVALS = 3
 
 /** Persisted fix-agent assignment record. */
 export type FixAssignment = {
@@ -154,6 +141,4 @@ export type PruneFixWorktreesInput = SelectPrunableWorktreeAssignmentsInput & {
     /** Main git repository path. */
     repositoryRoot: string,
   ) => boolean
-  /** Cap directory deletions per call so a backlog never stalls the heartbeat; defaults to 3. */
-  maxRemovals?: number
 }
