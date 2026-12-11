@@ -1,0 +1,224 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Former military chief Gadi Eisenkot took office after his minority government won a 58–50 confidence vote in the Knesset. Eight lawmakers from the Palestinian-led United Arab List backed the government, while members of the Joint List abstained. Eisenkot pledged to heal divisions at home and repair ties with Israel’s allies. He takes office amid wars on multiple fronts and international pressure over settler violence in the occupied West Bank.",
+          "headline": "Gadi Eisenkot replaces Benjamin Netanyahu as Israel’s prime minister",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/10/gadi-eisenkot-sworn-in-as-israel-pm-ousting-benjamin-netanyahu"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cvj6lg1nk2p2o"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/israel-parliament-approves-eisenkot-as-prime-minister-ousting-netanyahu"
+            }
+          ]
+        },
+        {
+          "body": "Russian President Vladimir Putin used his annual televised news conference to predict victory in Ukraine without saying when the war might end. He said Moscow aimed to take full control of Ukraine’s Donetsk region by spring and would consider what agreements might be possible after that. Ukraine’s military leadership disputed his portrayal of Russian momentum, saying its forces had largely repelled recent advances.",
+          "headline": "Putin gives no timetable for ending Russia’s war in Ukraine",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/10/putins-year-in-review-in-russia-what-are-the-key-takeaways"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cvglr3gj8dlgo"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference"
+            }
+          ]
+        },
+        {
+          "body": "Ulrich Siegmund was sworn in as minister-president of Saxony-Anhalt, making his Alternative for Germany the first far-right party to lead a German state since World War II. He received 44 votes in a secret ballot, five more than his party holds seats. State leaders split over whether to work with him, while Chancellor Friedrich Merz said his Christian Democrats would uphold their policy of refusing to cooperate with the AfD.",
+          "headline": "Germany’s far-right AfD takes power in a state government for the first time",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/10/germanys-far-right-afd-now-has-a-state-government-whats-next"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/10/afd-ulrich-siegmund-germany-state-leaders-meeting-merz"
+            }
+          ]
+        },
+        {
+          "body": "The Centre for Information Resilience found that Sudan’s army and the paramilitary Rapid Support Forces exploited food shortages, identifying the RSF siege of El Fasher as the clearest case of a deliberate starvation campaign against civilians. The investigators drew on satellite imagery, verified footage and accounts from civilians and aid workers. UN agencies expect 13 areas of Sudan to remain at risk of famine through January.",
+          "headline": "Investigators find both sides exploited hunger in Sudan’s war",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/10/starvation-used-as-a-weapon-of-war-in-sudan-investigators"
+            }
+          ]
+        },
+        {
+          "body": "Nvidia CEO Jensen Huang told US lawmakers the company will retain ownership of advanced AI systems it supplies under a new model, starting with Vera Rubin systems offered to regional cloud providers. Nvidia plans to inspect the equipment and verify its location. Cloud providers will have to identify end users and obtain any required US export licenses before granting access.",
+          "headline": "Nvidia plans to keep ownership of advanced AI systems to prevent diversion to China",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cmglr31p7w87o"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion"
+            }
+          ]
+        },
+        {
+          "body": "France’s state-owned utility EDF committed to building six reactors at Penly, Gravelines and Bugey, with the first expected to start operating in 2038. France’s financing plan includes a guaranteed price of €100 per megawatt-hour for 40 years and a mechanism to share the risk of construction overruns. President Emmanuel Macron has proposed eight more reactors that could begin generating power after 2050.",
+          "headline": "EDF approves €100 billion plan for six new French nuclear reactors",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/10/france-spend-100bn-nuclear-power-edf-gives-projects-green-light"
+            }
+          ]
+        },
+        {
+          "body": "European Council President António Costa moved negotiations on the EU’s 2028–2034 budget to the second half of January. Spain’s caretaker prime minister, Pedro Sánchez, argued that Spanish law prevents his government from making decisions that would substantially bind its successor. The December summit will go ahead on December 16 without budget talks, delaying negotiations that some member states have linked to future EU support for Ukraine.",
+          "headline": "EU postpones seven-year budget talks until January at Spain’s request",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/elecciones-generales/2026-12-10/sanchez-logra-aplazar-a-enero-la-negociacion-del-presupuesto-europeo.html"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261210/11705030/costa-cancela-cumbre-dedicada-presupuesto-europeo-peticion-sanchez.html"
+            }
+          ]
+        },
+        {
+          "body": "Negotiators for the European Parliament and EU Council agreed on rules for a digital euro designed to reduce dependence on US payment networks such as Visa and Mastercard. Consumers would be able to pay merchants and transfer money to one another through a digital wallet, including when offline, with basic services free of charge. The European Central Bank plans a pilot in 2027, with a possible launch in 2029 depending on formal approval and preparations.",
+          "headline": "EU negotiators reach a deal on a digital euro that could launch in 2029",
+          "sources": [
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/economia/20261210/11704740/ue-da-luz-verde-euro-digital-allana-camino-vigor-2029.html"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/leuro-digital-mes-a-prop-maxims-de-3000-euros-serveis-gratuits-i-a-partir-del-2029/noticia/3444468/"
+            }
+          ]
+        },
+        {
+          "body": "The UK stopped issuing visitor visas to Eritrean nationals after the Home Office said Eritrea had refused to accept people the UK sought to deport. The suspension covers holidays, family visits and business trips. Eritreans can still apply for work, family and study visas. The Home Office says the suspension will stay in place until Eritrea shows sustained cooperation on returns, while refugee advocates have raised concerns about sending people back to face persecution.",
+          "headline": "UK suspends visitor visas for Eritrean nationals",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cw772ynrdl03o"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/10/why-is-the-uk-blocking-visitor-visas-for-eritreans"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Bureau of Labor Statistics reported November inflation of 3.7%, well above the Federal Reserve’s 2% target. The figures came a day after the Fed raised interest rates. The Dow Jones Industrial Average, S&P 500 and Nasdaq Composite each fell about 3% on Thursday.",
+          "headline": "US inflation reaches 3.7% in November as major stock indexes fall about 3%",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/business/2026/12/10/consumer-prices-ease-slightly-offering-little-relief-consumers/"
+            },
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/business/2026/12/10/stock-indexes-tumble-3-amid-concerns-about-inflation-ai/"
+            }
+          ]
+        },
+        {
+          "body": "At least seven states took unemployment insurance systems offline after cyberattacks hit sites in more than a dozen states, putting workers’ ability to file for benefits at risk.",
+          "headline": "Cyberattacks disrupt unemployment insurance sites in more than a dozen US states",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/business/2026/12/09/unemployment-sites-multiple-states-blocked-by-major-cyberattacks/"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "The People’s Party and Vox said their negotiating teams met in person for the first time and made progress on policy priorities. They have yet to discuss how they would formally work together, including whether Vox would enter the cabinet. Vox has asked that any coalition reflect each party’s electoral weight and has publicly criticized the European People’s Party’s cooperation with social democrats in Brussels.",
+          "headline": "PP and Vox hold first in-person talks on forming Spain’s next government",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-11/pp-y-vox-avanzan-en-la-negociacion-mientras-abascal-presiona-para-marcar-perfil.html"
+            },
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261210/negociaciones-pp-vox-discretas-gobierno-coalicion/17351120.shtml"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261210/11704833/vox-sacude-presion-entrar-gobierno-mantiene-prioridad-acuerdo-cambiar-espana.html"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Catalonia’s high court applied Spain’s amnesty law to former Catalan officials Josep Maria Jové and Lluís Salvadó, permanently closing their cases over alleged misuse of public funds in preparing the 2017 independence referendum. The court had waited for the EU Court of Justice to address whether the case implicated the EU’s financial interests. The EU court ruled the questions inadmissible, clearing the way to close the last outstanding cases against the referendum’s organizers.",
+          "headline": "Catalan high court grants amnesty in the last cases against organizers of the 2017 referendum",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/el-tsjc-aplica-lamnistia-a-jove-i-salvado-i-tanca-definitivament-les-causes-contra-els-liders-de-l1-o/noticia/3444244/"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261210/11704981/tsjc-aplica-amnistia-organizadores-1-aval-justicia-europea.html"
+            }
+          ]
+        },
+        {
+          "body": "Barcelona and the metropolitan authority agreed to put the city’s Bicing service and the surrounding area’s AMBici network under a single public operator. The combined bike-share service is expected to reach 29 municipalities and grow to 17,000 bicycles by 2031, up from roughly 11,000 across the two systems today.",
+          "headline": "Barcelona and its metropolitan area agree to merge Bicing and AMBici",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/barcelona/20261210/operador-publico-barcelona-amb-liderara-bicing-metropolitano-acuerdo-historico-137327765"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
