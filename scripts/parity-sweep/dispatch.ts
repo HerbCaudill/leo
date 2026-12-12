@@ -16,13 +16,14 @@ import {
   type FixAssignment,
   type FixThreadSummary,
 } from "./pruneFixWorktrees.ts"
+import { blockedRoutes } from "./blockedRoutes.ts"
 import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
 import { selectFixAssignments, type FixLane, type RouteFailures } from "./selectFixAssignments.ts"
 import { emptyTrashInBackground } from "./trash.ts"
 
 /**
  * Keep a parity fix agent running on each fix lane. When a lane's agent has finished, start a fresh
- * one on the next route that no agent has had in the last day, as selectFixAssignments ranks them. No
+ * one on the next free route (see blockedRoutes), as selectFixAssignments ranks them. No
  * model decides anything here; the agents do the fixing, and the sweep credits their commits.
  */
 
@@ -41,7 +42,6 @@ const BASELINE_REVISION = "55db430863^"
 /** The `author` role in Herb's model table. */
 const MODEL = { provider: "codex", model: "gpt-6.2-sol", option: "reasoningEffort=high" }
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
-const REASSIGN_AFTER_MS = 24 * 60 * 60 * 1000
 const UNKNOWN_AGENT_HOLD_MS = 4 * 60 * 60 * 1000
 const MIN_FREE_DISK_BYTES = 5 * 1024 * 1024 * 1024
 
@@ -178,19 +178,10 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
       )
       .map(assignment => assignment.lane),
   )
-  const assignedRoutes = new Set(
-    assignments
-      .filter(
-        assignment =>
-          active.has(assignment.threadId) ||
-          now.getTime() - Date.parse(assignment.startedAt) < REASSIGN_AFTER_MS,
-      )
-      .map(assignment => assignment.route),
-  )
   const selected = selectFixAssignments({
     freeLanes: FIX_LANES.filter(lane => !busyLanes.has(lane.lane)),
     routes: readRouteFailures(),
-    assignedRoutes,
+    assignedRoutes: blockedRoutes({ assignments, threads, now }),
   })
 
   const started: FixAssignment[] = []
