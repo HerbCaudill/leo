@@ -1,0 +1,166 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "An overnight explosion at the Prva Iskra factory in Barič, near Belgrade, killed at least 11 people and injured 1,772, according to local officials. Serbian public broadcaster RTS reported that about 95% of the town’s residents had been evacuated by Saturday night. Authorities declared a state of emergency and three days of national mourning. Search and rescue teams were still working at the site, and investigators had yet to establish the cause.",
+          "headline": "Serbian explosives factory blast kills at least 11 and injures more than 1,700",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c6vg2xje8mz2o"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261212-what-we-know-the-serbian-factory-blast-devastating-an-entire-town"
+            }
+          ]
+        },
+        {
+          "body": "Donald Trump urged Volodymyr Zelenskyy to travel to Moscow to negotiate directly with Vladimir Putin, the Financial Times reported, citing Ukrainian and European officials briefed on the call. Trump reportedly questioned Zelenskyy’s willingness to end the war. Separately, Putin agreed to a temporary ceasefire over New Year and Orthodox Christmas, which Zelenskyy welcomed. Russia and Ukraine also finalized plans for an exchange of 3,404 prisoners, split evenly between the two countries.",
+          "headline": "Trump pressed Zelenskyy to go to Moscow for peace talks, Financial Times reports",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261212-trump-urges-zelensky-to-go-to-moscow-for-talks-claims-putin-will-stop-escalating-ukraine-war"
+            }
+          ]
+        },
+        {
+          "body": "Canadian Prime Minister Mark Carney and Indian Prime Minister Narendra Modi said negotiations on a trade agreement had concluded. Carney said the tariff cuts would cover 95% of bilateral trade, and Modi said the deal would help the countries reach C$70 billion in trade by 2030. The agreement still needs to be finalized and signed. The two leaders also announced a joint security task force and plans to share classified information, a sign of closer ties after allegations linking Indian government agents to the 2023 killing of a Sikh separatist leader in Canada froze trade talks.",
+          "headline": "Canada and India conclude talks on a deal to cut most tariffs",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cqp9deerlrgdo"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/narendra-modi-to-meet-carney-on-saturday"
+            }
+          ]
+        },
+        {
+          "body": "Belgian Prime Minister Bart De Wever resigned after his five-party coalition failed to agree on how to save €10 billion by 2029. The parties had debated health care cuts, a VAT increase and higher taxes on top earners as they tried to bring down a deficit above 5% of GDP. King Philippe accepted the resignation and asked the government to handle day-to-day business. De Wever will stay on as caretaker while Belgium faces the prospect of new coalition talks or an early election.",
+          "headline": "Belgian government collapses after coalition fails to agree on a budget",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail"
+            }
+          ]
+        },
+        {
+          "body": "Yemen’s Houthis said they carried out strikes targeting Riyadh, Jeddah and a Saudi pipeline. Separately, authorities in Aden said an attack on the Yemeni coast guard headquarters killed at least four people, injured three and left two missing. Yemen’s internationally recognized government blamed the Houthis. Fighting also intensified around the government-held city of Taiz, where Al Jazeera reported that food supplies were running low and aid was unable to reach residents.",
+          "headline": "Houthis claim strikes on Saudi Arabia as Yemen reports four killed in Aden",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/12/four-killed-in-drone-attack-on-coastguard-hq-in-yemens-aden-authorities"
+            }
+          ]
+        },
+        {
+          "body": "Haitian authorities began evacuating residents from Carrefour by boat after Salvadoran troops joined Haitian forces in an operation against gangs in the city, which links Port-au-Prince to southern Haiti. Officials said evacuees would be taken to shelters in Léogâne. There was no official evacuation count, but the International Organization for Migration said more than 2,800 people in the area had been displaced between December 1 and 9. Residents reported that gangs had blocked escape routes as food and drinking water grew scarce.",
+          "headline": "Haiti evacuates residents by boat as security forces battle gangs near the capital",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/13/haiti-evacuates-thousands-from-city-near-capital-as-forces-battle-gangs"
+            }
+          ]
+        },
+        {
+          "body": "Israeli Prime Minister Gadi Eisenkot’s government reinstated administrative detention for Israeli settlers in the West Bank in a move aimed at curbing settler violence, France 24 reported. The measure allows authorities to hold suspects indefinitely without trial. Under Benjamin Netanyahu’s government, Israel used it almost exclusively against Palestinians.",
+          "headline": "Israel reinstates detention without trial for Israeli settlers in the West Bank",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/gadi-eisenkot-moves-to-rein-in-settlers"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Supreme Court will hear a case over Donald Trump’s use of temporary appointments to put his picks in top federal prosecutor jobs. The case concerns how far a president can go in filling those positions without Senate confirmation.",
+          "headline": "US Supreme Court to review Trump’s temporary appointments of federal prosecutors",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/politics/2026/12/11/supreme-court-hear-case-trumps-us-attorney-picks/"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "Spain’s Popular Party is examining whether stricter EU return rules approved in October could give it a legal way to meet Vox’s demand for mass deportations, El País reported, citing sources in the PP leadership. Vox has made deportations a condition of a deal. The parties hope to reach an agreement before the new parliament convenes on December 23, but they have yet to say whether Vox would join the government or back Alberto Núñez Feijóo from outside it.",
+          "headline": "Spain’s PP looks to EU return rules to meet Vox’s deportation demands",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-13/el-pp-busca-encaje-legal-a-la-remigracion-de-vox-en-el-nuevo-reglamento-europeo-de-retorno.html"
+            },
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261212/pp-vox-negocian-contra-reloj-vista-23d/17353346.shtml"
+            }
+          ]
+        },
+        {
+          "body": "Spain’s Central Electoral Board rejected Vox’s challenges to the November 29 election count in 35 provinces and cleared officials to certify the winners. Vox argued that the PSOE’s unexpectedly strong results among voters abroad warranted a review. The board said the figures alone did not establish grounds for one and that provincial officials had already checked voter eligibility and set aside ballots from people whose voting rights the Supreme Court had temporarily suspended.",
+          "headline": "Spain’s electoral board rejects Vox’s challenges to overseas vote counts in 35 provinces",
+          "sources": [
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261212/junta-electoral-central-rechaza-35-recursos-vox-escrutinio-voto-exterior/17354968.shtml"
+            },
+            {
+              "name": "El Mundo",
+              "url": "https://www.elmundo.es/espana/2026/12/12/6b1d5338e9cf4ab07e8b4584.html"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Generalitat opened public consultation on a €590 million plan to extend Barcelona’s L3 metro line 2.5 kilometers from Zona Universitària to central Esplugues. One station would serve the future Clínic–UB health campus and Sant Joan de Déu children’s hospital. The other would open onto Plaça de Santa Magdalena, across from Esplugues town hall. This is the first phase of a planned extension to Sant Feliu de Llobregat. The public can submit comments through January 29, 2027.",
+          "headline": "Catalunya opens consultation on two new L3 metro stations",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/com-sera-lampliacio-de-ll3-pel-nou-campus-clinic-dues-noves-estacions-fins-al-centre-desplugues/noticia/3444954/"
+            },
+            {
+              "name": "El Periódico Barcelona",
+              "url": "https://www.elperiodico.com/es/barcelona/20261211/generalitat-somete-informacion-publica-ampliacion-l3-hasta-esplugues-centre-137387920"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
