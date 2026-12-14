@@ -11,6 +11,7 @@ import { homedir } from "node:os"
 import { join, relative } from "node:path"
 
 import { runT3 } from "../heartbeat/runT3.ts"
+import { resolveCodexVariant } from "../morning-briefing/resolveCodexVariant.ts"
 import {
   pruneFixWorktrees,
   type FixAssignment,
@@ -39,8 +40,8 @@ const FIX_LANES: FixLane[] = [
 ]
 /** The ledger just before the continuous sweep first published: what passed under the old process. */
 const BASELINE_REVISION = "55db430863^"
-/** The `author` role in Herb's model table. */
-const MODEL = { provider: "codex", model: "gpt-6.2-sol", option: "reasoningEffort=high" }
+/** Fix agents run in the `author` role from Herb's model roles table. */
+const FIX_AGENT_ROLE = "author"
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
 const UNKNOWN_AGENT_HOLD_MS = 4 * 60 * 60 * 1000
 const MIN_FREE_DISK_BYTES = 5 * 1024 * 1024 * 1024
@@ -185,6 +186,8 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
   })
 
   const started: FixAssignment[] = []
+  if (!selected.length) return started
+  const { model, effort } = resolveCodexVariant(FIX_AGENT_ROLE)
   for (const assignment of selected) {
     const output = await runT3(
       [
@@ -195,11 +198,11 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
         "--title",
         `Parity fixes: ${assignment.route}`,
         "--provider",
-        MODEL.provider,
+        "codex",
         "--model",
-        MODEL.model,
+        model,
         "--option",
-        MODEL.option,
+        `reasoningEffort=${effort}`,
         "--worktree",
         "origin/main",
         "--json",
