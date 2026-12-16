@@ -93,9 +93,13 @@ Each personal briefing run stores a manifest, source reports, merged input and f
 Give this prompt to your agent:
 
 ```
-Help me set up a personal AI assistant similar to [Leo](https://github.com/HerbCaudill/leo). Read the README to understand how it works, then help me design and implement a version that fits my needs.
+Help me set up a personal AI assistant similar to
+[Leo](https://github.com/HerbCaudill/leo). Read the README to understand
+how it works, then help me design and implement a version that fits my needs.
 
-Start by interviewing me, one question at a time, about my responsibilities, how I organize my work, what tools I use, and what tends to fall through the cracks.
+Start by interviewing me, one question at a time, about my
+responsibilities, how I organize my work, what tools I use,
+and what tends to fall through the cracks.
 
 Work with me to establish the basic building blocks:
 
@@ -105,9 +109,14 @@ Work with me to establish the basic building blocks:
 - Access to my various inboxes and sources of information.
 - A way to run recurring jobs on a schedule.
 
-Use my existing tools wherever possible. Make specific recommendations and handle the technical setup yourself where you can.
+Use my existing tools wherever possible. Make specific recommendations
+and handle the technical setup yourself where you can.
 
-Our first milestone is a daily morning briefing followed by an interactive task review. Once that's working, help me identify opportunities to automate other parts of my workflow.
+Our first milestone is a daily morning briefing followed by an interactive
+task review. Once that's working, help me identify opportunities to
+automate other parts of my workflow.
 
-The overall goal is to offload the work of remembering, tracking, investigating, and preparing things, so I can focus on the decisions and work that actually need me.
+The overall goal is to offload the work of remembering, tracking,
+investigating, and preparing things, so I can focus on the decisions
+and work that actually need me.
 ```
