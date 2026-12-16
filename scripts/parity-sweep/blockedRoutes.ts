@@ -1,3 +1,4 @@
+import type { FixTarget } from "./selectFixAssignments.ts"
 import type { FixAssignment, FixThreadSummary } from "./pruneFixWorktrees.ts"
 
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
@@ -17,11 +18,16 @@ export function blockedRoutes(input: {
   assignments: FixAssignment[]
   /** The project's threads. */
   threads: FixThreadSummary[]
+  /** Target whose recent assignments should cool down. Active routes block both targets. */
+  target?: FixTarget
   now: Date
 }): Set<string> {
   const statuses = new Map(input.threads.map(thread => [thread.threadId, thread.status]))
   const recent = input.assignments.filter(
-    assignment => input.now.getTime() - Date.parse(assignment.startedAt) < REASSIGN_AFTER_MS,
+    assignment =>
+      ((assignment.target ?? "new-app") === (input.target ?? "new-app") ||
+        !statuses.has(assignment.threadId)) &&
+      input.now.getTime() - Date.parse(assignment.startedAt) < REASSIGN_AFTER_MS,
   )
   const failed = (assignment: FixAssignment) =>
     FAILED_STATUSES.has(statuses.get(assignment.threadId) ?? "")

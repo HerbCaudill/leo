@@ -34,9 +34,9 @@ const WORKTREES_ROOT = join(homedir(), ".t3/worktrees/devresults-next")
 const REVIEWS_DIRECTORY = "C:/Code/DevResults/parity-sweep/tests/e2e/coverage/reviews"
 const STATE_PATH = join(homedir(), ".local/state/parity-sweep/fix-agents.json")
 const FIX_LANES: FixLane[] = [
-  { lane: "mini-route-check", port: 9445 },
-  { lane: "mini-review", port: 9446 },
-  { lane: "mini", port: 9447 },
+  { target: "new-app", lane: "mini-route-check", port: 9445 },
+  { target: "new-app", lane: "mini-review", port: 9446 },
+  { target: "legacy", lane: "mini", port: 9447 },
 ]
 /** The ledger just before the continuous sweep first published: what passed under the old process. */
 const BASELINE_REVISION = "55db430863^"
@@ -94,7 +94,7 @@ const readBaselineRecord = (reviewFile: string) => {
   }
 }
 
-/** Read every route's failing new-app claims from the sweep checkout's review records. */
+/** Read every route's failures on each target from the sweep checkout's review records. */
 const readRouteFailures = (): RouteFailures[] => {
   const routes: RouteFailures[] = []
   const visit = (directory: string) => {
@@ -104,9 +104,17 @@ const readRouteFailures = (): RouteFailures[] => {
       else if (entry.name.endsWith(".json")) {
         const record = JSON.parse(readFileSync(path, "utf8"))
         const reviewFile = relative(REVIEWS_DIRECTORY, path).replaceAll("\\", "/")
+        routes.push({
+          target: "legacy",
+          route: record.route,
+          reviewFile,
+          failing: claimHashes(record.legacy?.failing).size,
+          regressed: 0,
+        })
         const failing = claimHashes(record.newApp?.failing)
         const passedBefore = claimHashes(readBaselineRecord(reviewFile)?.newApp?.passing)
         routes.push({
+          target: "new-app",
           route: record.route,
           reviewFile,
           failing: failing.size,
@@ -119,17 +127,19 @@ const readRouteFailures = (): RouteFailures[] => {
   return routes
 }
 
-/** The whole brief a fix agent gets. */
-const brief = ({ lane, port, route, reviewFile, failing, regressed }: FixLane & RouteFailures) =>
-  `I'm Leo, Herb's chief of staff. Make more e2e claims pass on the new app for the route \`${route}\` (review record \`tests/e2e/coverage/reviews/${reviewFile}\`; find its spec from there). The ledger shows ${failing} failing claims${regressed ? `, and ${regressed} of them passed before with the same test code, so look first for a recent app or helper change that broke them together` : ""}.
-
-- Read \`apps/web/docs/e2e-parity.md\` first, especially "When a claim fails" and "When you change a claim". The default fix is in the app.
-- Your lane is \`${lane}\`, app port ${port}. Prepare it from \`tests/e2e\` with \`pnpm run lane ${lane} validate-quick\`. If that refuses without admin rights, run it through \`Start-Process pwsh -Verb RunAs -Wait\`; the mini elevates without a prompt. Then iterate from \`apps/web\` with \`pnpm dev:parity --lane ${lane} --port ${port} --path <spec> --grep "<scenario>"\`. Restore the lane again before repeating mutating scenarios.
-- Commit straight to main and push each fix as soon as its claims pass. Don't record coverage: a continuous sweep records results from main.
-- If a failure needs a product decision, apply the parity default (match legacy), keep going, and list it in your final reply.
-- Don't create gates, packets, manifests, scheduled tasks, custody files or approval steps. Don't use lane \`mini-vibe\`; the sweep owns it.
-
-Stop when the remaining failures need someone else, or after about three hours. Reply with your commits, what's left and why, then settle this thread.`
+/** Fill the target-specific brief with the selected lane and route. */
+function brief(
+  /** Lane and failure totals from the sweep. */
+  assignment: FixLane & RouteFailures,
+) {
+  const template = readFileSync(
+    new URL(`./${assignment.target}.prompt.md`, import.meta.url),
+    "utf8",
+  )
+  return template.replace(/{{(\w+)}}/g, (_, key: keyof typeof assignment) =>
+    String(assignment[key]),
+  )
+}
 
 /** Start fix agents on free lanes and return the new assignments. */
 export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment[]> {
@@ -182,7 +192,10 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
   const selected = selectFixAssignments({
     freeLanes: FIX_LANES.filter(lane => !busyLanes.has(lane.lane)),
     routes: readRouteFailures(),
-    assignedRoutes: blockedRoutes({ assignments, threads, now }),
+    assignedRoutes: {
+      legacy: blockedRoutes({ assignments, threads, now, target: "legacy" }),
+      "new-app": blockedRoutes({ assignments, threads, now, target: "new-app" }),
+    },
   })
 
   const started: FixAssignment[] = []
@@ -196,7 +209,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
         PROJECT_ID,
         "-",
         "--title",
-        `Parity fixes: ${assignment.route}`,
+        `${assignment.target === "legacy" ? "Legacy parity fixes" : "Parity fixes"}: ${assignment.route}`,
         "--provider",
         "codex",
         "--model",
@@ -213,6 +226,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
     )
     started.push({
       threadId: output.match(/"threadId"\s*:\s*"([^"]+)"/)?.[1] ?? "",
+      target: assignment.target,
       lane: assignment.lane,
       route: assignment.route,
       startedAt: now.toISOString(),

@@ -55,3 +55,15 @@ describe("blockedRoutes", () => {
     expect(blockedRoutes({ assignments, threads: [], now })).toEqual(new Set(["/a", "/b"]))
   })
 })
+
+test("allows legacy repair after a new-app agent finishes but never while it still owns the route", () => {
+  const assignments = [
+    assignment("done", "/done", hoursAgo(1)),
+    assignment("busy", "/busy", hoursAgo(1)),
+  ]
+  const threads = [
+    { threadId: "done", status: "completed", settled: true },
+    { threadId: "busy", status: "running", settled: false },
+  ]
+  expect(blockedRoutes({ assignments, threads, now, target: "legacy" })).toEqual(new Set(["/busy"]))
+})

@@ -1,18 +1,24 @@
+export type FixTarget = "legacy" | "new-app"
+
 /** A lane a fix agent can prepare and run targeted parity checks on. */
 export type FixLane = {
+  /** App to exercise on this lane. */
+  target: FixTarget
   /** e2e lane name. */
   lane: string
   /** HTTPS port for the agent's parity app server. */
   port: number
 }
 
-/** A route's failing new-app claims, from its review record. */
+/** A route's failing claims, from its review record. */
 export type RouteFailures = {
+  /** App that recorded these failures. */
+  target: FixTarget
   /** Route key, such as `/administration/people/contacts`. */
   route: string
   /** Review record path under `tests/e2e/coverage/reviews`. */
   reviewFile: string
-  /** Failing new-app claims. */
+  /** Failing claims. */
   failing: number
   /** Failing claims that passed before, with the same test code: usually one shared cause. */
   regressed: number
@@ -28,12 +34,23 @@ export function selectFixAssignments(input: {
   /** Every route's failures. */
   routes: RouteFailures[]
   /** Routes that already have, or recently had, an agent. */
-  assignedRoutes: Set<string>
+  assignedRoutes: Record<FixTarget, Set<string>>
 }): (FixLane & RouteFailures)[] {
   const candidates = input.routes
-    .filter(route => route.failing > 0 && !input.assignedRoutes.has(route.route))
+    .filter(route => route.failing > 0)
     .toSorted((a, b) => b.regressed - a.regressed || b.failing - a.failing)
-  return input.freeLanes.flatMap((lane, index) =>
-    candidates[index] ? [{ ...lane, ...candidates[index] }] : [],
+  const taken = new Set<string>()
+  // A legacy fix can also repair the same test on the new app.
+  const lanes = input.freeLanes.toSorted(
+    (a, b) => Number(b.target === "legacy") - Number(a.target === "legacy"),
   )
+  return lanes.flatMap(lane => {
+    const candidate = candidates.find(
+      ({ target, route }) =>
+        target === lane.target && !taken.has(route) && !input.assignedRoutes[target].has(route),
+    )
+    if (!candidate) return []
+    taken.add(candidate.route)
+    return [{ ...lane, ...candidate }]
+  })
 }
