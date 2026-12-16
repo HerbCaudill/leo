@@ -90,7 +90,7 @@ Each personal briefing run stores a manifest, source reports, merged input and f
 
 ## How to create your own version of this
 
-Give this prompt to your agent
+Give this prompt to your agent:
 
 ```
 Help me set up a personal AI assistant similar to [Leo](https://github.com/HerbCaudill/leo). Read the README to understand how it works, then help me design and implement a version that fits my needs.
