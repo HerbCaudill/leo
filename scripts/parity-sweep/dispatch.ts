@@ -32,7 +32,9 @@ const PROJECT_ID = "mcp:802a52f5-16d8-45b2-8b93-ddf7a327e5e0"
 const REPOSITORY_ROOT = "C:/Code/DevResults/devresults-next"
 const WORKTREES_ROOT = join(homedir(), ".t3/worktrees/devresults-next")
 const REVIEWS_DIRECTORY = "C:/Code/DevResults/parity-sweep/tests/e2e/coverage/reviews"
-const STATE_PATH = join(homedir(), ".local/state/parity-sweep/fix-agents.json")
+const STATE_DIRECTORY = join(homedir(), ".local/state/parity-sweep")
+const STATE_PATH = join(STATE_DIRECTORY, "fix-agents.json")
+const SEED_HANDOFF = join(STATE_DIRECTORY, "seed-handoff.json")
 const FIX_LANES: FixLane[] = [
   { target: "new-app", lane: "mini-route-check", port: 9445 },
   { target: "new-app", lane: "mini-review", port: 9446 },
@@ -190,6 +192,9 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
       .map(assignment => assignment.lane),
   )
   const selected = selectFixAssignments({
+    now,
+    seed: existsSync(SEED_HANDOFF) ? JSON.parse(readFileSync(SEED_HANDOFF, "utf8")) : undefined,
+    paused: existsSync(join(STATE_DIRECTORY, "paused")),
     freeLanes: FIX_LANES.filter(lane => !busyLanes.has(lane.lane)),
     routes: readRouteFailures(),
     assignedRoutes: {

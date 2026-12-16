@@ -35,11 +35,24 @@ export function selectFixAssignments(input: {
   routes: RouteFailures[]
   /** Routes that already have, or recently had, an agent. */
   assignedRoutes: Record<FixTarget, Set<string>>
+  /** Routes waiting for a shared fixture refresh and the first fresh results. */
+  seed?: {
+    /** Affected route keys on both targets. */
+    routes: string[]
+    /** ISO deadline so an abandoned handoff cannot suppress repairs indefinitely. */
+    until: string
+  }
+  /** Whether the sweep is between passes for maintenance. */
+  paused?: boolean
+  /** Dispatch time. */
+  now?: Date
 }): (FixLane & RouteFailures)[] {
+  const pending = input.seed && Date.parse(input.seed.until) > (input.now ?? new Date()).getTime()
+  if (pending && input.paused) return []
   const candidates = input.routes
     .filter(route => route.failing > 0)
     .toSorted((a, b) => b.regressed - a.regressed || b.failing - a.failing)
-  const taken = new Set<string>()
+  const taken = new Set(pending ? input.seed?.routes : [])
   // A legacy fix can also repair the same test on the new app.
   const lanes = input.freeLanes.toSorted(
     (a, b) => Number(b.target === "legacy") - Number(a.target === "legacy"),

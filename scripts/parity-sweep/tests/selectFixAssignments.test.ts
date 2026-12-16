@@ -86,3 +86,18 @@ test("reserves the biggest legacy failure for its lane without sending two agent
     ["mini-review", "/tags"],
   ])
 })
+
+test("keeps both targets off stale fixtures until the handoff expires and holds new starts during seeding", () => {
+  const input = {
+    freeLanes: [...lanes, { lane: "mini", port: 9447, target: "legacy" as const }],
+    routes: [...routes, { ...routes[1]!, target: "legacy" as const }],
+    assignedRoutes: { legacy: new Set<string>(), "new-app": new Set<string>() },
+    seed: { routes: ["/contacts"], until: "2026-12-17T14:00:00Z" },
+    now: new Date("2026-12-16T15:00:00Z"),
+  }
+  expect(selectFixAssignments(input).map(a => a.route)).toEqual(["/datatables", "/tags"])
+  expect(selectFixAssignments({ ...input, paused: true })).toEqual([])
+  expect(selectFixAssignments({ ...input, now: new Date(input.seed.until) })[0]?.route).toBe(
+    "/contacts",
+  )
+})
