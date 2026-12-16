@@ -1,6 +1,6 @@
 # Briefings on the mini
 
-The always-on mini owns the daily 07:00 morning/news run through the interactive Windows task `Morning briefing` and `scripts/windows/runBriefingJob.ps1`. Obsidian Sync is the mini's only notes-vault sync method, and browser communications use Agent Chrome on loopback9223. `Inbox intake` runs hourly through S4U; `Inbox research` runs independently without a fixed time limit. The Mac morning LaunchAgent is disabled. Its hourly `process-inbox` retains only deterministic Reminders transfer and the Apple Messages and WhatsApp exports through the stable Full Disk Access launcher.
+The interactive Windows task `Morning briefing` runs the personal and news briefings daily at 06:00 (Europe/Madrid) through [runBriefingJob.ps1](../scripts/windows/runBriefingJob.ps1). Obsidian Sync replicates the notes vault. Browser communications use Agent Chrome on loopback port 9223. `Inbox intake` runs hourly through S4U. `Inbox research` runs independently without a fixed time limit.
 
 The Windows port uses mise's Node 24 installation and the managed Tasks peer. `CODEX_COMMAND_PATH` can override the Codex executable; the Windows default is the mise `codex.exe` shim. Managed Tasks and delegated Google commands run their Node entrypoints directly so Windows command-shell quoting cannot alter JSON or prompts.
 
@@ -24,6 +24,6 @@ Windows intake also reads [X bookmarks](x-bookmarks.md) through the existing `xu
 
 Windows intake also reads [Bluesky bookmarks](bluesky-bookmarks.md) using the app password at `~/.config/bluesky/app-password`.
 
-The mini's interactive `Morning briefing` task runs daily at 07:00. Its acceptance run covered all 16 sources, saved both proposed tasks, published the exact final briefing to the daily note, completed Obsidian Sync, and successfully triggered the mini T3 presentation. The Mac morning LaunchAgent is unloaded and disabled; its source-only hourly job remains active. Do not enable both morning jobs.
+The Mac morning LaunchAgent is disabled. Its hourly source export remains active. Keep only one morning briefing job enabled.
 
 The managed Tasks peer runs in Herb's automatically signed-in desktop session; S4U and SSH clients use its authenticated loopback transport. The Windows CLI uses a revision-bound, hash-checked bundle outside the immutable selected release, avoiding elevated SSH failures on pnpm junctions.

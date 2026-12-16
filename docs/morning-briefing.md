@@ -1,6 +1,8 @@
 # Morning briefing
 
-`scripts/morning-briefing/` runs inbox intake, extracts carryover from recent Obsidian daily notes, runs schedule, communications, work, and documents gather agents concurrently through `codex exec`, schema-checks and persists their results and JSONL events under `~/.local/state/morning-briefing/`, synthesizes one canonical Markdown briefing, atomically saves it to the daily note, waits for Obsidian Sync, then opens T3 Code and starts a fresh thread in this project with the T3 CLI (`t3 thread start`), on the model of `MORNING_BRIEFING_THREAD_ROLE`, the `writer` role. Its first message is `scripts/morning-briefing/prompts/morning-presentation.prompt.md` with the date and daily note path filled in. The thread renames and pins itself, unpins older briefing threads, repeats the saved briefing exactly, then on weekdays holds Herb to posting his Slack standup (and on Fridays his weekly update in the staff meeting notes) and then to making one phone call from the `phone` context of his task list, clears his Mac desktop and recent document photos every day, all before anything else, and then runs one task-review of every open task (Inbox, Next steps, Tasks and active projects) and hands off any open bookmark review to a separate Claude thread (`Bookmark review – YYYY-MM-DD`). The CLI needs the T3 server running, so the publisher retries for about five minutes after opening the app. The mini's `Morning briefing` task runs it at 07:00.
+The mini’s `Morning briefing` task starts daily at 06:00 (Europe/Madrid). The personal briefing runs inbox intake, reviews recent daily notes and T3 conversations, and starts five Codex agents in parallel. The pipeline validates the reports, creates new tasks and writes the final briefing to the Obsidian daily note.
+
+After attempting Obsidian Sync, the publisher starts a fresh T3 thread with `t3 thread start` and the [presentation prompt](../scripts/morning-briefing/prompts/morning-presentation.prompt.md). The publisher retries for about five minutes while the T3 server starts. The thread pins the new briefing, unpins older personal briefings and presents the saved text. On weekdays the review begins with the X3 standup, the weekly staff update on Fridays and one phone call. Desktop and document photo cleanup precede the daily task review. Pending bookmarks go to a separate thread.
 
 The morning thread runs on the `writer` role's model, which owns the whole morning conversation (Herb decided, 2026-11-28). `T3_PROVIDER_INSTANCES` maps each `llm` harness to its T3 provider instance. The thread is started directly rather than through a T3 webhook task, because a task runs on the model of the thread that created it and T3 refuses a model change while a turn is running, so a thread can't switch itself on its first turn. The gather and synthesis agents are separate. Gather agents run on `MORNING_BRIEFING_ROLE`, which must be a Codex role. Synthesis runs on `MORNING_BRIEFING_SYNTHESIS_ROLE`, also the `writer` role, through `llm run`; it gets the carryover and merged artifacts in its prompt and no tools, so any harness works. From 2026-11-26 the `writer` role trialed Gemini 4 Neon. A blind comparison on 2026-12-14 of Neon, GPT-6.3 Astra and Claude Opus 5.5 on three real briefings found no meaningful difference, so Herb ended the trial on 2026-12-16 and kept the role on Opus 5.5.
 
@@ -10,11 +12,13 @@ The morning thread runs on the `writer` role's model, which owns the whole morni
 
 The workflow extracts carryover from the three latest daily briefings. Carryover is for checking what changed, not for repeating: Open issues lists an earlier item again only when it has a new development or needs Herb to act. It then reads the three latest prior `Morning briefing – YYYY-MM-DD` threads through the `t3` CLI. A read-only Codex agent summarizes each one in parallel: what Herb resolved, decided or updated, and what he asked for that wasn’t confirmed done. The summaries are added to the end of the carryover artifact, and the gather and synthesis agents treat Herb’s words there as more current than what the sources still show. That way he only has to tell Leo once. If T3 or a summary fails, the carryover records why and the briefing continues. Transcripts and summaries are kept in the run’s `session-review/` directory.
 
-Next, the workflow runs these ephemeral Codex agents in parallel:
+The five agents gather information in parallel.
 
-- schedule, the Tasks board and Asana;
-- Gmail and messaging; and
-- GitHub, meeting transcripts, and local agent sessions.
+- **Schedule** checks calendars, the Tasks board and Asana.
+- **Communications** checks Gmail and messaging services.
+- **Work** reviews GitHub, meeting transcripts and agent sessions.
+- **Documents** files new scans and reports items that require action.
+- **Leo** reviews follow-ups and progress on monitored work.
 
 The schedule agent uses `pnpm --silent briefing:location` for last-known place context. The command reads Backtrack's iCloud CSV and compares its final row with approximate boxes for Barcelona (latitude 41.32–41.48, longitude 2.05–2.23) and Tamariu (latitude 41.90–41.93, longitude 3.19–3.23). It returns `other` outside both boxes. It does not interpret timestamps or apply an age cutoff. A missing or invalid file causes the command to fail; the briefing continues without location context. An optional file-path argument lets you read another Backtrack CSV.
 
