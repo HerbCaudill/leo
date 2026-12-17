@@ -28,10 +28,10 @@ None.
 ### Proposed standup
 
 \`\`\`text
-✅ *Yesterday*
 - DevResults Next: worked
+\`\`\`
 
-🎯 *Today*
+\`\`\`text
 - DevResults Next: continue
 \`\`\`
 
@@ -41,7 +41,7 @@ None.
 `
 
 const weekendBriefing = validBriefing.replace(
-  /### Proposed standup\n\n```text\n[\s\S]*?```\n\n/,
+  /### Proposed standup\n\n[\s\S]*?(?=### New tasks)/,
   "",
 )
 
@@ -68,34 +68,43 @@ describe("validateFinalBriefingMarkdown", () => {
     ).toThrow("missing ### Sources")
   })
 
-  test("accepts a recap and standup that name a different period", () => {
-    const mondayBriefing = validBriefing
-      .replace("### Yesterday", "### Friday & weekend")
-      .replace("✅ *Yesterday*", "✅ *Last week*")
+  test("accepts a recap that names a different period", () => {
+    const mondayBriefing = validBriefing.replace("### Yesterday", "### Friday & weekend")
     expect(validateFinalBriefingMarkdown(mondayBriefing, "2026-11-23")).toBe(mondayBriefing)
     const fridayOnly = validBriefing.replace("### Yesterday", "### Friday")
     expect(validateFinalBriefingMarkdown(fridayOnly, "2026-11-23")).toBe(fridayOnly)
   })
 
-  test("rejects missing source coverage and an incomplete standup block", () => {
+  test("accepts a third standup block for blockers", () => {
+    const withBlockers = validBriefing.replace(
+      "\n### New tasks",
+      "\n```text\n- DevResults Next: waiting on Azure capacity\n```\n\n### New tasks",
+    )
+    expect(validateFinalBriefingMarkdown(withBlockers, friday)).toBe(withBlockers)
+  })
+
+  test("rejects missing source coverage and an incomplete standup", () => {
     expect(() =>
       validateFinalBriefingMarkdown(validBriefing.replace("- [x] Gmail\n", ""), friday),
     ).toThrow("coverage entry for Gmail")
     expect(() =>
-      validateFinalBriefingMarkdown(validBriefing.replace("🎯 *Today*", "Today"), friday),
-    ).toThrow("copy-ready standup block")
-  })
-
-  test("requires Slack-bold standup section headings", () => {
-    expect(() =>
       validateFinalBriefingMarkdown(
-        validBriefing.replace("✅ *Yesterday*", "✅ Yesterday"),
+        validBriefing.replace("```text\n- DevResults Next: continue\n```\n\n", ""),
         friday,
       ),
-    ).toThrow("copy-ready standup block")
+    ).toThrow("copy-ready standup blocks")
+  })
+
+  test("rejects labels inside the standup blocks", () => {
     expect(() =>
-      validateFinalBriefingMarkdown(validBriefing.replace("🎯 *Today*", "🎯 **Today**"), friday),
-    ).toThrow("copy-ready standup block")
+      validateFinalBriefingMarkdown(
+        validBriefing.replace(
+          "```text\n- DevResults Next: worked",
+          "```text\n✅ *Yesterday*\n- DevResults Next: worked",
+        ),
+        friday,
+      ),
+    ).toThrow("copy-ready standup blocks")
   })
 
   test("leaves out the proposed standup on weekends", () => {

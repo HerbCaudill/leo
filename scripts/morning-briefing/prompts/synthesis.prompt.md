@@ -111,20 +111,21 @@ In `newTasks`, return only actions that need Herb and are not already captured o
 
 ## Proposed standup
 
-End the Markdown with a copy-ready fenced `text` block that Herb can post to the DevResults `#standup` channel as is. It tells teammates what they need to know or would find interesting. It is not an account of his time or a work log. Never mention things they can already see for themselves, such as his posts in GitHub discussions or Slack, or his replies to them. Use literal emoji and this shape:
+End the Markdown with copy-ready fenced `text` blocks that Herb pastes into the separate fields of the x3 Standup app as is. The standup tells teammates what they need to know or would find interesting. It is not an account of his time or a work log. Never mention things they can already see for themselves, such as his posts in GitHub discussions or Slack, or his replies to them.
+
+Write one block per section, in this order, separated by a blank line: what he did yesterday (on Mondays, last week), what he'll do today, and blockers only when there are any. Each block holds only bullets, with no heading, label or emoji:
 
 ```text
-✅ *Yesterday*
 - {Workstream}: {the result that matters}
-
-🎯 *Today*
-- {Workstream}: {what's left, or the focus}
-
-⚠️ *Blockers*
-- {Workstream}: {what it waits on}
 ```
 
-Section labels use Slack bold, which is one asterisk on each side, never two. On Mondays, label the first section `*Last week*` instead of `*Yesterday*`.
+```text
+- {Workstream}: {what's left, or the focus}
+```
+
+```text
+- {Workstream}: {what it waits on}
+```
 
 Include only DevResults work: the product, DevResults Next, clients, sales, and company matters the team should know about. Never include personal projects, such as the games app or Sortides, or Herb's personal setup and tooling, such as Leo, the briefings, dotfiles, Tasks, the mini or agent workflows. Also leave out personal errands, family, and private company matters such as financing.
 
@@ -190,10 +191,10 @@ DevResults Next decisions and asks:
 ### Proposed standup
 
 ```text
-✅ *Last week*
 - DevResults Next: Approved 40 more routes; visual review is at 88%.
+```
 
-🎯 *Today*
+```text
 - DevResults Next: 15 routes to go, mostly the complex data entry screens.
 ```
 ````

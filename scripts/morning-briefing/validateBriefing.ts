@@ -68,10 +68,28 @@ function validateBriefing(
   if (weekend) {
     if (markdown.includes(`\n${STANDUP_HEADING}\n`))
       throw new Error("The final briefing must have no proposed standup on weekends")
-  } else if (!/```text\n✅ \*[^*\n]+\*\n/.test(markdown) || !markdown.includes("\n🎯 *Today*\n"))
-    throw new Error("The final briefing must contain the copy-ready standup block")
+  } else if (!hasStandupBlocks(markdown))
+    throw new Error(
+      "The final briefing must contain the copy-ready standup blocks: yesterday, today and optional blockers",
+    )
 
   return `${markdown.trimEnd()}\n`
+}
+
+/** Check that the proposed standup is two or three unlabeled bullet-only text blocks. */
+function hasStandupBlocks(markdown: string): boolean {
+  const start = markdown.indexOf(`\n${STANDUP_HEADING}\n`)
+  if (start < 0) return false
+  const body = markdown
+    .slice(start + STANDUP_HEADING.length + 2)
+    .split(/^### /m)[0]
+    .trim()
+  const blocks = body.split(/\n\s*\n/)
+  return (
+    blocks.length >= 2 &&
+    blocks.length <= 3 &&
+    blocks.every(block => /^```text\n(?:- [^\n]+\n)+```$/.test(block))
+  )
 }
 
 /** Escape a source name for literal use in a regular expression. */
