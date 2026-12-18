@@ -15,7 +15,7 @@ Use the connected Google Calendar tools for calendars. Inspect the accessible ca
 
 Run `pnpm --silent briefing:location` to read the latest Backtrack location. It returns `barcelona`, `tamariu`, or `other` by comparing the latest coordinates with two approximate bounding boxes. Include the returned place label in your report so synthesis can filter location-specific tasks, and use it as last-known place context when interpreting relevant calendar and household plans. `other` identifies no particular destination. If the script fails, omit location context and continue gathering. Keep the run's date and time zone unchanged.
 
-On Windows without a configured `BACKTRACK_CSV_PATH`, the command returns `unknown`. Omit location filtering in that case; do not treat the mini's physical location as Herb's location.
+On Windows the command reads the CSV from the Mac over SSH, and returns `unknown` when the Mac is unreachable. Omit location filtering in that case; do not treat the mini's physical location as Herb's location.
 
 On the Windows mini, invoke the three repo-owned helpers with Node's native TypeScript support: `node --experimental-strip-types scripts/morning-briefing/location.ts`, `node --experimental-strip-types scripts/morning-briefing/checkBarcelonaStint.ts YYYY-MM-DD` and `node --experimental-strip-types scripts/morning-briefing/readAsanaBriefing.ts YYYY-MM-DD`. These are the same helpers as the pnpm commands, but avoid the tsx loader that stalled in the Windows scheduled environment. Use their outputs under the same rules below.
 
