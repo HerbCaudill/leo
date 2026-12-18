@@ -35,6 +35,7 @@ export async function presentMorningBriefingInT3(
   const message = readMorningBriefingPrompt("morning-presentation.prompt.md")
     .replaceAll("{{date}}", args.date)
     .replaceAll("{{dailyNotePath}}", args.dailyNotePath)
+    .replaceAll("{{briefingHtmlPath}}", args.briefingHtmlPath)
 
   await (args.openT3 ?? openT3App)()
   // The T3 CLI needs the server running, which can take a while after the app opens.
@@ -149,6 +150,8 @@ async function openT3App(): Promise<void> {
 }
 
 export type PresentMorningBriefingInT3Args = {
+  /** The saved briefing rendered as a page. */
+  briefingHtmlPath: string
   /** Daily note containing the saved briefing. */
   dailyNotePath: string
   /** Target local date. */

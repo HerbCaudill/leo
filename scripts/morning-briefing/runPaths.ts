@@ -13,6 +13,7 @@ export function getMorningBriefingRunPaths(
   return {
     carryoverPath: join(root, "carryover.md"),
     finalPath: join(root, "final.md"),
+    htmlPath: join(root, "briefing.html"),
     gatherDirectoryPath: join(root, "gather"),
     localMessagesPath: join(root, "local-messages.json"),
     manifestPath: join(root, "manifest.json"),
@@ -30,6 +31,8 @@ export type MorningBriefingRunPaths = {
   carryoverPath: string
   /** Canonical validated briefing Markdown. */
   finalPath: string
+  /** The final briefing rendered as a page for the morning thread. */
+  htmlPath: string
   /** Directory containing per-lane JSON and JSONL artifacts. */
   gatherDirectoryPath: string
   /** Signal and Apple Messages transcripts read from local databases. */

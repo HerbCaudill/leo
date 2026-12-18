@@ -24,6 +24,7 @@ test("starts the morning thread on the writer role's model with the saved briefi
   })
 
   await presentMorningBriefingInT3({
+    briefingHtmlPath: "/state/2026-10-09/run/briefing.html",
     dailyNotePath: "/notes/daily/2026-10-09.md",
     date: "2026-10-09",
     openT3: async () => {
@@ -38,6 +39,7 @@ test("starts the morning thread on the writer role's model with the saved briefi
   expect(request.provider).toBe("antigravity")
   expect(request.model).toBe("writer-model")
   expect(request.message).toContain("for 2026-10-09 from /notes/daily/2026-10-09.md")
+  expect(request.message).toContain("/state/2026-10-09/run/briefing.html")
   expect(request.message).not.toContain("{{")
 })
 
@@ -48,6 +50,7 @@ test("retries starting the thread while T3 is still starting up", async () => {
     .mockResolvedValueOnce()
 
   await presentMorningBriefingInT3({
+    briefingHtmlPath: "/state/2026-10-09/run/briefing.html",
     dailyNotePath: "/notes/daily/2026-10-09.md",
     date: "2026-10-09",
     openT3: async () => {},
@@ -63,6 +66,7 @@ test("retries starting the thread while T3 is still starting up", async () => {
 test("fails clearly when the role's harness has no T3 provider", async () => {
   await expect(
     presentMorningBriefingInT3({
+      briefingHtmlPath: "/state/2026-10-09/run/briefing.html",
       dailyNotePath: "/notes/daily/2026-10-09.md",
       date: "2026-10-09",
       openT3: async () => {},

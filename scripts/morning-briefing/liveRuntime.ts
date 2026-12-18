@@ -33,6 +33,7 @@ import { getMorningBriefingRunPaths } from "./runPaths.ts"
 import { runMorningBriefingPipeline } from "./runMorningBriefingPipeline.ts"
 import { synthesizeMorningBriefing } from "./synthesizeMorningBriefing.ts"
 import { presentMorningBriefingInT3 } from "./t3Presentation.ts"
+import { renderBriefingHtml } from "./renderBriefingHtml.ts"
 
 /** Run the repository-owned morning briefing workflow. */
 export async function runLiveMorningBriefing(
@@ -85,6 +86,14 @@ export async function runLiveMorningBriefing(
         runStage("finalize", [paths.finalPath], async () => {
           const finalBriefing = finalizeMorningBriefing(briefing, args.date, tasks)
           writeTextAtomically(paths.finalPath, finalBriefing)
+          try {
+            writeTextAtomically(paths.htmlPath, renderBriefingHtml(finalBriefing, args.date))
+          } catch (error) {
+            // The thread falls back to the Markdown text when the page is missing.
+            console.warn(
+              `[morning-briefing] Could not render the HTML briefing: ${compactError(error)}`,
+            )
+          }
           return finalBriefing
         }),
       gatherLane: lane =>
@@ -141,7 +150,11 @@ export async function runLiveMorningBriefing(
       },
       presentInT3: () =>
         runStage("t3-presentation", [], () =>
-          presentMorningBriefingInT3({ dailyNotePath, date: args.date }),
+          presentMorningBriefingInT3({
+            briefingHtmlPath: paths.htmlPath,
+            dailyNotePath,
+            date: args.date,
+          }),
         ),
       publishDailyNote: async briefing => {
         await runStage("obsidian", [join(dailyNotesDirectoryPath, `${args.date}.md`)], async () => {

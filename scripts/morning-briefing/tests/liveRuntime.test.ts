@@ -64,12 +64,14 @@ test.each(["Obsidian Sync did not finish after 30 status checks", "Obsidian CLI 
     expect(readFileSync(join(args.dailyNotesDirectoryPath, `${args.date}.md`), "utf8")).toBe(
       markdown,
     )
+    const paths = getMorningBriefingRunPaths(args)
     expect(presentMorningBriefingInT3).toHaveBeenCalledWith({
+      briefingHtmlPath: paths.htmlPath,
       dailyNotePath: join(args.dailyNotesDirectoryPath, `${args.date}.md`),
       date: args.date,
     })
+    expect(readFileSync(paths.htmlPath, "utf8")).toContain("<h1>Daily briefing</h1>")
     expect(warning).toHaveBeenCalledWith(expect.stringContaining(message))
-    const paths = getMorningBriefingRunPaths(args)
     expect(JSON.parse(readFileSync(paths.manifestPath, "utf8"))).toMatchObject({
       status: "complete",
       stages: {
