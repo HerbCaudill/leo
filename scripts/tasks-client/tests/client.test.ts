@@ -148,3 +148,51 @@ test("resolves provenance to available, deleted, or unknown and rejects ambiguou
   expect(await client.resolve("capture:asana:3")).toEqual({ resolution: "unknown", record: null })
   await expect(client.resolve("capture:asana:4")).rejects.toThrow("ambiguous")
 })
+
+test("follows every page of a view and restarts when the result set changes", async () => {
+  const run = vi
+    .fn()
+    .mockResolvedValueOnce(response({ items: [{ kind: "task", id: "one" }], continuation: "a" }))
+    .mockResolvedValueOnce({ status: "conflict", metadata })
+    .mockResolvedValueOnce(response({ items: [{ kind: "task", id: "one" }], continuation: "b" }))
+    .mockResolvedValueOnce(response({ items: [{ kind: "task", id: "two" }], continuation: null }))
+  const client = createTasksClient({ spaceId: "space", run })
+  expect((await client.view("inbox")).map(record => record.id)).toEqual(["one", "two"])
+  expect(run.mock.calls.map(call => [call[0], call[1]])).toEqual([
+    ["inbox", { limit: 200 }],
+    ["inbox", { limit: 200, continuation: "a" }],
+    ["inbox", { limit: 200 }],
+    ["inbox", { limit: 200, continuation: "b" }],
+  ])
+})
+
+test("reports conflicting, invalid and uncertain writes as outcomes instead of throwing", async () => {
+  const ready = { status: "ok", metadata }
+  const run = vi
+    .fn()
+    .mockResolvedValueOnce(ready)
+    .mockResolvedValueOnce({
+      status: "conflict",
+      metadata,
+      result: { status: "conflict", message: "Reviewed values changed" },
+    })
+    .mockResolvedValueOnce(ready)
+    .mockResolvedValueOnce({ status: "invalid", message: "Bad shape" })
+    .mockResolvedValueOnce(ready)
+    .mockResolvedValueOnce({ status: "unconfirmed", metadata })
+    .mockResolvedValueOnce({ status: "ok", metadata, receipt: { phase: "dispatched" } })
+  const client = createTasksClient({ spaceId: "space", run })
+  expect(await client.attempt("complete", { taskId: "t" }, "r1")).toMatchObject({
+    outcome: "conflict",
+    message: "Reviewed values changed",
+  })
+  expect(await client.attempt("complete", { taskId: "t" }, "r2")).toMatchObject({
+    outcome: "invalid",
+    message: "Bad shape",
+  })
+  expect(await client.attempt("complete", { taskId: "t" }, "r3")).toMatchObject({
+    outcome: "unconfirmed",
+    inspection: { receipt: { phase: "dispatched" } },
+  })
+  expect(run.mock.calls.at(-1)).toEqual(["inspect", {}, "r3"])
+})

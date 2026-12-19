@@ -4,6 +4,6 @@
 
 Capture journals are version 2 with typed task/project targets and space bindings. Unversioned records from the Google Tasks era remain as receipts; intake and research never process them again.
 
-Windows Task Scheduler runs inbox intake hourly and the morning briefing daily at 06:00 (Europe/Madrid). The morning review invokes `task-review` once for the inbox, next steps, other tasks and active projects. Research findings stay in Obsidian, with the note link and ordered next steps in the task or project description.
+Windows Task Scheduler runs inbox intake hourly and the morning briefing daily at 06:00 (Europe/Madrid). The morning review invokes `task-review` once for the inbox, next steps, other tasks and active projects, reading and changing tasks through the [task review commands](task-review.md). Research findings stay in Obsidian, with the note link and ordered next steps in the task or project description.
 
 On the mini, [X bookmark intake](x-bookmarks.md) uses the same capture records, duplicate detection, verified task destinations, and durable description writes as other capture records. X task event keys use the `x:` prefix, while older records keep `siri:`. Bookmark source links are retained on both newly created and matched tasks. The original 145 bookmarks are excluded by the source baseline journal; archive-only posts never reach Tasks.

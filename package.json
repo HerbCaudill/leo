@@ -18,6 +18,8 @@
     "test:watch": "vitest",
     "inbox:process": "tsx scripts/inbox/run.ts",
     "bookmarks:queue": "tsx scripts/bookmark-queue/run.ts",
+    "review:load": "tsx scripts/task-review/load.ts",
+    "review:apply": "tsx scripts/task-review/apply.ts",
     "bluesky:bookmarks": "node --experimental-strip-types scripts/inbox/blueskyBookmarks.ts",
     "typecheck": "tsc"
   },

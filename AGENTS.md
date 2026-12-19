@@ -35,6 +35,8 @@ pnpm format           # oxfmt
 pnpm briefing:news    # Fetch today, then synthesize any missing final briefings
 pnpm briefing:morning # Run and present local news and personal morning briefings
 pnpm inbox:process    # Process reminders and bookmarks; start research
+pnpm review:load      # Load the task review scope as JSON (read-only)
+pnpm review:apply     # Apply one task review decision and verify it
 pnpm bookmarks:queue  # Print undecided X and Bluesky bookmarks and outstanding review actions
 ```
 
@@ -50,6 +52,7 @@ The repo holds the headless jobs behind Leo. There is no web app.
 - [Agent mailbox](docs/agent-mailbox.md): `scripts/agent-mailbox/`, shared with Lynne's agent through Google Drive.
 - [CI watcher](docs/ci-watch.md): `scripts/ci-watch/`, on the Mac.
 - [Tasks integration](docs/tasks-integration.md): `scripts/tasks-client/`.
+- [Task review commands](docs/task-review.md): `scripts/task-review/`, used by the morning task review.
 - [Asana mirror](docs/asana-mirror.md): `scripts/asana-mirror/`.
 - [Windows setup](docs/windows-briefing.md): the mini owns the scheduled jobs.
 

@@ -393,6 +393,10 @@ function makeFakeTasks() {
 
   const client: TasksClient = {
     spaceId: "space-test",
+    view: async () => [],
+    attempt: async () => {
+      throw new Error("Not used by the mirror")
+    },
     async list(kind) {
       return [...records.values()].filter(record => record.kind === kind).map(r => ({ ...r }))
     },
