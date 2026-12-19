@@ -35,6 +35,7 @@ pnpm format           # oxfmt
 pnpm briefing:news    # Fetch today, then synthesize any missing final briefings
 pnpm briefing:morning # Run and present local news and personal morning briefings
 pnpm inbox:process    # Process reminders and bookmarks; start research
+pnpm bookmarks:queue  # Print undecided X and Bluesky bookmarks and outstanding review actions
 ```
 
 ## Repo map
