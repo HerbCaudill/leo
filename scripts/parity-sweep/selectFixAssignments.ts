@@ -44,6 +44,8 @@ export function selectFixAssignments(input: {
   }
   /** Whether the sweep is between passes for maintenance. */
   paused?: boolean
+  /** Most agents to start at once. Defaults to one per free lane. */
+  maxStarts?: number
   /** Dispatch time. */
   now?: Date
 }): (FixLane & RouteFailures)[] {
@@ -57,13 +59,15 @@ export function selectFixAssignments(input: {
   const lanes = input.freeLanes.toSorted(
     (a, b) => Number(b.target === "legacy") - Number(a.target === "legacy"),
   )
-  return lanes.flatMap(lane => {
-    const candidate = candidates.find(
-      ({ target, route }) =>
-        target === lane.target && !taken.has(route) && !input.assignedRoutes[target].has(route),
-    )
-    if (!candidate) return []
-    taken.add(candidate.route)
-    return [{ ...lane, ...candidate }]
-  })
+  return lanes
+    .flatMap(lane => {
+      const candidate = candidates.find(
+        ({ target, route }) =>
+          target === lane.target && !taken.has(route) && !input.assignedRoutes[target].has(route),
+      )
+      if (!candidate) return []
+      taken.add(candidate.route)
+      return [{ ...lane, ...candidate }]
+    })
+    .slice(0, input.maxStarts)
 }

@@ -87,6 +87,16 @@ test("reserves the biggest legacy failure for its lane without sending two agent
   ])
 })
 
+test("starts no more than the allowed number of agents, legacy first", () => {
+  const assignments = selectFixAssignments({
+    freeLanes: [...lanes, { lane: "mini", port: 9447, target: "legacy" }],
+    routes: [...routes, { ...routes[1]!, target: "legacy" as const }],
+    assignedRoutes: { legacy: new Set(), "new-app": new Set() },
+    maxStarts: 1,
+  })
+  expect(assignments.map(({ lane, route }) => [lane, route])).toEqual([["mini", "/contacts"]])
+})
+
 test("keeps both targets off stale fixtures until the handoff expires and holds new starts during seeding", () => {
   const input = {
     freeLanes: [...lanes, { lane: "mini", port: 9447, target: "legacy" as const }],

@@ -7,7 +7,7 @@ import {
   statfsSync,
   writeFileSync,
 } from "node:fs"
-import { homedir } from "node:os"
+import { freemem, homedir } from "node:os"
 import { join, relative } from "node:path"
 
 import { runT3 } from "../heartbeat/runT3.ts"
@@ -47,6 +47,13 @@ const FIX_AGENT_ROLE = "author"
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
 const UNKNOWN_AGENT_HOLD_MS = 4 * 60 * 60 * 1000
 const MIN_FREE_DISK_BYTES = 5 * 1024 * 1024 * 1024
+/**
+ * Each agent brings up its own worktree, lane and browsers. Below this much available memory the mini
+ * pages heavily, the T3 server stalls, and its database writes fail with SQLITE_BUSY.
+ */
+const MIN_AVAILABLE_MEMORY_BYTES = 6 * 1024 * 1024 * 1024
+/** Worktree setups started together saturate the disk, so a run starts one agent at most. */
+const MAX_STARTS_PER_RUN = 1
 
 const readAssignments = (): FixAssignment[] =>
   existsSync(STATE_PATH) ? JSON.parse(readFileSync(STATE_PATH, "utf8")).assignments : []
@@ -177,6 +184,13 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
     )
     return []
   }
+  const availableMemory = freemem()
+  if (availableMemory < MIN_AVAILABLE_MEMORY_BYTES) {
+    console.error(
+      `Skipping parity fix dispatch: only ${(availableMemory / 1024 ** 3).toFixed(2)} GiB of memory available.`,
+    )
+    return []
+  }
 
   const active = new Set(
     threads.filter(thread => ACTIVE_STATUSES.has(thread.status)).map(thread => thread.threadId),
@@ -195,6 +209,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
     now,
     seed: existsSync(SEED_HANDOFF) ? JSON.parse(readFileSync(SEED_HANDOFF, "utf8")) : undefined,
     paused: existsSync(join(STATE_DIRECTORY, "paused")),
+    maxStarts: MAX_STARTS_PER_RUN,
     freeLanes: FIX_LANES.filter(lane => !busyLanes.has(lane.lane)),
     routes: readRouteFailures(),
     assignedRoutes: {
