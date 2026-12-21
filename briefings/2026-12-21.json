@@ -1,0 +1,190 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Ukraine said its second attack on the Kerch Bridge in three days halted rail traffic between Russia and occupied Crimea on Sunday. The Moscow-installed regional authorities suspended crossings while officials inspected the damage. The bridge is a major Russian military supply route, and the attack came ahead of US-brokered holiday ceasefires.",
+          "headline": "Ukraine says new strikes halted rail traffic on the bridge to Crimea",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cxnvvyqjeldzo"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/20/ukraine-fresh-attack-kerch-bridge-russia-europe-tensions"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261220-ukraine-stages-new-attack-on-crimea-bridge"
+            }
+          ]
+        },
+        {
+          "body": "One person was killed and several were wounded when gunfire broke out as people left Hezbollah’s rally in central Beirut on Sunday. The Lebanese army said it arrested the shooter, and the motive remained unclear. The rally was the largest in nearly three weeks of protests against the government’s moves to disarm Hezbollah and prosecute suspected weapons smuggling. Hezbollah leader Naim Qassem vowed to keep up the protests.",
+          "headline": "One killed after Hezbollah’s largest rally against Lebanon’s disarmament push",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-beirut-2026-12-20/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/21/beirut-anti-government-protest-hezbollah-lebanon"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed"
+            }
+          ]
+        },
+        {
+          "body": "The United Nations said Sunday that drone strikes on a displacement camp near Nyala reportedly killed dozens of people, including several children. Nyala, the capital of South Darfur, is controlled by the paramilitary Rapid Support Forces and has faced repeated drone attacks blamed on Sudan’s army.",
+          "headline": "UN says drone strikes reportedly killed dozens at a camp in Sudan’s South Darfur",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/africa/20261220-drone-strikes-kill-dozens-in-sudan-displacement-camp-un-says"
+            }
+          ]
+        },
+        {
+          "body": "Malaysia’s Barisan Nasional coalition said Monday it was withdrawing support for Prime Minister Anwar Ibrahim and that all its ministers and deputy ministers would resign. Coalition chair Ahmad Zahid Hamidi said he had learned that Anwar planned to replace him as deputy prime minister. Anwar would retain a narrow parliamentary majority but lose the two-thirds majority needed for constitutional reforms such as a proposed two-term limit for prime ministers. The split raises the possibility of an early election.",
+          "headline": "Key coalition pulls out of Malaysia’s unity government",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/21/key-political-coalition-pulls-support-for-malaysia-pm-anwar-ibrahim"
+            }
+          ]
+        },
+        {
+          "body": "Thai police found 240 people from Bangladesh and Myanmar, including Rohingya, across three islands in Krabi province after two men escaped from a suspected detention camp. Police said the migrants had paid smugglers to take them to Malaysia and were taken to a Thai island and held for ransom. A court approved arrest warrants for three suspects, and authorities are assessing who was trafficked.",
+          "headline": "Thai police investigate possible trafficking after finding 240 people on islands",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/ck9qqgn3gy10o"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/asia-pacific/20261220-more-than-120-migrants-from-myanmar-bangladesh-found-on-uninhabited-thai-island"
+            }
+          ]
+        },
+        {
+          "body": "Chile’s mining minister said contaminated water from Anglo American’s Los Bronces copper mine was still entering a tributary of the Mapocho River on Sunday, a day after authorities ordered a 10-day halt to operations. Officials declared a health alert for the Santiago metropolitan region, and the local water utility shut six treatment plants. Chile’s deputy health minister said the water reaching households was safe. Anglo American blamed snowmelt that overwhelmed its water systems.",
+          "headline": "Chilean copper mine spill prompts health alert across Santiago region",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/21/copper-mine-in-chile-still-spilling-contaminated-water-into-river"
+            }
+          ]
+        },
+        {
+          "body": "Thousands of people gathered outside Victoria’s parliament in Melbourne on Monday to protest Premier Jess Wilson’s pledge to introduce legislation repealing Australia’s only treaty with Indigenous people within her first 100 days in office. The treaty, signed last year, established a body of elected First Nations representatives to advise the state. Wilson has proposed a new government department and advisory panel in its place.",
+          "headline": "Thousands rally against Victoria’s plan to scrap Australia’s only Indigenous treaty",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c3ewwln090q5o"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/australia-news/2026/dec/21/treaty-rally-protest-melbourne-victoria-ntwnfb"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "The Senate voted 56–42 on Sunday to advance the $1.15 trillion defense authorization bill, four votes short of the 60 needed. Democrats have sought binding limits on funding for President Donald Trump’s war in Iran. The House has already rejected the bill three times, and with no more session days scheduled, Congress could break a 65-year streak of passing the bill annually.",
+          "headline": "Senate stalls annual defense bill over the Iran war",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/20/us-senate-fails-to-pass-defence-policy-budget-maybe-breaking-65-year-streak"
+            }
+          ]
+        },
+        {
+          "body": "The Senate confirmed 103 executive branch nominees in a single 50–47 vote on Sunday, filling posts before Democrats take control of the chamber on January 3. The group includes a new head of the Consumer Financial Protection Bureau, two Securities and Exchange Commission members, five US attorneys, and about two dozen ambassadors.",
+          "headline": "Senate confirms 103 Trump nominees before Republicans lose control",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-confirms-more-than-100-trump-nominees-before-gop-loses-majority"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261220-us-senate-confirms-more-than-100-trump-nominees-before-gop-loses-majority-to-democrats"
+            }
+          ]
+        },
+        {
+          "body": "Forecasters expect a storm to disrupt holiday travel from the Gulf Coast up the East Coast through Christmas Day. The National Weather Service warned of possible flooding in parts of Georgia and South Carolina and damaging winds and possible tornadoes in Alabama. Snow is forecast in parts of the Midwest, and strong winds could reach Washington and New York. Federal transportation officials expect December 23 to be the busiest day for air travel.",
+          "headline": "Major storm threatens Christmas travel across the eastern US",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cq6228l377mdo"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "Pedro Sánchez’s caretaker cabinet is expected to grant Álvaro García Ortiz a partial pardon Monday, cutting the remainder of his ban from public office to one month from the date the pardon is published. Spain’s Supreme Court sentenced the former attorney general to a two-year ban in November 2025 for disclosing confidential information tied to the tax fraud case against Alberto González Amador, then the partner of Madrid regional president Isabel Díaz Ayuso.",
+          "headline": "Spain’s caretaker cabinet is set to grant former attorney general a partial pardon",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-20/el-gobierno-indulta-este-lunes-al-ex-fiscal-general-del-estado.html"
+            },
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261220/consejo-ministros-lunes-indulto-ex-fiscal-general-pena-inhabilitacion/17368322.shtml"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Security screening staff at Barcelona–El Prat Airport resumed strikes Monday over staffing, overtime, and scheduling. The action is set to run through January 7. Earlier strikes caused long queues at security, and airlines are advising passengers to arrive earlier than usual. The Spanish government has ordered a 90% minimum service level.",
+          "headline": "Barcelona airport security staff resume strikes through January 7",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/treballadors-dels-controls-de-seguretat-de-laeroport-del-prat-tornen-a-la-vaga-durant-les-festes-de-nadal/noticia/3446293/"
+            }
+          ]
+        },
+        {
+          "body": "Catalunya’s social services recorded 52,966 people experiencing homelessness or housing insecurity in 2025, up 35.7% from 2022. The survey drew responses from 88 of the region’s 110 social services areas and counted 5,475 people sleeping rough, up 16.7%. The broader total includes people in shelters, informal settlements, unsuitable housing, or facing eviction.",
+          "headline": "Catalunya’s social services count nearly 53,000 people facing homelessness",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/sociedad/20261221/catalunya-detecta-50-000-personas-sin-hogar-tres-anos-137648496"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
