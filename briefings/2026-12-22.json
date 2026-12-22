@@ -1,0 +1,218 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Iran’s Revolutionary Guard said it targeted Patriot missile systems at a Kuwaiti air base. In Iraq, Prime Minister Ali al-Zaidi ordered an investigation after a drone struck a vehicle on a highway southwest of Baghdad, killing four people. The Iraqi armed group Kataib Hezbollah said the four were its fighters, and Iran’s consul general in Basra said three of those killed were Iranian nationals. No party had publicly claimed responsibility for the strike in Iraq.",
+          "headline": "Iran claims strike on Kuwaiti air base as Iraq investigates deadly drone attack",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/iran-war-live-irgc-claims-kuwait-attack-3-iranians-killed-in-iraq-strike"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/21/iraq-orders-probe-after-flagrant-violation-drone-strike-kills-four"
+            }
+          ]
+        },
+        {
+          "body": "After 11 rounds failed to produce a permanent successor to António Guterres, the Security Council unanimously recommended Catherine Pollard, a senior UN official from Guyana, to serve from January 1 through February 28. She would become the first woman to lead the UN if the General Assembly approves her appointment. Britain has blocked Emirati candidate Lana Nusseibeh amid a dispute over the UAE’s alleged support for Sudan’s Rapid Support Forces, while the US and Russia oppose Costa Rica’s Rebeca Grynspan.",
+          "headline": "UN Security Council recommends Catherine Pollard as interim secretary-general",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/22/un-security-council-recommends-catherine-pollard-as-interim-chief"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh"
+            }
+          ]
+        },
+        {
+          "body": "Jean-Noël Barrot briefly crossed into Gaza in the first visit by a foreign minister since the war began. He called for sustained access for aid deliveries, journalists and diplomats and secured entry for seven trucks carrying tents. Another 90 metric tons of French aid are expected to follow within days. The visit came after a 38-day-old girl died of hypothermia, the fourth infant reported to have died from the cold in Gaza since mid-November.",
+          "headline": "French foreign minister enters Gaza and secures passage for aid",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/21/gaza-french-foreign-minister-baby-girl-hypothermia"
+            }
+          ]
+        },
+        {
+          "body": "UN peacekeeping chief Jean-Pierre Lacroix warned that southern Lebanon could face a security vacuum when the UNIFIL mission leaves after nearly five decades. Its mandate expires December 31, with a phased withdrawal planned through 2027. French President Emmanuel Macron proposed a new multinational mission and called for Israeli forces to withdraw from southern Lebanon. The Security Council aims to decide by the end of March what international support should follow.",
+          "headline": "UN warns of security gap as peacekeepers prepare to leave Lebanon",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/un-official-says-lebanon-needs-international-support-unifil-mandate-set-end-2026-12-21/"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261221-macron-in-lebanon-calls-for-new-international-force-for-southern-lebanon"
+            }
+          ]
+        },
+        {
+          "body": "Saddam Haftar has succeeded his father, Khalifa Haftar, as head of the eastern Libyan National Army, according to eastern lawmakers and local media. The handover keeps military power in the family in a region that controls most of Libya’s oil fields. The country remains divided between rival administrations in the east and in Tripoli, where Khalifa Haftar’s forces tried and failed to seize the capital in 2019 and 2020.",
+          "headline": "Saddam Haftar takes command of eastern Libya’s military",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/africa/libyas-khalifa-haftar-cements-family-rule-east-with-handover-son-2026-12-21/"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/middle-east/20261221-saddam-haftar-takes-over-from-his-father-as-head-of-eastern-libya-s-military"
+            }
+          ]
+        },
+        {
+          "body": "Both chambers of Congress unanimously passed a bill requiring companies to track advanced chips to curb diversion to China and pressing US allies to tighten restrictions on chipmaking equipment. The bill could affect sales and servicing of older machines made by Dutch supplier ASML. The EU objected to Washington extending its export controls to allies, and Beijing threatened retaliation. President Donald Trump has yet to say whether he will sign the bill.",
+          "headline": "US Congress passes tighter controls on advanced chip exports to China",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/ckq66r34m9z0o"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261222-us-lawmakers-pass-bill-tightening-ai-chip-exports-to-china"
+            }
+          ]
+        },
+        {
+          "body": "The EU and UK agreed to delay tighter post-Brexit rules on where electric vehicles and their batteries are made until the end of 2028. The rules were due to take effect on January 1 and would have triggered a 10% tariff on vehicles that failed to meet them. Carmakers pressed for the delay because European battery production still falls short of their needs and many rely on Chinese suppliers.",
+          "headline": "EU and UK delay electric vehicle tariffs through 2028",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/business/2026/dec/21/eu-uk-suspend-tariffs-ev-exports-car-industry-brexit"
+            }
+          ]
+        },
+        {
+          "body": "Eurostar said it detected unauthorized access to a supplier’s software on December 17. The rail operator said names, contact details, itineraries, booking references and seat numbers may have been exposed. It said payment details, passport information and passwords were unaffected and that it had notified affected customers. Eurostar warned passengers to watch for unexpected messages or calls about their journeys or asking for payment.",
+          "headline": "Eurostar breach may have exposed booking and travel details",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/economia/20261221/11713989/eurostar-renfe-confirma-sufrio-ciberataque-comprometio-datos-clientes.html"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "US Immigration and Customs Enforcement is spending hundreds of millions of dollars on data and surveillance tools, Reuters found in a review of contracts, court records and interviews. Agents testified that they had begun running license plates at scale to identify people for immigration arrests. A judge found one California man’s detention likely unlawful after agents traced him through a vehicle registered to someone else. In another case, a judge ruled a stop invalid after records showed that the car’s owner, whom agents had identified as being in the country illegally, was a US citizen. The Department of Homeland Security said its methods comply with the Fourth Amendment.",
+          "headline": "ICE expands surveillance and runs license plates at scale",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/legal/government/target-lists-live-targeting-ices-intelligence-expansion-reshapes-enforcement-2026-12-21/"
+            }
+          ]
+        },
+        {
+          "body": "Congress passed the Death Bets Act, which would bar federally regulated prediction markets from offering bets on war, terrorism, assassinations, US military operations and events expected to depend on someone’s death. The bill goes to President Donald Trump for his signature. It passed days after a US Army soldier was convicted of wire fraud in a case involving more than $400,000 in winnings on bets tied to the US operation that captured Venezuelan President Nicolás Maduro.",
+          "headline": "Congress votes to ban prediction-market bets on war and assassination",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/politics/2026/12/21/congress-votes-ban-prediction-market-bets-war-terrorism-assassinations/"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c6y88941pj2vo"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "Spain’s Popular Party and Vox agreed that the PP would chair both the Congress and Senate and that Vox would receive seats on both chambers’ governing boards. The parties hold 186 of the 350 seats in Congress, where Cuca Gamarra is expected to become speaker when the new parliament convenes Wednesday. A separate agreement with the Socialists gives the Catalan Republican Left its first seat on the Congress board. The PP and Vox are still negotiating a government program and the terms for making Alberto Núñez Feijóo prime minister.",
+          "headline": "Popular Party reaches deal with Vox to chair both houses of parliament",
+          "sources": [
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261221/11714031/pp-vox-alcanzan-acuerdo-mesa-congreso-senado.html"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/el-pp-presidira-el-congres-i-el-senat-despres-de-tancar-un-acord-amb-vox/noticia/3446431/"
+            }
+          ]
+        },
+        {
+          "body": "Spain’s traffic agency said access to the miDGT app and some online services may be limited for several days after a cyberattack. The agency restricted access to protect its systems and said it would restore services gradually as it completes security checks. The disruption comes as Spain begins its Christmas traffic operation and follows separate reported security incidents at Renfe, airport operator Aena and the tax agency.",
+          "headline": "Cyberattack disrupts Spain’s miDGT app and online traffic services",
+          "sources": [
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261221/ciberataque-dgt-interrumpe-varios-servicios/17369599.shtml"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/un-ciberatac-contra-la-dgt-afecta-lapp-midgt-i-la-seu-electronica/noticia/3446502/"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Catalunya’s civil protection agency issued alerts for strong winds in the Pyrenees, the foothills and Alt Empordà and for rough seas along the Empordà coast. Gusts could exceed 110 km/h at middle and high elevations from Tuesday afternoon into Wednesday morning. Waves could exceed four meters from late Tuesday through Wednesday, especially north of Cap de Creus and around Cap de Begur. The agency urged people to stay away from breakwaters and stretches of coast where waves are breaking hard.",
+          "headline": "Catalunya issues wind and wave alerts for the Pyrenees and Empordà",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/sociedad/20261221/catalunya-alerta-vientos-olas-nochebuena-137713840"
+            },
+            {
+              "name": "Diari de Girona",
+              "url": "https://www.diaridegirona.cat/comarques/2026/12/21/alerta-pel-vent-fort-onatge-emporda-137723480.html"
+            }
+          ]
+        },
+        {
+          "body": "The Catalan government, about 60 municipalities and social organizations signed a pact that aims to end homelessness by 2035. The government committed to reserving 10% of its 50,000 planned subsidized homes for people experiencing homelessness. The pact also calls for about 1,500 additional places in temporary accommodation and at least €80 million a year in regional funding. Catalunya’s ombudsman will review progress annually.",
+          "headline": "Catalunya homelessness pact sets aside about 5,000 subsidized homes",
+          "sources": [
+            {
+              "name": "betevé",
+              "url": "https://beteve.cat/societat/acord-fi-sensellarisme-2035-govern-80-milions-pressupost/"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/veu-la-llum-lacord-de-pais-per-acabar-amb-el-sensellarisme-no-mes-tard-del-2035/noticia/3446416/"
+            }
+          ]
+        },
+        {
+          "body": "Spain’s cabinet authorized the transport ministry to seek bids for a €287.2 million contract to finish the passenger building at Barcelona’s La Sagrera station. The contract covers the main concourse and entrances, which will connect high-speed trains, Rodalies lines R1, R2 and R2 Nord, and metro lines L4, L9 and L10. The approval follows a city planning vote to shift land around the station from offices and hotels to housing, with room for about 500 more subsidized homes.",
+          "headline": "Spain clears €287 million tender for Barcelona’s La Sagrera station",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/sociedad/20261221/gobierno-inversion-287-millones-edificio-estacion-sagrera-barcelona-rodalies-renfe-alta-velocidad-137718726"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
