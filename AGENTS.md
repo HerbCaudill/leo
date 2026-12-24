@@ -51,6 +51,7 @@ The repo holds the headless jobs behind Leo. There is no web app.
 - [Parity sweep](docs/parity-sweep.md): `scripts/parity-sweep/`, continuous e2e parity recording on the mini.
 - [Agent mailbox](docs/agent-mailbox.md): `scripts/agent-mailbox/`, shared with Lynne's agent through Google Drive.
 - [CI watcher](docs/ci-watch.md): `scripts/ci-watch/`, on the Mac.
+- [Message watcher](docs/message-watch.md): `scripts/message-watch/`, passing new messages from chosen WhatsApp chats to a T3 thread.
 - [Tasks integration](docs/tasks-integration.md): `scripts/tasks-client/`.
 - [Task review commands](docs/task-review.md): `scripts/task-review/`, used by the morning task review.
 - [Asana mirror](docs/asana-mirror.md): `scripts/asana-mirror/`.
