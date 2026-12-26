@@ -6,7 +6,7 @@ import { join } from "node:path"
 import { listMailbox, readMessage } from "../agent-mailbox/drive.ts"
 import { findMessagesForLeo, type MailboxFile } from "../agent-mailbox/mailbox.ts"
 import { runCodexAgent } from "../morning-briefing/codexAgent.ts"
-import { CODEX_COMMAND_PATH } from "../morning-briefing/constants.ts"
+import { CODEX_AGENT_ROLE, CODEX_COMMAND_PATH } from "../morning-briefing/constants.ts"
 import { acquireMorningBriefingRunLock } from "../morning-briefing/runLock.ts"
 import {
   findE2eSignals,
@@ -29,7 +29,7 @@ import { runT3 } from "./runT3.ts"
 
 const LEO_PROJECT_ID = "mcp:4efda691-8e1e-47a1-80e5-dea589320403"
 const TRIAGE_ROLE = "bulk"
-const INVESTIGATION_ROLE = "author"
+const INVESTIGATION_ROLE = CODEX_AGENT_ROLE
 const MEMORY_DIRECTORY_PATH = join(homedir(), "Code/herbcaudill/notes/leo")
 const WATCHING_PATH = join(MEMORY_DIRECTORY_PATH, "Watching.md")
 const LOG_DIRECTORY_PATH = join(MEMORY_DIRECTORY_PATH, "log")

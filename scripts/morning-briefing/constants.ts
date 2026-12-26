@@ -71,8 +71,11 @@ export const NEWS_T3_WEBHOOK_URL_PATH = join(
   ".config/morning-briefing/news-t3-webhook-url",
 )
 
-/** Model role for source gathering. These agents rely on Codex features, so the role must use Codex. */
-export const MORNING_BRIEFING_ROLE = "author"
+/** Model role for all of Leo's headless agents. They rely on Codex features, so the role must use Codex. */
+export const CODEX_AGENT_ROLE = "agent"
+
+/** Model role for source gathering. */
+export const MORNING_BRIEFING_ROLE = CODEX_AGENT_ROLE
 
 /** Model role that writes the final briefing. It gets every input in its prompt, so any harness works. */
 export const MORNING_BRIEFING_SYNTHESIS_ROLE = "writer"

@@ -2,10 +2,14 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { runCodexAgent } from "../morning-briefing/codexAgent.ts"
-import { BRIEFINGS_REPOSITORY_PATH, CODEX_COMMAND_PATH } from "../morning-briefing/constants.ts"
+import {
+  BRIEFINGS_REPOSITORY_PATH,
+  CODEX_AGENT_ROLE,
+  CODEX_COMMAND_PATH,
+} from "../morning-briefing/constants.ts"
 import type { RunCodexArgs } from "./types.ts"
 
-const NEWS_BRIEFING_ROLE = "author"
+const NEWS_BRIEFING_ROLE = CODEX_AGENT_ROLE
 
 /** Run a read-only Codex agent on a raw briefing file and return its final message. */
 export async function runCodexWithRawBriefing(
