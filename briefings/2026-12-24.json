@@ -1,0 +1,178 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "A 48-hour ceasefire began late Wednesday and appeared to be holding in its first hours. It followed Russian missile and drone attacks that killed at least 16 people, according to authorities cited by the BBC. Much of the bombardment hit Kyiv, Zaporizhzhia, and Dnipro. Both sides have agreed to two more 48-hour pauses over New Year and Orthodox Christmas. Ukrainian President Volodymyr Zelensky had sought a continuous two-week truce.",
+          "headline": "Russia and Ukraine begin a 48-hour Christmas ceasefire",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c9m228j70d4go"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261223-fragile-christmas-truce-begins-in-ukraine-after-deadly-russian-strikes"
+            }
+          ]
+        },
+        {
+          "body": "The US and China agreed to extend their trade truce by six months, keeping tariffs at current levels through July 10, 2027. The agreement, which had been due to expire January 10, preserves China's commitments to buy more US agricultural goods and suspend restrictions on rare-earth exports. President Donald Trump is still weighing whether to sign a separate bill tightening US export restrictions on advanced semiconductors, which Beijing opposes.",
+          "headline": "US and China extend trade truce through July 10",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261224-us-and-china-extend-trade-truce-by-six-months-freezing-tariffs-until-july"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cwr55m6j35r9o"
+            }
+          ]
+        },
+        {
+          "body": "The UN General Assembly unanimously approved Guyanese diplomat Catherine Pollard to serve as acting secretary-general from January 1 through February 28, after António Guterres completes his 10-year tenure. Pollard, who oversees UN finances and personnel, will be the first woman to lead the organization and will have the full authority of the office during her term. The Security Council backed her temporary appointment after 11 rounds of voting failed to produce a permanent successor acceptable to all five veto-wielding members.",
+          "headline": "Catherine Pollard sworn in as interim UN chief amid Security Council deadlock",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock"
+            }
+          ]
+        },
+        {
+          "body": "Rescue crews and relatives are searching for 60 people still missing after a landslide killed at least 54 in Peru's southern Puno region. Heavy rain linked to El Niño triggered the slide on Monday. It destroyed 19 homes and a two-kilometer stretch of highway and buried vehicles, including two buses carrying dozens of passengers.",
+          "headline": "Peru landslide kills at least 54, with 60 people still missing",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261224-dozens-killed-by-el-ni%C3%B1o-fueled-heavy-rain-in-peru"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c84gg2pgvzgzo"
+            }
+          ]
+        },
+        {
+          "body": "The UN mission in Afghanistan said Pakistani airstrikes killed at least eight civilians and wounded 19 in eastern Paktika province. Afghan authorities reported at least 12 deaths and said most of those killed or injured were women and children. Pakistan said it targeted militant hideouts and killed 19 fighters. Afghanistan said it retaliated by striking a Pakistani intelligence facility, a claim that has yet to be independently confirmed. The exchange followed Pakistan's accusation that Afghanistan was involved in a December 4 attack on the Reko Diq mine, which Kabul denies.",
+          "headline": "UN says Pakistani airstrikes killed at least eight civilians in Afghanistan",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/asia-pacific/20261224-pakistani-airstrikes-kill-several-in-afghanistan-as-cross-border-fighting-escalates"
+            },
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/23/afghan-taliban-says-12-killed-in-pakistani-air-strike"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "A federal judge in Boston blocked a Trump administration directive affecting more than 4,400 Somali nationals admitted as refugees who do not have green cards. The administration had told them to leave by February 15 or face deportation. Judge Myong Joun paused the directive through at least January 8 while the court considers a lawsuit by three advocacy groups that argue the policy violates refugees' rights to due process and equal protection.",
+          "headline": "US judge temporarily blocks Trump administration's move to deport Somali refugees",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/us-news/2026/dec/23/judge-blocks-somali-refugee-deportations-trump"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "Spain's conservative Popular Party took control of both houses of the newly elected parliament with support from far-right Vox lawmakers. Cayetana Álvarez de Toledo won the speakership of the Congress of Deputies with 186 votes and announced plans to rewrite its rules, including requiring the government to submit a budget every year. She defended Spanish as the chamber's common language and left open whether the reform would restrict debate in Catalan, Basque, or Galician.",
+          "headline": "PP takes control of Spain's parliament with Vox backing as new speaker questions language rules",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261223-spain-conservatives-take-control-of-new-parliament-with-support-from-far-right"
+            },
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-24/pp-y-vox-abren-su-primer-frente-en-el-congreso-el-uso-de-las-lenguas-cooficiales.html"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/alvarez-de-toledo-en-el-primer-discurs-com-a-presidenta-del-congres-lespanyol-no-es-una-imposicio/noticia/3446873/"
+            }
+          ]
+        },
+        {
+          "body": "A cyberattack on Spain's traffic agency has prevented dealers from registering or handing over new vehicles since Monday. A Catalan dealers' association said the agency warned that service might remain down until January 4 and estimated that 5,000 to 8,000 vehicles in Catalunya could be affected. The outage is also delaying paperwork for used-car sales and preventing drivers from checking or appealing traffic fines online. A transport association has asked the Interior Ministry to extend appeal deadlines.",
+          "headline": "Cyberattack halts new vehicle registrations across Spain",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/aturades-les-matriculacions-de-vehicles-fins-a-lany-que-ve-pel-ciberatac-contra-la-dgt/noticia/3446936/"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Updated maps from the Catalan Water Agency estimate that about one million people live in flood-prone areas, up from roughly 705,000 under the previous maps. About 150,000 of the newly mapped residents are in Barcelona, with another 40,000 in Badalona and 30,000 in Sant Adrià del Besòs. The revision takes recent floods and climate change into account and expands the total area classified as flood-prone by 6%.",
+          "headline": "New flood maps put about one million Catalunya residents in flood-prone areas",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/sociedad/20261224/millon-catalanes-viven-zonas-inundables-cataluna-mapas-actualizados-aca-137763820"
+            }
+          ]
+        },
+        {
+          "body": "Preliminary figures from Meteocat put Catalunya's average temperature in 2026 at 2.1°C above the 1991–2020 average, surpassing the previous record set in 2022. The five warmest years in records dating back to 1950 all fall between 2022 and 2026. This year's spring and summer were both the hottest on record, and Barcelona's Can Bruixa weather station logged 65 nights when the temperature stayed at or above 25°C.",
+          "headline": "Catalunya is on track for its hottest year on record",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/el-2026-ha-estat-lany-mes-calid-registrat-a-catalunya/noticia/3446541/"
+            },
+            {
+              "name": "betevé",
+              "url": "https://beteve.cat/medi-ambient/record-calor-temperatura-any-2026-catalunya-calid/"
+            }
+          ]
+        },
+        {
+          "body": "Barcelona, the Generalitat, and representatives of the Sagrada Família agreed on a process for planning the basilica's main stairway from the Glory façade over Carrer de Mallorca. The project would require demolishing residential buildings and relocating residents. A city-led consortium will propose changes to the metropolitan zoning plan, identify which buildings would be affected, and work out rehousing and compensation. Barcelona City Council has the final say, and officials gave no demolition count, budget, or timetable.",
+          "headline": "Barcelona and the Generalitat advance plans for Sagrada Família stairway",
+          "sources": [
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/local/barcelona/20261223/11715424/generalitat-ayuntamiento-blindan-sagrada-familia-escalinata-finalizacion-obras.html"
+            },
+            {
+              "name": "Tot Barcelona",
+              "url": "https://www.totbarcelona.cat/societat/pas-endavant-construccio-escalinata-de-la-sagrada-familia-enderrocara-edificis-dhabitatges-762951/"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
