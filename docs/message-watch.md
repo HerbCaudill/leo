@@ -1,6 +1,6 @@
 # Message watcher
 
-The watcher passes new WhatsApp messages from chosen chats to a T3 thread, so an agent can act on what they say. Herb asked for it on December 24, 2026, to follow his mother's family history messages. It uses no model: it wakes a thread only when there's something new.
+The watcher passes new WhatsApp messages from chosen chats to a T3 thread, so an agent can act on what they say. Herb asked for it on December 24, 2026, to follow his mother's family history messages, and stopped that watch on December 27, 2026. No chat is watched now. It uses no model: it wakes a thread only when there's something new.
 
 The `Leo message watch` task in Windows Task Scheduler runs `scripts/message-watch/run.ts` on the mini every 10 minutes, through `scripts/windows/runBriefingJob.ps1 -Job message-watch`. It runs only while Herb's account is signed in to the mini.
 
