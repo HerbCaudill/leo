@@ -1,0 +1,210 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "Israel struck Lebanon’s eastern Bekaa Valley on Sunday, a day after killing Hezbollah military commander Mohammed Ali Sharf in a strike south of Beirut. Israel said it targeted Hezbollah weapons facilities. Lebanon’s civil defense service said two of its personnel were wounded while responding near an earlier strike in Nabi Chit. Lebanese President Joseph Aoun called the attacks a dangerous escalation and a breach of the June ceasefire.",
+          "headline": "Israel launches fresh airstrikes in eastern Lebanon",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/israeli-airstrikes-hit-lebanons-eastern-bekaa-valley-security-sources-say-2026-12-27/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah"
+            }
+          ]
+        },
+        {
+          "body": "Serbia’s election commission put chemistry professor Radomir Saičić at nearly 85% of the vote with almost all polling stations counted. Turnout was about 33% after former President Aleksandar Vučić’s party boycotted the race. The presidency is largely ceremonial, and the student-led movement that backed Saičić has yet to form a government after winning a parliamentary majority in October.",
+          "headline": "Student-backed Radomir Saičić declares victory in Serbia’s presidential election",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest"
+            },
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/serbias-saicic-set-win-presidential-vote-pollster-2026-12-27/"
+            }
+          ]
+        },
+        {
+          "body": "Bangladesh tightened security at the Benapole crossing with India as ousted Prime Minister Sheikh Hasina pressed ahead with plans to return from exile on Monday. Authorities said they would arrest her immediately if she entered the country, where she faces a death sentence. Her Awami League called on supporters to gather at the border, and Al Jazeera reported that cars had been set on fire ahead of her expected return.",
+          "headline": "Bangladesh tightens border security ahead of Sheikh Hasina’s planned return",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/asia-pacific/20261227-bangladesh-sheikh-hasina-return-exile-death-sentence"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina"
+            }
+          ]
+        },
+        {
+          "body": "Russian strikes across Ukraine killed at least 12 people, officials said Sunday, while Moldova and Poland reported drone crashes on their territory. Ukrainian President Volodymyr Zelensky said Ukraine used only domestically built missiles for the first time in a strike inside Russia, targeting a military electronics factory in Bryansk. The attacks followed the end of a Christmas truce. A second pause is scheduled to begin on New Year’s Eve.",
+          "headline": "Russia and Ukraine trade long-range strikes as drones crash in Moldova and Poland",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261227-russian-strikes-kill-at-least-12-in-ukraine-as-neighbouring-countries-report-airspace-incursions"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cx2447z85m8do"
+            }
+          ]
+        },
+        {
+          "body": "President Donald Trump said he would let the Export Controls Modernization Act become law without signing it, reversing his earlier pledge to sign. Congress passed the bill without opposition. It tightens restrictions on exports of advanced chips and chipmaking equipment, requires safeguards to track products that could be diverted, and asks allies to adopt similar controls. China threatened countermeasures, and the EU and Japan raised objections.",
+          "headline": "Trump says he will let tighter chip export controls become law without his signature",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cr4ggw79p2qvo"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china"
+            }
+          ]
+        },
+        {
+          "body": "Singapore charged data center company Megaspeed with two offenses under a law targeting criminal proceeds. Police allege the firm conspired with another company to transfer 576 servers containing Nvidia chips worth about $162 million. Singapore is the first jurisdiction to charge Megaspeed. US authorities are also investigating suspected diversion of advanced chips to China.",
+          "headline": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia chips",
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo"
+            }
+          ]
+        },
+        {
+          "body": "At least 21 people died and 31 were injured as fans tried to enter a stadium in Yaoundé for a concert by French-Congolese rapper Tiakola. Witnesses said thousands tried to get through narrow entrances. Authorities detained the organizers as part of an investigation and said crowd numbers appeared to have exceeded the stadium’s capacity. Tiakola canceled the rest of his African tour.",
+          "headline": "At least 21 killed in a crowd crush before a concert in Cameroon",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/world/africa/crush-rappers-concert-cameroon-results-some-casualties-minister-says-2026-12-27/"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c3n0019vj08do"
+            }
+          ]
+        },
+        {
+          "body": "President Donald Trump said he would issue an executive order barring remittances from the US to Somalia, citing concerns about fraud and terrorist financing. The timing and any exemptions remain unclear. Somalia’s embassy warned that a ban could disrupt families’ ability to pay for food, education and medical care. Remittances from all countries total about $2 billion a year, roughly a quarter of Somalia’s economy, according to a 2025 US State Department report.",
+          "headline": "Trump says he plans to block money transfers from the US to Somalia",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cqm223kp3py8o"
+            }
+          ]
+        },
+        {
+          "body": "South Korean President Lee Jae Myung said his government is securing funding and beginning detailed design work on a nuclear-powered submarine. Seoul and Washington agreed to resume talks on the project. Lee said a bilateral nuclear agreement requires South Korea to obtain the vessel’s fuel from the US. Seoul wants to strengthen its naval defenses as North Korea develops its own nuclear-powered submarine.",
+          "headline": "South Korea begins designing a nuclear-powered submarine and seeks US fuel",
+          "sources": [
+            {
+              "name": "Reuters",
+              "url": "https://www.reuters.com/business/aerospace-defense/south-korea-begin-work-nuclear-powered-submarine-seeks-us-fuel-2026-12-26/"
+            }
+          ]
+        },
+        {
+          "body": "Haiti’s electoral council excluded former presidents Michel Martelly and Jocelerme Privert, as well as Martine Moïse, the widow of assassinated President Jovenel Moïse, from the 2027 presidential election. The council approved 19 of 31 applicants. Those it excluded can appeal before it publishes the final candidate list on January 18.",
+          "headline": "Haiti bars two former presidents and Jovenel Moïse’s widow from the 2027 presidential race",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261228-haiti-2027-elections-former-presidents-barred"
+            }
+          ]
+        },
+        {
+          "body": "Bolivian President Rodrigo Paz said extreme heat killed 13 people in the southern region of Tarija, where temperatures reached 40°C, and linked the heat wave to El Niño. He said flooding killed another nine people in La Paz. In neighboring Paraguay, authorities announced the evacuation of a town of 7,500 people that rising river waters threatened to cut off.",
+          "headline": "Bolivia reports 13 deaths in a heat wave its president links to El Niño",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/c3y0085rxvlko"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/el-nino-to-persist-well-into-2027"
+            }
+          ]
+        },
+        {
+          "body": "The European Commission plans to propose rules in the second quarter of 2027 that would replace farrowing crates with pens. The crates restrict sows’ movement during birth and nursing and are used for about 9.6 million pigs in the EU, according to Compassion in World Farming. The commission has also proposed phasing out cages for laying hens and ending the routine killing of day-old male chicks.",
+          "headline": "EU plans to phase out crates used for pigs giving birth",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/27/pig-farrowing-crates-phased-out-eu-legislation-animals-hens-cages"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "A Washington Post investigation identified nearly two dozen newly hired US Immigration and Customs Enforcement officers linked to alleged misconduct. The cases included accusations of excessive force, lying under oath and making unlawful arrests.",
+          "headline": "Washington Post investigation links nearly two dozen new ICE officers to alleged misconduct",
+          "sources": [
+            {
+              "name": "The Washington Post",
+              "url": "https://www.washingtonpost.com/immigration/2026/12/27/rushed-into-job-some-ice-recruits-made-unlawful-arrests-used-deadly-force/"
+            }
+          ]
+        }
+      ],
+      "title": "US"
+    },
+    {
+      "stories": [
+        {
+          "body": "King Felipe VI opens two days of talks with parliamentary parties on Monday and is expected to nominate Popular Party leader Alberto Núñez Feijóo for prime minister. Vox has pledged enough votes to give Feijóo an outright majority, and the two parties are still negotiating a government program. Feijóo is aiming for a vote in the week of January 11. Five parties declined the king’s invitation, including ERC and Junts.",
+          "headline": "Spain’s king opens consultations ahead of expected Feijóo nomination",
+          "sources": [
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261227/rey-consultas-partidos-investidura-feijoo-pp-vox-negocian/17375310.shtml"
+            },
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/politica/20261227/rey-abrira-lunes-ronda-consultas-137816638"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Renfe figures show Rodalies canceled nearly 16,700 trains from January through November, about 54% more than the previous year, even though it scheduled 12% fewer services. The figures count only trains that never left their starting station. The Gelida crash disrupted services early in the year, and heavy rain and strikes drove a fresh rise in cancellations in the fall. In November, only about one in four trains that ran arrived less than five minutes late.",
+          "headline": "Rodalies cancels nearly 16,700 trains through November, up 54%",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/sociedad/20261227/rodalies-cancela-16700-trenes-50-mas-2025-137811388"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
