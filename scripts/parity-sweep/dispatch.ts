@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs"
 import { freemem, homedir } from "node:os"
-import { join, relative } from "node:path"
+import { join } from "node:path"
 
 import { runT3 } from "../heartbeat/runT3.ts"
 import { CODEX_AGENT_ROLE } from "../morning-briefing/constants.ts"
@@ -19,6 +19,9 @@ import {
   type FixThreadSummary,
 } from "./pruneFixWorktrees.ts"
 import { blockedRoutes } from "./blockedRoutes.ts"
+import { COVERAGE_REPORT_URL } from "./constants.ts"
+import { countRouteFailures } from "./countRouteFailures.ts"
+import { parseRepairableClaims, type RepairableClaims } from "./parseRepairableClaims.ts"
 import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
 import { selectFixAssignments, type FixLane, type RouteFailures } from "./selectFixAssignments.ts"
 import { emptyTrashInBackground } from "./trash.ts"
@@ -75,14 +78,6 @@ const readFreeDiskBytes = (): number => {
   return stats.bavail * stats.bsize
 }
 
-/** Flatten a run's scenarios into "scenario, claim, hash" keys, so a changed test never matches. */
-const claimHashes = (scenarios: Record<string, Record<string, string>> | undefined) =>
-  new Set(
-    Object.entries(scenarios ?? {}).flatMap(([scenario, claims]) =>
-      Object.entries(claims).map(([claim, hash]) => `${scenario}|${claim}|${hash}`),
-    ),
-  )
-
 /** Read a route's review record as it stood at the baseline, if it existed then. */
 const readBaselineRecord = (reviewFile: string) => {
   try {
@@ -102,38 +97,28 @@ const readBaselineRecord = (reviewFile: string) => {
   }
 }
 
-/** Read every route's failures on each target from the sweep checkout's review records. */
-const readRouteFailures = (): RouteFailures[] => {
-  const routes: RouteFailures[] = []
-  const visit = (directory: string) => {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      const path = join(directory, entry.name)
-      if (entry.isDirectory()) visit(path)
-      else if (entry.name.endsWith(".json")) {
-        const record = JSON.parse(readFileSync(path, "utf8"))
-        const reviewFile = relative(REVIEWS_DIRECTORY, path).replaceAll("\\", "/")
-        routes.push({
-          target: "legacy",
-          route: record.route,
-          reviewFile,
-          failing: claimHashes(record.legacy?.failing).size,
-          regressed: 0,
-        })
-        const failing = claimHashes(record.newApp?.failing)
-        const passedBefore = claimHashes(readBaselineRecord(reviewFile)?.newApp?.passing)
-        routes.push({
-          target: "new-app",
-          route: record.route,
-          reviewFile,
-          failing: failing.size,
-          regressed: [...failing].filter(claim => passedBefore.has(claim)).length,
-        })
-      }
-    }
-  }
-  visit(REVIEWS_DIRECTORY)
-  return routes
+/** Read which claims are worth repairing from the live coverage report. */
+const readRepairableClaims = async (): Promise<RepairableClaims> => {
+  const response = await fetch(COVERAGE_REPORT_URL)
+  return parseRepairableClaims(await response.text())
 }
+
+/** Read every route's repairable failures on each target from the sweep checkout's review records. */
+const readRouteFailures = (
+  /** Claims worth repairing, by route. */
+  repairable: RepairableClaims,
+): RouteFailures[] =>
+  readdirSync(REVIEWS_DIRECTORY, { recursive: true, encoding: "utf8" })
+    .filter(path => path.endsWith(".json"))
+    .flatMap(path => {
+      const reviewFile = path.replaceAll("\\", "/")
+      return countRouteFailures({
+        record: JSON.parse(readFileSync(join(REVIEWS_DIRECTORY, path), "utf8")),
+        baseline: readBaselineRecord(reviewFile),
+        reviewFile,
+        repairable,
+      })
+    })
 
 /** Fill the target-specific brief with the selected lane and route. */
 function brief(
@@ -210,7 +195,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
     paused: existsSync(join(STATE_DIRECTORY, "paused")),
     maxStarts: MAX_STARTS_PER_RUN,
     freeLanes: FIX_LANES.filter(lane => !busyLanes.has(lane.lane)),
-    routes: readRouteFailures(),
+    routes: readRouteFailures(await readRepairableClaims()),
     assignedRoutes: {
       legacy: blockedRoutes({ assignments, threads, now, target: "legacy" }),
       "new-app": blockedRoutes({ assignments, threads, now, target: "new-app" }),

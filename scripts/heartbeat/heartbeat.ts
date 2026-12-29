@@ -1,3 +1,5 @@
+import { parseReportData } from "../parity-sweep/parseReportData.ts"
+
 /** Check that the checklist has at least one entry, so an empty one costs no agent run. */
 export function hasWatchedWork(
   /** Contents of the Watching checklist. */
@@ -82,9 +84,7 @@ export function parseCoverageHistory(
   /** The coverage report page. */
   html: string,
 ): CoverageHistoryEntry[] {
-  const match = html.match(/<script id="history"[^>]*>([\s\S]*?)<\/script>/)
-  if (!match) throw new Error("The coverage report has no history")
-  return JSON.parse(match[1])
+  return parseReportData(html, "history") as CoverageHistoryEntry[]
 }
 
 /** Find what a script can see is wrong with e2e's results, so that no explanation can talk a check out of it. */

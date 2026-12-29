@@ -24,6 +24,7 @@ import {
   type HeartbeatResult,
   type SessionThread,
 } from "./heartbeat.ts"
+import { COVERAGE_REPORT_URL } from "../parity-sweep/constants.ts"
 import { dispatchFixAgents } from "../parity-sweep/dispatch.ts"
 import { runT3 } from "./runT3.ts"
 
@@ -37,7 +38,6 @@ const STATE_DIRECTORY_PATH = join(homedir(), ".local/state/leo")
 const STATE_PATH = join(STATE_DIRECTORY_PATH, "heartbeat.json")
 const MAC_LIST_SESSIONS_COMMAND =
   "/etc/profiles/per-user/herbcaudill/bin/node --no-warnings ~/Code/HerbCaudill/leo/scripts/heartbeat/listSessions.ts"
-const COVERAGE_REPORT_URL = "http://127.0.0.1:8123/"
 const MAX_REVIEWED_SESSION_KEYS = 500
 const AGENT_TIMEOUT_MS = 20 * 60 * 1_000
 
