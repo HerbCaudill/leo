@@ -1,0 +1,155 @@
+{
+  "sections": [
+    {
+      "stories": [
+        {
+          "body": "The United States told the UN Security Council that Monday’s strike on a Havana shipyard was intended to protect US territory and commercial shipping from what it described as a Cuban attack-drone program. US Ambassador Mike Waltz showed images he said depicted Cuban drones but offered no new evidence that they threatened the United States. Cuba denied developing offensive weapons to attack the US and condemned the strike. Russia and China denounced the operation, France and the UK expressed reservations, and UN Secretary-General António Guterres said the strike violated the UN Charter. The meeting ended without a resolution.",
+          "headline": "US defends Havana strike at emergency UN Security Council meeting",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cm4gg0p7ljnyo"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/americas/20261229-cuba-warns-un-security-council-that-us-strikes-threaten-regional-security"
+            }
+          ]
+        },
+        {
+          "body": "Russian missiles struck Kyiv early Wednesday, hours before a US-brokered 48-hour New Year ceasefire was due to begin. Ukrainian President Volodymyr Zelensky had warned that Moscow was preparing a major assault. The attack came as repeated Russian strikes continued to damage Ukraine’s power and heating infrastructure.",
+          "headline": "Russian missiles strike Kyiv hours before planned New Year ceasefire",
+          "sources": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire"
+            }
+          ]
+        },
+        {
+          "body": "Google said an intruder accessed a cloud testing environment on December 24 and 25 and copied code for Gemini 4 Hydrogen and Gemini 4 Carbon. Alphabet disclosed the breach in a US securities filing. Google said it had cut off the intruder’s access and found no evidence of model tampering or unauthorized access to customer data or training material. The company is working with law enforcement to identify the intruder.",
+          "headline": "Google says an intruder stole code for two Gemini models over Christmas",
+          "sources": [
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.com/news/articles/cw3dd82971jgo"
+            },
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/economia/20261229/google-revela-sufrio-ciberataque-navidad-137916727"
+            }
+          ]
+        },
+        {
+          "body": "NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk finished connecting a replacement pump during a six-hour, 27-minute spacewalk, their third outing to repair one of the International Space Station’s two external cooling loops. Ground teams started the pump and confirmed that the loop was operating normally. They will now bring back nonessential systems and experiments that were shut down after the loop failed on December 21.",
+          "headline": "Astronauts restore space station cooling loop on third repair spacewalk",
+          "sources": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/science/20261229-two-astronauts-complete-third-spacewalk-to-fix-broken-iss-pump"
+            }
+          ]
+        }
+      ],
+      "title": "World"
+    },
+    {
+      "stories": [
+        {
+          "body": "King Felipe VI nominated Popular Party leader Alberto Núñez Feijóo to become prime minister, and Congress set his investiture debate for January 12–13. With backing from Vox and the Navarrese People’s Union, Feijóo is expected to have 186 votes, ten more than he needs for an absolute majority. Feijóo said he wants Vox to join a coalition government. Talks are still underway, and Vox has also left open the option of supporting him from outside the cabinet.",
+          "headline": "Spain’s king nominates Feijóo after Vox pledges support",
+          "sources": [
+            {
+              "name": "El País",
+              "url": "https://elpais.com/espana/2026-12-29/el-rey-encarga-la-investidura-a-alberto-nunez-feijoo.html"
+            },
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261229/feijoo-rey-investidura-propone-celebrarla-semana-11-enero-vox-gobierno/17377691.shtml"
+            }
+          ]
+        },
+        {
+          "body": "Congress Speaker Cayetana Álvarez de Toledo said she would use a broader rewrite of the lower house’s rules to promote the use of Spanish and restrict the use of co-official languages. She gave no details on whether the rules would limit or ban the use of Catalan, Galician and Basque. Any change depends on the parliamentary groups. Vox favors a ban, while the PSOE’s Francina Armengol said she would examine political and legal options once she sees the proposal.",
+          "headline": "Spain’s Congress speaker seeks to restrict use of Catalan, Galician and Basque",
+          "sources": [
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/politica/20261229/alvarez-toledo-confirma-prohibira-lenguas-137911146"
+            },
+            {
+              "name": "Diari de Girona",
+              "url": "https://www.diaridegirona.cat/espanya-internacional/2026/12/29/alvarez-toledo-confirma-prohibira-lenguas-137912001.html"
+            }
+          ]
+        },
+        {
+          "body": "Spain’s tax agency said unauthorized access detected on December 26 exposed taxpayers’ names, registered tax addresses and dates of birth. A breach disclosed earlier in December exposed names linked to tax ID numbers. The agency blocked the affected forms and stepped up monitoring. It has not said how many people were affected or whether the incidents were linked. The agency warned that scammers could use the newly exposed details to make letters posing as tax notices look convincing.",
+          "headline": "Second breach at Spain’s tax agency exposes addresses and dates of birth",
+          "sources": [
+            {
+              "name": "RTVE",
+              "url": "https://www.rtve.es/noticias/20261229/agencia-tributaria-segundo-ciberataque-semanas-mas-datos-personales/17378028.shtml"
+            },
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/economia/20261229/11719019/agencia-tributaria-detecta-nuevo-ciberataque-sustrajo-mas-datos-personales.html"
+            }
+          ]
+        },
+        {
+          "body": "Caminando Fronteras documented 5,735 people who died trying to reach Spain through December 15, including 510 children and teenagers. The group recorded 79 boats that disappeared with everyone aboard. The Atlantic route to the Canary Islands accounted for 3,893 deaths, about two-thirds of the total, including 2,704 on crossings from Gambia. Another 1,266 people died on the route from Algeria, and the group counted 145 deaths during two days of crossings into Ceuta in July.",
+          "headline": "Deaths on migration routes to Spain rose 85% in 2026, monitoring group says",
+          "sources": [
+            {
+              "name": "La Vanguardia",
+              "url": "https://www.lavanguardia.com/politica/20261229/11719008/oenege-caminando-fronteras-documenta-5-735-muertes-viaje-espana-2026.html"
+            },
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/moren-16-persones-al-dia-intentant-arribar-a-espanya-les-tragedies-migratories-gairebe-es-doblen-el-2026/noticia/3447397/"
+            }
+          ]
+        }
+      ],
+      "title": "Spain"
+    },
+    {
+      "stories": [
+        {
+          "body": "Barcelona plans to install 277 surveillance cameras, bringing the number operating or approved citywide to 554. Gran de Gràcia and the Diagonal corridor are among the new locations, and the city will expand coverage around the Sagrada Família. Nearly 200 cameras are already operating, and the city expects the new installations to be working by summer 2027. The cameras will neither record sound nor use facial recognition.",
+          "headline": "Barcelona expands its surveillance network with 277 new cameras",
+          "sources": [
+            {
+              "name": "3Cat",
+              "url": "https://www.3cat.cat/3catinfo/barcelona-installara-277-cameres-de-videovigilancia-mes-i-superara-les-550-on-seran/noticia/3447480/"
+            },
+            {
+              "name": "El Periódico",
+              "url": "https://www.elperiodico.com/es/barcelona/20261229/collboni-anuncia-instalacion-280-camaras-videovigilancia-siete-puntos-barcelona-137902047"
+            }
+          ]
+        },
+        {
+          "body": "Palafrugell is accepting applications through March 1 for a €250,000 housing renovation program. Owners who renovate a vacant home and make it available through the municipal social rental program can receive up to €8,000. Legally constituted associations of apartment owners can receive up to half of eligible costs, capped at €10,000 for work on common elements such as façades and roofs or €20,000 to install a building’s first elevator. The elevator grant is available for buildings with a ground floor and at least three upper floors.",
+          "headline": "Palafrugell opens grants for building repairs, elevators and affordable rentals",
+          "sources": [
+            {
+              "name": "Diari de Girona",
+              "url": "https://www.diaridegirona.cat/baix-emporda/2026/12/29/palafrugell-obre-convocatoria-dajuts-fins-137902374.html"
+            }
+          ]
+        }
+      ],
+      "title": "Barcelona & Catalunya"
+    }
+  ]
+}
