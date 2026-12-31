@@ -22,7 +22,7 @@ const count = (record: object, baseline?: object) =>
     baseline,
     reviewFile: "groups.json",
     repairable: parseRepairableClaims(html),
-  }).map(({ target, failing, regressed }) => ({ target, failing, regressed }))
+  }).map(({ target, claims, regressed }) => ({ target, claims, regressed }))
 
 describe("countRouteFailures", () => {
   test("ignores failures of claims that were retired or rewritten since they were recorded", () => {
@@ -31,16 +31,16 @@ describe("countRouteFailures", () => {
       "retired scenario": { "sees Delete": "d1" },
     }
     expect(count({ newApp: { failing }, legacy: { failing } })).toEqual([
-      { target: "legacy", failing: 1, regressed: 0 },
-      { target: "new-app", failing: 1, regressed: 0 },
+      { target: "legacy", claims: 1, regressed: 0 },
+      { target: "new-app", claims: 1, regressed: 0 },
     ])
   })
 
   test("ignores approved differences on the new app, but not a legacy failure of the same claim", () => {
     const failing = { contributor: { "sees the heading": "h1" } }
     expect(count({ newApp: { failing }, legacy: { failing } })).toEqual([
-      { target: "legacy", failing: 1, regressed: 0 },
-      { target: "new-app", failing: 0, regressed: 0 },
+      { target: "legacy", claims: 1, regressed: 0 },
+      { target: "new-app", claims: 0, regressed: 0 },
     ])
   })
 
@@ -48,14 +48,14 @@ describe("countRouteFailures", () => {
     const claims = { contributor: { "sees the members": "m1" } }
     expect(count({ newApp: { failing: claims } }, { newApp: { passing: claims } })[1]).toEqual({
       target: "new-app",
-      failing: 1,
+      claims: 1,
       regressed: 1,
     })
   })
 
   test("counts nothing on a route that no longer exists", () => {
     const failing = { contributor: { "sees the members": "m1" } }
-    expect(count({ route: "/gone", newApp: { failing } }).map(route => route.failing)).toEqual([
+    expect(count({ route: "/gone", newApp: { failing } }).map(route => route.claims)).toEqual([
       0, 0,
     ])
   })

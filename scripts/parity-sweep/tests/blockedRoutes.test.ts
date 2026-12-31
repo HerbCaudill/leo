@@ -67,3 +67,16 @@ test("allows legacy repair after a new-app agent finishes but never while it sti
   ]
   expect(blockedRoutes({ assignments, threads, now, target: "legacy" })).toEqual(new Set(["/busy"]))
 })
+
+test("leaves a route alone for three days after an agent wrote tests for it, but still allows repairs", () => {
+  const assignments = [
+    { ...assignment("done", "/a", hoursAgo(71)), target: "planned" as const },
+    { ...assignment("older", "/b", hoursAgo(73)), target: "planned" as const },
+  ]
+  const threads = [
+    { threadId: "done", status: "completed", settled: true },
+    { threadId: "older", status: "completed", settled: true },
+  ]
+  expect(blockedRoutes({ assignments, threads, now, target: "planned" })).toEqual(new Set(["/a"]))
+  expect(blockedRoutes({ assignments, threads, now, target: "new-app" })).toEqual(new Set())
+})

@@ -1,6 +1,6 @@
 import { claimKeys, type ClaimHashes } from "./claimKeys.ts"
 import type { RepairableClaims } from "./parseRepairableClaims.ts"
-import type { RouteFailures } from "./selectFixAssignments.ts"
+import type { RouteWork } from "./selectFixAssignments.ts"
 
 /** Count a route's repairable failures on each target. */
 export function countRouteFailures(
@@ -15,7 +15,7 @@ export function countRouteFailures(
     /** Claims worth repairing, by route. */
     repairable: RepairableClaims
   },
-): RouteFailures[] {
+): RouteWork[] {
   const { record, reviewFile } = input
   const { route } = record
   const repairable = input.repairable.get(route)
@@ -23,12 +23,12 @@ export function countRouteFailures(
   const newApp = claimKeys(record.newApp?.failing).filter(key => repairable?.["new-app"].has(key))
   const passedBefore = new Set(claimKeys(input.baseline?.newApp?.passing))
   return [
-    { target: "legacy", route, reviewFile, failing: legacy.length, regressed: 0 },
+    { target: "legacy", route, file: reviewFile, claims: legacy.length, regressed: 0 },
     {
       target: "new-app",
       route,
-      reviewFile,
-      failing: newApp.length,
+      file: reviewFile,
+      claims: newApp.length,
       regressed: newApp.filter(key => passedBefore.has(key)).length,
     },
   ]

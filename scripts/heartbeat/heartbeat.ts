@@ -115,7 +115,10 @@ export function findE2eSignals(
   const completeDays = [...dayEnds].filter(([date]) => date >= firstDate && date < today)
   const values = completeDays.slice(-4).map(([, value]) => value)
   if (values.length === 4) {
-    const [first, second, third] = values.slice(1).map((value, index) => value - values[index])
+    const direction = metric === UNWRITTEN ? -1 : 1
+    const [first, second, third] = values
+      .slice(1)
+      .map((value, index) => (value - values[index]) * direction)
     if (first > 0 && second * 2 <= first && third * 2 <= second)
       signals.push(
         `${metric}'s daily gain is falling fast: ${first}, then ${second}, then ${third}.`,
@@ -147,7 +150,8 @@ export function isE2eInvestigationDue(
 /** List the hours that recorded a count for the metric, oldest first. */
 function readSamples(history: CoverageHistoryEntry[], metric: string) {
   return history.flatMap(({ hour, claims }) => {
-    const value = claims?.[metric]
+    const value =
+      metric === UNWRITTEN && claims ? claims.total - claims.implemented : claims?.[metric]
     return value === undefined ? [] : [{ hour, value }]
   })
 }
@@ -157,6 +161,11 @@ function hourToTime(hour: string): number {
   return new Date(`${hour}:00:00Z`).getTime()
 }
 
+/**
+ * Claims still without a test, derived from the report's totals. Unlike the written count, it doesn't
+ * reward tests for claims nobody planned.
+ */
+const UNWRITTEN = "unwritten"
 const MINUTE_MS = 60 * 1_000
 const HOUR_MS = 60 * MINUTE_MS
 const DAY_MS = 24 * HOUR_MS
@@ -222,7 +231,7 @@ export type ShouldNotifyHerbArgs = {
 }
 
 export type E2eTarget = {
-  /** Coverage claim count that shows progress, such as routeCheckPassing. */
+  /** Coverage claim count that shows progress, such as routeCheckPassing, or `unwritten`. */
   metric: string
   /** When Herb set this target. */
   since: Date

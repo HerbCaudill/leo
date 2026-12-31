@@ -21,15 +21,22 @@ import {
 import { blockedRoutes } from "./blockedRoutes.ts"
 import { COVERAGE_REPORT_URL } from "./constants.ts"
 import { countRouteFailures } from "./countRouteFailures.ts"
+import { countWritableClaims } from "./countWritableClaims.ts"
 import { parseRepairableClaims, type RepairableClaims } from "./parseRepairableClaims.ts"
 import { pruneParityTempDirs } from "./pruneParityTempDirs.ts"
-import { selectFixAssignments, type FixLane, type RouteFailures } from "./selectFixAssignments.ts"
+import {
+  selectFixAssignments,
+  type FixLane,
+  type RouteTarget,
+  type RouteWork,
+} from "./selectFixAssignments.ts"
 import { emptyTrashInBackground } from "./trash.ts"
 
 /**
  * Keep a parity fix agent running on each fix lane. When a lane's agent has finished, start a fresh
- * one on the next free route (see blockedRoutes), as selectFixAssignments ranks them. No
- * model decides anything here; the agents do the fixing, and the sweep credits their commits.
+ * one on the next free route (see blockedRoutes), as selectFixAssignments ranks them. A lane with
+ * nothing to repair writes tests for planned claims. No model decides anything here; the agents do
+ * the work, and the sweep credits their commits.
  */
 
 const PROJECT_ID = "mcp:802a52f5-16d8-45b2-8b93-ddf7a327e5e0"
@@ -46,6 +53,11 @@ const FIX_LANES: FixLane[] = [
 ]
 /** The ledger just before the continuous sweep first published: what passed under the old process. */
 const BASELINE_REVISION = "55db430863^"
+const THREAD_TITLES: Record<RouteTarget, string> = {
+  legacy: "Legacy parity fixes",
+  "new-app": "Parity fixes",
+  planned: "New parity tests",
+}
 const ACTIVE_STATUSES = new Set(["preparing", "queued", "starting", "running", "waiting"])
 const UNKNOWN_AGENT_HOLD_MS = 4 * 60 * 60 * 1000
 const MIN_FREE_DISK_BYTES = 5 * 1024 * 1024 * 1024
@@ -97,17 +109,17 @@ const readBaselineRecord = (reviewFile: string) => {
   }
 }
 
-/** Read which claims are worth repairing from the live coverage report. */
-const readRepairableClaims = async (): Promise<RepairableClaims> => {
+/** Read the live coverage report. */
+const readCoverageReport = async (): Promise<string> => {
   const response = await fetch(COVERAGE_REPORT_URL)
-  return parseRepairableClaims(await response.text())
+  return response.text()
 }
 
 /** Read every route's repairable failures on each target from the sweep checkout's review records. */
 const readRouteFailures = (
   /** Claims worth repairing, by route. */
   repairable: RepairableClaims,
-): RouteFailures[] =>
+): RouteWork[] =>
   readdirSync(REVIEWS_DIRECTORY, { recursive: true, encoding: "utf8" })
     .filter(path => path.endsWith(".json"))
     .flatMap(path => {
@@ -122,8 +134,8 @@ const readRouteFailures = (
 
 /** Fill the target-specific brief with the selected lane and route. */
 function brief(
-  /** Lane and failure totals from the sweep. */
-  assignment: FixLane & RouteFailures,
+  /** Lane, route and claim counts. */
+  assignment: Omit<FixLane, "target"> & RouteWork,
 ) {
   const template = readFileSync(
     new URL(`./${assignment.target}.prompt.md`, import.meta.url),
@@ -189,16 +201,18 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
       )
       .map(assignment => assignment.lane),
   )
+  const report = await readCoverageReport()
   const selected = selectFixAssignments({
     now,
     seed: existsSync(SEED_HANDOFF) ? JSON.parse(readFileSync(SEED_HANDOFF, "utf8")) : undefined,
     paused: existsSync(join(STATE_DIRECTORY, "paused")),
     maxStarts: MAX_STARTS_PER_RUN,
     freeLanes: FIX_LANES.filter(lane => !busyLanes.has(lane.lane)),
-    routes: readRouteFailures(await readRepairableClaims()),
+    routes: [...readRouteFailures(parseRepairableClaims(report)), ...countWritableClaims(report)],
     assignedRoutes: {
       legacy: blockedRoutes({ assignments, threads, now, target: "legacy" }),
       "new-app": blockedRoutes({ assignments, threads, now, target: "new-app" }),
+      planned: blockedRoutes({ assignments, threads, now, target: "planned" }),
     },
   })
 
@@ -213,7 +227,7 @@ export async function dispatchFixAgents(now = new Date()): Promise<FixAssignment
         PROJECT_ID,
         "-",
         "--title",
-        `${assignment.target === "legacy" ? "Legacy parity fixes" : "Parity fixes"}: ${assignment.route}`,
+        `${THREAD_TITLES[assignment.target]}: ${assignment.route}`,
         "--provider",
         "codex",
         "--model",

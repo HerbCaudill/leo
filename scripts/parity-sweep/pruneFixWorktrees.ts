@@ -1,4 +1,4 @@
-import type { FixTarget } from "./selectFixAssignments.ts"
+import type { RouteTarget } from "./selectFixAssignments.ts"
 import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { resolve, sep } from "node:path"
@@ -95,7 +95,7 @@ const TERMINAL_UNSETTLED_STATUSES = new Set(["failed", "cancelled"])
 /** Persisted fix-agent assignment record. */
 export type FixAssignment = {
   /** Older assignments all targeted the new app. */
-  target?: FixTarget
+  target?: RouteTarget
   /** T3 thread ID. */
   threadId: string
   /** Lane assigned to the thread. */

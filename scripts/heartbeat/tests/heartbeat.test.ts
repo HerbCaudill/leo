@@ -157,6 +157,28 @@ describe("findE2eSignals", () => {
     ])
   })
 
+  it("watches the claims still without a test, where a falling count is progress", () => {
+    const claims = (implemented: number, total = 12_600) => ({ implemented, total })
+    const history = [
+      { hour: "2026-11-01T23", claims: claims(11_000) },
+      { hour: "2026-11-02T23", claims: claims(11_400) },
+      { hour: "2026-11-03T23", claims: claims(11_600) },
+      { hour: "2026-11-04T23", claims: claims(11_700) },
+      // Written and total both rise when an agent adds a claim that was never planned.
+      { hour: "2026-11-05T01", claims: claims(11_750, 12_650) },
+    ]
+    expect(
+      findE2eSignals({
+        history,
+        target: { ...target, metric: "unwritten" },
+        now: new Date("2026-11-05T03:30:00Z"),
+      }),
+    ).toEqual([
+      "unwritten hasn't moved in 4 hours (still 900).",
+      "unwritten's daily gain is falling fast: 400, then 200, then 100.",
+    ])
+  })
+
   it("ignores days before the target was set and entries without counts", () => {
     const history = [
       { hour: "2026-10-30T23", claims: null },
